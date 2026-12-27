@@ -158,6 +158,9 @@ public partial class Pool {
         var p=new Pool(null,g,"");
         byte[] warm=null;
         for(int k=0;k<Garden.LightCount;k++){
+            var water=p.WaterScene(g.Habitat,k);
+            Assert(water.IsFrozen && water==p.WaterScene(g.Habitat,k),"cache lit water "+k);
+            for(int j=0;j<k;j++)Assert(water!=p.WaterScene(g.Habitat,j),"distinct water grade "+k);
             g.Light=k;p.t=1.7+k*.3;p.Shot("light-fish-"+k);
             Assert(p.tankMesh!=null && p.tankMesh.lightRig==LightingRigs.For(k),"tank renderer uses light "+k);
             var image=File.ReadAllBytes(Path.GetFullPath("check/light-fish-"+k+".png"));

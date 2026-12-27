@@ -329,7 +329,7 @@ public partial class Pool : FrameworkElement {
         if(k!=hover){hoverAt=t;hover=k;}
         Cursor=k=="drag"||k==""||k=="outside"||k=="guideCard"?Cursors.Arrow:Cursors.Hand;
         if(k=="greet1")Cursor=Cursors.SizeAll;
-        if(k=="sizeHandle")Cursor=Picked!=null && Picked.Floor?Cursors.SizeNS:Cursors.SizeNWSE;
+        if(k=="sizeHandle")Cursor=GripCursor(NearestCorner(mouse));
         if(k=="waterArea")Cursor=InSelection(mouse) || ItemAt(mouse)!=null?Cursors.SizeAll:Cursors.Arrow;
     }
     void MoveMouse(object sender,MouseEventArgs e){

@@ -172,7 +172,7 @@ public partial class Pool {
         int k=selected==null?previewKind:selected.Look;
         Rect box=new Rect(63,91,394,214);
         d.PushClip(new RectangleGeometry(box,19,19));
-        d.DrawImage(WaterScene(g.Habitat),new Rect(63,78,394,246));
+        d.DrawImage(WaterScene(g.Habitat,g.Light),new Rect(63,78,394,246));
         R(63,91,394,214,0,"#7695FCF4/#508BE6F6");
         for(int i=0;i<9;i++)Bubble(86+(i*103)%342+Sin(i+t)*8,320-(i*79+t*19)%242,3+i%5);
         d.DrawEllipse(waterShadow,null,new Point(260,284),105,13);

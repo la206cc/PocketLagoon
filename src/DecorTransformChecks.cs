@@ -28,6 +28,8 @@ public partial class Pool {
             var o=new Ornament{Kind=k,Size=size,Angle=angle};
             o.Move(corner%2==0?0:520,corner<2?0:366,tankId);
             var resize=Grip(o,false);var spin=Grip(o,true);
+            if(!o.Floor)for(int i=0;i<4;i++)
+                Assert(viewport.Contains(corners[i]) && ClearOfCorners(corners[i],i,20) && (corners[i]-spin).Length>=35.99,"independent clipped grips "+k+" "+angle+" "+corner);
             if(!viewport.Contains(resize) || !viewport.Contains(spin) || (spin-resize).Length<35.99)
                 throw new Exception("grips "+k+" tank "+tankId+" size "+size+" angle "+angle+" corner "+corner+" "+resize+" "+spin);
         }
@@ -59,7 +61,16 @@ public partial class Pool {
         Assert(g.Ornaments.Last(o=>o.Foreground)==sand,"sand over foreground");
         var spot=new Point(225,296);p.ClearSelection();
         Assert(p.ItemAt(spot)==sand && p.ItemAt(spot,sand)==b && p.ItemAt(spot,d)==c,"selection order");
-        p.Action("sample2");p.trial.Move(185,196);p.Shot("before-grip");
+        p.Action("sample2");p.trial.Move(185,196);
+        for(int i=0;i<4;i++){
+            p.trial.Angle=37;p.trial.Size=0;p.Shot("four-grips");
+            Point pos=p.corners[i],origin=Pivot(p.trial);
+            p.downKey=p.Hit(pos);
+            Assert(p.downKey=="sizeHandle" && p.StartItemDrag(p.downKey,pos) && p.dragCorner==i,"grab corner "+i);
+            p.EndItemDrag(origin+(pos-origin)*1.25);
+            Assert(p.trial.Scale==1.25 && Pivot(p.trial)==origin && p.trial.Angle==37,"resize corner "+i);
+        }
+        p.trial.Angle=p.trial.Size=0;p.Shot("before-grip");
         Assert(p.Hit(new Point(249,588))=="foreground","switch in preview");
         p.Action("foreground");p.DragGrip(false,1.37);p.DragGrip(true,37);
         p.Action("mirror");p.Action("placeItem");var plant=p.focusItem;

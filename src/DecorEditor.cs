@@ -278,6 +278,7 @@ public partial class Pool {
     bool StartItemDrag(string id,Point pt){
         grabStart=pt;dragStarted=repeatPick=false;
         if(IsHandle(id) && Picked!=null){
+            dragCorner=Picked.Floor?0:NearestCorner(pt);
             gripOrigin=Pivot(Picked,ContentScale);
             gripScale=Picked.Scale;gripAngle=Picked.Angle;
             lastPickSpot=null;

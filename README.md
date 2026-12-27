@@ -9,7 +9,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?logo=windows&logoColor=white)](#快速开始)
 [![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?logo=dotnet&logoColor=white)](#从源码构建)
 [![C# WPF](https://img.shields.io/badge/C%23-WPF-239120?logo=csharp&logoColor=white)](#技术实现)
-[![Version](https://img.shields.io/badge/Version-3.26.0-2ea44f)](docs/开发记录/3.26改动与验证说明.md)
+[![Version](https://img.shields.io/badge/Version-3.26.1-2ea44f)](docs/开发记录/3.26改动与验证说明.md)
 [![Offline](https://img.shields.io/badge/离线运行-纯本地-6f42c1)](#存档与隐私)
 
 </div>
@@ -22,13 +22,13 @@
 
 打开互动窗口，它又是一缸完整的小世界：买鱼、喂鱼、摸摸小鱼、收集珍珠、装饰鱼缸、玩小游戏、读小鱼寄来的信……所有进度都保存在本机，完全离线，无需安装，无需管理员权限。
 
-> 当前版本：**3.26.0.0** · 单文件程序 `PocketLagoon3.exe`（约 8 MB）
+> 当前版本：**3.26.1.0** · 单文件程序 `PocketLagoon3.exe`（约 8 MB）
 
 ## 亮点一览
 
 - 🖥️ **住在图标后面** —— 互动壁纸模式保留原壁纸与图标排列，鱼缸从图标和文件名下方透出；也可以切回独立互动窗口、置顶或迷你模式。Windows 11 24H2+ 使用逐像素透明合成，旧版 Windows 自动使用兼容渲染。
 - 🐟 **24 款小鱼，6 位伙伴** —— 18 款常规鱼 + 6 款隐藏款；桃心水母、珍珠扇贝、小红蟹、金色海马、小章鱼、绿海龟各有自己的活动习性。小鱼会成长、繁殖、换装、改名，还能 3D 近看旋转。
-- 🪸 **自由造景** —— 50 件 2D 摆件、4 款缸体、6 种水色、5 种环境光效、可调厚度与坡度的底沙，以及 6 款水面玩具；支持缩放、旋转、前后景遮挡与 10 个装饰收藏夹。
+- 🪸 **自由造景** —— 50 件 2D 摆件、4 款缸体、6 种水色、5 种环境光效、可调厚度与坡度的底沙，以及 6 款水面玩具；支持四角缩放、旋转、前后景遮挡与 10 个装饰收藏夹。
 - 🎮 **乐园与每日陪伴** —— 珍珠泡泡、珊瑚回声、穿越光环、心跳合拍 4 款小游戏；喂鱼、摸鱼、收珍珠、每日心愿与离线成长（最多结算 8 小时）。
 - ✉️ **回忆与信笺** —— 亲密度阶段、初见/长大/来信回忆碎片，以及把每一封来信做成明信片卡片的「信笺」。
 - 💾 **本地存档** —— 每 30 秒自动保存，3 个手动存档位，载入/重置前自动保留回退记录。
@@ -151,7 +151,7 @@ cd PocketLagoon
 
 ```text
 PocketLagoon/
-├─ PocketLagoon3.exe          # 预编译程序 v3.26.0.0（Windows x64）
+├─ PocketLagoon3.exe          # 预编译程序 v3.26.1.0（Windows x64）
 ├─ build.cmd                  # 一键编译 / 测试脚本
 ├─ README.md
 ├─ .gitignore                 # 忽略 check/ 测试产物与临时文件

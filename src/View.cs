@@ -40,12 +40,12 @@ public partial class Pool {
         d.PushClip(Geo(tank));
         if(g.Tank==0 || g.Tank==1){
             // The contour of the glass itself is the single upper rim.
-            d.DrawImage(WaterScene(g.Habitat),new Rect(7,10,506,353));
-            R(7,10,506,82,0,"#AEFFFFFF/#00FFFFFF");
+            d.DrawImage(WaterScene(g.Habitat,g.Light),new Rect(7,10,506,353));
+            R(7,10,506,82,0,g.Light==0?"#AEFFFFFF/#00FFFFFF":"#30CAEEFF/#00CAEEFF");
         }else{
             E(260,27,248,16,"#F0FDFF/#A6EAEC","#C0FFFFFF",2);
             E(260,32,240,14,"#8DE4E9/#D0FFFF","#81FFFFFF",2);
-            d.DrawImage(WaterScene(g.Habitat),new Rect(7,48,506,315));
+            d.DrawImage(WaterScene(g.Habitat,g.Light),new Rect(7,48,506,315));
         }
         Pop();
     }

@@ -8,8 +8,12 @@ public partial class Pool {
     static readonly string[] lightNotes={
         "金色日光从上方洒进水里","银蓝月辉柔和地铺在水面","绿紫色柔光在水里缓缓流动","深蓝夜色里浮着细碎星点","粉蓝柔光慢慢呼吸"
     };
-    static readonly string[] lightPreviewBase={
-        "#5CA7B6/#335A65","#356F96/#173D5E","#24465A/#1B2040","#2B355C/#111A36","#3C3F8C/#1D235C"
+    static readonly string[] waterGrade={
+        null,
+        "#92669ECD/#AE204885/#BD101D50",
+        "#AB0D4364/#931D4679/#AB301954",
+        "#D0151C55/#CD0C1C52/#DF080C30",
+        "#C02F105D/#B33D1268/#CF0A1040"
     };
 
     void DrawLighting(){
@@ -39,7 +43,7 @@ public partial class Pool {
     }
     void LightPreview(int style,Rect r){
         d.PushClip(new RectangleGeometry(new Rect(r.X,r.Y,r.Width,r.Height),10,10));
-        R(r.X,r.Y,r.Width,r.Height,0,lightPreviewBase[style]);
+        d.DrawImage(WaterScene(g.Habitat,style),r);
         DrawLightEffect(style,r,style*0.9);
         Pop();
     }
@@ -54,7 +58,8 @@ public partial class Pool {
                 // right and a little bounce from the sand. No painted beams.
                 R(0,8,520,354,0,"#1CFFD991/#00FFE3A4");
                 R(0,8,520,142,0,"#28FFE8B0/#00FFE8B0");
-                E(400,22,238,150,"~#36FFE2A0/#00FFD27C");
+                E(365+Sin(tm*.22)*19,34,265,169,"~#72FFD47C/#00FFD27C");
+                E(248+Sin(tm*.32)*38,310,182,39,"~#32FFDF91/#00FFDF91");
                 E(396,24,124,94,"~#3CFFF3C4/#00FFE6AE");
                 E(82,322,220,100,"~#22FFD18A/#00FFD18A");
                 for(int i=0;i<6;i++){
@@ -69,7 +74,9 @@ public partial class Pool {
                 // Moonlight is top-lit water only: no bright spot or moon
                 // medallion at the upper right. Light top, deeper cool bottom.
                 R(0,8,520,354,0,"#261E4F80/#0017355A");
-                R(0,8,520,170,0,"#4AD8F0FF/#08CFEAFF");
+                R(0,8,520,170,0,"#4AD8F0FF/#00CFEAFF");
+                E(221+Sin(tm*.21)*24,31,203,164,"~#65D9F7FF/#00B0D7FF");
+                E(190+Sin(tm*.32)*36,304,127,26,"~#3077CFFF/#0077CFFF");
                 R(0,210,520,152,0,"#0006122C/#5C06122C");
                 for(int i=0;i<5;i++){
                     double x=148+(i*97)%304+Sin(tm*.20+i)*10;
@@ -84,10 +91,14 @@ public partial class Pool {
                 // outlined ribbons. It is distinct from neon's rose/blue.
                 R(0,8,520,354,0,"#1C0C334E/#00101F3A");
                 R(0,8,520,140,0,"#1C8FE6C0/#008FE6C0");
-                double sway=Sin(tm*.22)*16;
-                E(118+sway,92,236,150,"~#3056E0B8/#0056E0B8");
-                E(408-sway,116,220,155,"~#2A7C7EE0/#007C7EE0");
-                E(260,320,252,110,"~#2050C6A8/#0050C6A8");
+                double sway=Sin(tm*.22)*32;
+                T(sway,Sin(tm*.36)*9);A(-14,260,80);
+                E(174,46,226,62,"~#AD68FFB8/#5381FEDA/#0076FFD6");
+                E(314,98,206,52,"~#8EA58AFF/#00BB7EFF");
+                Pop(2);
+                E(118+sway,92,236,150,"~#7556E0B8/#0056E0B8");
+                E(408-sway,116,220,155,"~#6F9A64FF/#007C7EE0");
+                E(260,320,252,110,"~#4850C6A8/#0050C6A8");
                 E(260,24,200,90,"~#1E68EAC0/#0068EAC0");
                 for(int i=0;i<5;i++){
                     double x=118+(i*107)%280+Sin(tm*.24+i)*15;
@@ -104,11 +115,13 @@ public partial class Pool {
                 E(138,126,190,118,"~#2E3B80C0/#003B80C0");
                 E(388,178,186,134,"~#264086BE/#004086BE");
                 E(258,40,220,84,"~#2478C9B4/#0078C9B4");
-                for(int i=0;i<18;i++){
+                E(360,69,177,126,"~#484B56E8/#004B56E8");
+                for(int i=0;i<38;i++){
                     double x=50+(i*163+29)%420,y=32+(i*71+11)%218;
                     double tw=.40+.60*(.5+.5*Sin(tm*(.55+(i%4)*.17)+i*1.61));
-                    double r=.95+(i%3)*.65;
-                    d.DrawEllipse(Fade(i%5==0?"~#A0FFE6C2/#00FFE6C2":"~#A0E3F2FF/#00E3F2FF",.30+.56*tw),null,new Point(x,y),r,r);
+                    double r=.8+(i%3)*.5;
+                    if(i%4==0)d.DrawEllipse(Fade("~#8F88DFFF/#0088DFFF",tw),null,new Point(x,y),r*5,r*5);
+                    d.DrawEllipse(Fade(i%5==0?"~#FFFFE6BA/#00FFE6BA":"~#FFF2FBFF/#00F2FBFF",.36+.64*tw),null,new Point(x,y),r,r);
                 }
                 R(0,214,520,148,0,"#00050A26/#40050A26");
                 break;
@@ -117,10 +130,10 @@ public partial class Pool {
                 // slowly. Still broad gradients, never outlined tubes or arcs.
                 R(0,8,520,354,0,"#1E0F1A3A/#000A1730");
                 double breathe=.5+.5*Sin(tm*.82);
-                d.DrawEllipse(Fade("~#48FF3F9F/#00FF3F9F",.74+.26*breathe),null,new Point(78,214),188,212);
-                d.DrawEllipse(Fade("~#464A3CFF/#004A3CFF",.72+.28*(1-breathe)),null,new Point(448,154),180,218);
-                d.DrawEllipse(Fade("~#3220CBE6/#0020CBE6",.80+.20*breathe),null,new Point(260,344),238,98);
-                d.DrawEllipse(Fade("~#266F3BE8/#006F3BE8",.78+.22*(1-breathe)),null,new Point(260,24),220,84);
+                d.DrawEllipse(Fade("~#ABFF299D/#00FF3F9F",.74+.26*breathe),null,new Point(60+18*breathe,169),188,212);
+                d.DrawEllipse(Fade("~#AD2A9EFF/#004A3CFF",.72+.28*(1-breathe)),null,new Point(465-20*breathe,138),180,218);
+                d.DrawEllipse(Fade("~#7020CBE6/#0020CBE6",.80+.20*breathe),null,new Point(260,344),238,98);
+                d.DrawEllipse(Fade("~#766F3BE8/#006F3BE8",.78+.22*(1-breathe)),null,new Point(260,24),220,84);
                 d.DrawEllipse(Fade("~#64FF48C0/#00FF48C0",.50+.30*breathe),null,new Point(162,274),56,28);
                 d.DrawEllipse(Fade("~#60533CFF/#00533CFF",.50+.30*(1-breathe)),null,new Point(360,230),52,26);
                 R(0,220,520,142,0,"#00091630/#34091630");

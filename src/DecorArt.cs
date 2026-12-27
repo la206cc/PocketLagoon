@@ -18,15 +18,17 @@ public partial class Pool {
         "#28C6ED/#0966D7/#1239BC/#201D81","#A7F89E/#24D7AB/#0AA897/#087F85",
         "#9FF6CC/#36E2E9/#12B1E9/#107DB9","#B0FFF0/#5BE7EC/#32B5E0/#4A91C4"
     };
-    readonly DrawingImage[] seas=new DrawingImage[waterTints.Length];
-    ImageSource WaterScene(int theme){
-        if(seas[theme]!=null)return seas[theme];
+    readonly DrawingImage[,] seas=new DrawingImage[waterTints.Length,Garden.LightCount];
+    ImageSource WaterScene(int theme,int style=0){
+        if(seas[theme,style]!=null)return seas[theme,style];
         var group=new DrawingGroup();var outer=d;
         try{using(d=group.Open()){
             d.PushClip(new RectangleGeometry(new Rect(0,0,506,315)));
             R(0,0,506,315,0,waterTints[theme]);
-            if(theme==Garden.Sand)E(242,72,350,210,"*#60FAFFD0/#00B2FFF7");
-            else{
+            // Grade only the water, so dark environments retain the colours of the fish and props.
+            if(style>0)R(0,0,506,315,0,waterGrade[style]);
+            if(style==0 && theme==Garden.Sand)E(242,72,350,210,"*#60FAFFD0/#00B2FFF7");
+            else if(style==0){
                 E(271,12,255,246,theme==2?"~#A551FFFF/#0000DAFF":"~#96FFFEDF/#00FAFFFF");
                 for(int j=-5;j<=5;j++){
                     T(263+j*24,-18);A(-j*5.6);
@@ -35,7 +37,7 @@ public partial class Pool {
             }
             Pop();
         }}finally{d=outer;}
-        group.Freeze();var img=new DrawingImage(group);img.Freeze();return seas[theme]=img;
+        group.Freeze();var img=new DrawingImage(group);img.Freeze();return seas[theme,style]=img;
     }
     static BitmapSource Cut(BitmapSource source,int x,int y,int right,int bottom){
         var part=new CroppedBitmap(source,new Int32Rect(x,y,right-x,bottom-y));
