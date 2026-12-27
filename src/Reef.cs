@@ -1,0 +1,214 @@
+using System;
+using System.Windows;
+using System.Windows.Media;
+
+public partial class Garden {
+    // Persistent bits, independent of the fish collection and tank capacity.
+    public int Residents,OwnedResidents;
+    public static readonly int[] PartnerPrices={4,3,5,6,8,10};
+    public bool OwnPartner(int k){return (OwnedResidents&(1<<k))!=0;}
+    public bool BuyPartner(int k){
+        if(k<0 || k>=PartnerPrices.Length || OwnPartner(k) || Pearls<PartnerPrices[k])return false;
+        Pearls-=PartnerPrices[k];OwnedResidents|=1<<k;Residents|=1<<k;
+        return true;
+    }
+    public bool InReef(int k){return (Residents & (1<<k))!=0;}
+}
+
+public partial class Pool {
+    const int ReefPage=18;
+    static readonly string[] reefNames={"桃心水母","珍珠扇贝","小红蟹","金色海马","小章鱼","绿海龟"};
+    static readonly string[] greetings={"轻轻弹了一下","张开了贝壳","挥了挥钳子","卷起了尾巴","伸出小触手","拍了拍前鳍"};
+    static readonly double[] speeds={2.45,1.07,2.7,2.13,3.25,2.14};
+    static readonly double[] facings={.035,.24,-.065,-1.43,-.12,.84};
+    static readonly double[] animalScale={.96,.89,.82,.98,.92,.86};
+    static readonly int[] hitWidth={23,22,29,16,23,29},hitHeight={25,17,17,31,22,18};
+    readonly double[] greetUntil=new double[reefNames.Length];
+    int viewingAnimal=-1;
+    double Joy(int k){
+        double elapsed=1.5-(greetUntil[k]-t);
+        if(elapsed>=1.5)return 0;
+        return Math.Min(1,elapsed*6)*Math.Min(1,(1.5-elapsed)*2.4);
+    }
+    double Phase(int k){return t*speeds[k]+k*.46;}
+    double shellX=178;
+    // Keep the draggable shell in an open spot without moving ornaments.
+    // The other companions choose their own places from the live scene.
+    void SettleReef(){
+        double best=double.MaxValue;
+        for(int x=122;x<=218;x+=4){
+            double cost=Math.Abs(x-178)*.14;
+            foreach(var o in g.Ornaments){
+                if(o.Stored || o.Floor || o.Foreground)continue;
+                var box=ItemBox(o,g.ContentScale);
+                box.Intersect(new Rect(x-22,281,44,35));
+                if(!box.IsEmpty)cost+=box.Width*box.Height;
+            }
+            if(cost<best){best=cost;shellX=x;}
+        }
+        if(crittersStarted)AdaptCrittersToScene();
+    }
+    // Live positions come from each animal's current state. Greeting is a
+    // short visual lift layered on top, never a change to the resting place.
+    Point ReefPosition(int k){
+        double lift=Joy(k)*Sin(Math.PI*(greetUntil[k]-t)/1.5);
+        switch(k){
+            case 0:return new Point(critters[0].X,critters[0].Y-17*lift);
+            case 1:return g.ShellX>0?new Point(g.ShellX,g.ShellY):new Point(shellX,299);
+            case 2:return new Point(critters[2].X,critters[2].Y);
+            case 3:return new Point(critters[3].X,critters[3].Y-14*lift);
+            case 4:return new Point(critters[4].X,critters[4].Y-17*lift);
+            default:return new Point(critters[5].X,critters[5].Y-9*lift);
+        }
+    }
+    // Positive Z faces the glass. Bottom dwellers stay on the sand, while
+    // swimmers drift through the same depth range as the fish (-55 to 46).
+    double ReefDepth(int k){
+        switch(k){
+            case 0:return critters[0].Z;
+            case 1:return -18;
+            case 2:return critters[2].Z;
+            case 3:return critters[3].Z;
+            case 4:return critters[4].Z;
+            default:return critters[5].Z;
+        }
+    }
+    double ReefScale(int k){return 1+.0026*ReefDepth(k);}
+    int ResidentAt(Point p,double nearest){
+        int best=-1;
+        for(int k=0;k<reefNames.Length;k++){
+            if(!g.InReef(k))continue;
+            Point c=ReefPosition(k);
+            double x=(c.X-p.X)/hitWidth[k],y=(c.Y-p.Y)/hitHeight[k];
+            double size=ReefScale(k)*g.ContentScale;
+            if(x*x+y*y<=size*size && ReefDepth(k)>nearest){
+                best=k;nearest=ReefDepth(k);
+            }
+        }
+        return best;
+    }
+    void ReefLighting(){
+        if(g.InReef(0)){
+            Point p=ReefPosition(0);
+            E(p.X,p.Y-7,34*g.ContentScale,33*g.ContentScale,"~#64FFF3FF/#00FFA8EB");
+        }
+        for(int k=1;k<=2;k++)if(g.InReef(k)){
+            Point p=ReefPosition(k);
+            d.DrawEllipse(waterShadow,null,new Point(p.X,p.Y+11),(k==1?26:31)*g.ContentScale,5*g.ContentScale);
+        }
+    }
+    void DrawReef(){
+        for(int k=reefNames.Length-1;k>=0;k--){
+            if(!g.InReef(k))continue;
+            Point p=ReefPosition(k);
+            double joy=Joy(k),a=Phase(k);
+            double yaw=facings[k],tilt=0,roll=0;
+            if(k==0){
+                roll=.11*Sin(t*1.5);
+            }else if(k==1){
+                tilt=-.39;
+            }else if(k==2){
+                tilt=-.08-CrabSlopeAt(p.X)*.48+.045*Cos(t*1.7+critters[2].Phase);
+                a=t*(critters[2].State==1?5.3:1.7)+critters[2].Phase+joy*2.4;
+            }else if(k==3){
+                yaw+=.16*Sin(t*.82+critters[3].Phase);
+                tilt=critters[3].State==2?.045*Sin(a):.11*Sin(a)-.21*joy;
+                if(critters[3].State==2)a=t*.78+critters[3].Phase;
+            }else if(k==4){
+                yaw=.52*Sin(t*.72);roll=.13*Sin(a);
+            }else{
+                yaw=1.08*Math.Tanh(critters[5].Vx*.11);
+                tilt=-.15+.065*Cos(t*.52)+Clamp(-critters[5].Vy*.012,-.18,.18);
+                roll=.12*Sin(a);
+            }
+            tankMesh.PickId=(sbyte)(-1-k);
+            tankMesh.QueueAnimal(k,p.X,p.Y-SchoolTop,ReefDepth(k),animalScale[k]*ReefScale(k)*g.ContentScale,yaw,tilt,roll,a,joy,k==5?Math.Tanh(yaw*2.7):1);
+        }
+    }
+    void GreetResident(int k){
+        Point p=ReefPosition(k);greetUntil[k]=t+1.5;
+        Burst(p.X,p.Y-hitHeight[k]*.6,k==1?2:0,5);
+        Say(reefNames[k]+greetings[k],1.7);
+    }
+    const int FishShop=19;
+    static readonly int[] stockOrder={0,1,10,11,2,3,4,5,6,7,8,9,12,13,14,15,16,17};
+    int offer=-1,stockPage;
+    FishRenderer reefGallery;
+    void ReefPanel(){
+        bool fish=panel==FishShop;
+        Btn("fishTab","小鱼",192,45,58,31,fish);
+        Btn("palTab","伙伴",254,45,58,31,!fish);
+        Pearl(335,61,9);Txt(g.Pearls.ToString(),378,61,15,ink,true,0,57);
+        if(!fish){
+            if(reefGallery==null)reefGallery=new FishRenderer(392,222,2);
+            reefGallery.Clear();
+        }
+        for(int i=0;i<6;i++){
+            int x=66+i%3*132,y=96+i/3*112;
+            int k=fish?stockOrder[stockPage*6+i]:i;
+            bool owned=!fish && g.OwnPartner(k),on=owned && g.InReef(k);
+            bool locked=fish && !g.Available(k);
+            string id=fish?"peek"+k:"animal"+k;
+            R(x,y,124,105,15,hover==id?"#D6F8F5":on?"#E4F9F7":"#EFF6F8",offer==k?coral:on?"#83DAD0":white,1.6);
+            Target(id,x,y,124,105);
+            if(fish){
+                if(locked)Op(.45);
+                DrawFish(k,x+68,y+30,.49,1,1,0,false,false);
+                if(locked)Pop();
+            }else{
+                double size=k==3?.68:k==2?.85:k==1?.87:.76;
+                reefGallery.Animal(k,x-4,y-68,0,size,facings[k],k==1?-.39:k==5?-.26:-.06,0,Phase(k),0);
+            }
+            Txt(fish?Garden.Styles[k]:reefNames[k],x+62,y+62,14,ink);
+            int price=fish?Garden.FishPrices[k]:Garden.PartnerPrices[k];
+            string label=owned?(on?"休息":"加入"):locked?Garden.Need[k]+" 星解锁":fish && g.Full?"已满缸":price+" 珍珠";
+            Btn((fish?"buyFish":"join")+k,label,x+15,y+74,94,25,!on,!locked && (!fish || !g.Full));
+        }
+        if(!fish)d.DrawImage(reefGallery.Frame(),new Rect(66,96,392,222));
+        if(offer>=0){
+            int price=fish?Garden.FishPrices[offer]:Garden.PartnerPrices[offer];
+            Txt((fish?Garden.Styles:reefNames)[offer]+" · "+price+" 珍珠",69,337,14,ink,true,-1);
+            Btn("cancelOffer","取消",233,322,70,30);
+            Btn("payOffer",g.Pearls<price?"还差 "+(price-g.Pearls)+" 珍珠":"购买并入缸",311,322,142,30,true,g.Pearls>=price && (!fish || !g.Full));
+        }else if(fish){
+            Btn("stockPrev","上一页",67,322,81,30,false,stockPage>0);
+            Txt(g.Fish.Count+"/"+g.Capacity+" 条   ·   第 "+(stockPage+1)+" 页",260,337,14,sub);
+            Btn("stockNext","下一页",372,322,81,30,false,stockPage<2);
+        }else Txt(g.InReef(1)?"回到鱼缸，拖动珍珠扇贝即可摆放":"伙伴不占鱼位，买过后可以随时加入或休息",260,336,14,sub,false);
+    }
+    bool ReefAction(string id){
+        if(id=="reef" || id=="shop"){stockPage=0;Open(id=="reef"?ReefPage:FishShop);return true;}
+        if(panel==0 && id.StartsWith("greet")){
+            GreetResident(int.Parse(id.Substring(5)));return true;
+        }
+        if(panel!=ReefPage && panel!=FishShop)return false;
+        bool fish=panel==FishShop;
+        if(id=="fishTab" || id=="palTab"){
+            panel=id=="fishTab"?FishShop:ReefPage;offer=-1;
+        }else if(id=="stockPrev" || id=="stockNext"){
+            stockPage=(int)Clamp(stockPage+(id=="stockPrev"?-1:1),0,2);offer=-1;
+        }else if(id=="cancelOffer")offer=-1;
+        else if(id=="payOffer"){
+            int k=offer;
+            if(k<0)return true;
+            if(fish?g.BuyFish(k):g.BuyPartner(k)){
+                offer=-1;Sync();Save();
+                if(fish)page=(g.Fish.Count-1)/4;
+                Say((fish?Garden.Styles:reefNames)[k]+" 已入缸",1.6);
+            }
+        }else if(!fish && id.StartsWith("join")){
+            int k=int.Parse(id.Substring(4));
+            if(!g.OwnPartner(k))offer=k;
+            else{offer=-1;g.Residents^=1<<k;SyncCritter(k);schoolFrame=null;Save();}
+        }else if(fish && id.StartsWith("buyFish")){
+            offer=int.Parse(id.Substring(7));
+        }else if(id.StartsWith("animal") || id.StartsWith("peek")){
+            int k=int.Parse(id.Substring(fish?4:6));
+            if(fish && !g.Available(k)){Say("累计 "+Garden.Need[k]+" 星或等宝宝出生");return true;}
+            selected=null;orbit=fish?1:facings[k];tilt=fish?0:k==1?-.39:k==5?-.26:0;spin=true;
+            if(fish)previewKind=k;else viewingAnimal=k;
+            Open(13);return true;
+        }else return false;
+        hit.Clear();InvalidateVisual();if(shelfView!=null)shelfView.InvalidateVisual();return true;
+    }
+}

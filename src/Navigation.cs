@@ -1,0 +1,131 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+
+public partial class Pool {
+    // One transform for the card, input rectangles, game coordinates and name editor.
+    const double panelScale=.90;
+    const double panelX=260*(1-panelScale),panelY=183-199.5*panelScale;
+    bool drawingPanel;
+    static Point PanelScreen(Point p){return new Point(panelX+p.X*panelScale,panelY+p.Y*panelScale);}
+    static Point PanelLocal(Point p){return new Point((p.X-panelX)/panelScale,(p.Y-panelY)/panelScale);}
+    readonly List<int> path=new List<int>();
+    string nameDraft;
+    bool paused;
+
+    void DrawPanel(){
+        if(testMode)Target("outside",0,0,520,H);
+        T(panelX,panelY);S(panelScale,panelScale);
+        drawingPanel=true;
+        try{
+            PanelView();
+            if(panel==10 && paused){
+                R(64,91,392,222,20,"#DA21475C");
+                Txt("休息一下",260,151,22,white);
+                Txt("当前得分  "+score+"    ·    退出本局不结算",260,191,15,"#DDFFFF");
+                Btn("leave","退出本局",108,234,140,40);
+                Btn("resume","继续游戏",271,234,140,40,true);
+            }
+        }finally{drawingPanel=false;Pop(2);}
+    }
+    void ResetRoute(){
+        offer=-1;
+        viewingAnimal=-1;
+        ResetDecor();
+        path.Clear();touched=null;selected=null;paused=false;nameDraft=null;hover="";toastEnd=0;ResetMemory();
+    }
+    void BackOne(){
+        if(path.Count==0){ClosePanel();return;}
+        int n=path[path.Count-1];
+        if(n==4 && selected!=null)Detail(selected);else Open(n);
+    }
+    void BackKey(){
+        if(panel==MemoryPage && memoryLetter>=0){memoryLetter=-1;InvalidateVisual();if(shelfView!=null)shelfView.InvalidateVisual();return;}
+        if(panel==ToyPage && toyOffer>=0){toyOffer=-1;RefreshShelf();return;}
+        if((panel==FishShop || panel==ReefPage) && offer>=0){offer=-1;InvalidateVisual();return;}
+        if(panel==Studio && lightOffer>=0){lightOffer=-1;InvalidateVisual();if(shelfView!=null)shelfView.InvalidateVisual();return;}
+        if(panel==Studio && Picked!=null){ResetDecor();InvalidateVisual();return;}
+        if(panel==DecorFavoritesPage && pendingOverwrite>=0){pendingOverwrite=-1;InvalidateVisual();if(shelfView!=null)shelfView.InvalidateVisual();return;}
+        if(panel==8 && lookIndex>=0){lookIndex=-1;InvalidateVisual();return;}
+        if(panel==10){paused=!paused;InvalidateVisual();return;}
+        BackOne();
+    }
+    void Open(int n){
+        toyOffer=-1;
+        offer=-1;
+        if(n!=13)viewingAnimal=-1;
+        ResetDecor();
+        if(panel==4 && edit!=null)nameDraft=edit.Text;
+        CloseEdit();
+        if(panel==0)path.Clear();
+        // Re-entering a previous page unwinds the route. Replays replace results.
+        int at=path.LastIndexOf(n);
+        if(at>=0)path.RemoveRange(at,path.Count-at);
+        else if(panel!=0 && panel!=n && panel!=10 && panel!=11)path.Add(panel);
+        if(n==2){
+            path.RemoveAll(id=>id==4 || id==5 || id==6 || id==7 || id==13);
+            selected=null;nameDraft=null;page=Math.Min(page,Math.Max(0,(g.Fish.Count-1)/4));
+        }
+        touched=null;panel=n;paused=false;toastEnd=0;hover="";hit.Clear();
+        if(n==SettingsPage)startupEnabled=ReadStartup();
+        if(n==SlotsPage)RefreshSlots();
+        Resize();InvalidateVisual();
+    }
+    bool NavigationAction(string k){
+        if(panel==0)return false;
+        if(k=="pause"){BackKey();return true;}
+        if(k=="outside" || k=="back"){
+            if(panel==10 && paused && k=="back")BackOne();
+            else BackKey();
+            return true;
+        }
+        if(k=="dismiss"){
+            if(panel==10 && !paused){paused=true;InvalidateVisual();}
+            else ClosePanel();
+            return true;
+        }
+        if(panel==10 && paused){
+            if(k=="leave")BackOne();
+            if(k=="resume")paused=false;
+            InvalidateVisual();return true;
+        }
+        return false;
+    }
+
+    static void TestRoutes(){
+        var g=TestPair();var p=new Pool(null,g,"");
+        p.reveal=0;p.Shot("quiet-window");
+        Assert(tools.Length==4 && tools.SequenceEqual(new[]{"games","b2","memory","studio"}) &&
+            !tools.Contains("b0") && !tools.Contains("toys") && !tools.Contains("b3"),"retired tool shortcuts");
+        for(int j=0;j<tools.Length;j++)Assert(p.Hit(new Point(176+j*56,338))==tools[j],"folded hit "+j);
+        var settings=new Point(302,58);
+        Assert(p.Hit(settings)!="settings" && p.Hit(new Point(337,57))!="desktop","hidden buttons");
+        p.reveal=1;p.Shot("toolbar");
+        Assert(p.Hit(new Point(337,57))=="desktop","expanded bar");
+        Assert(p.Hit(settings)=="settings","settings beside desktop");
+        p.Action(p.Hit(settings));Assert(p.panel==SettingsPage,"home settings");
+        p.BackKey();Assert(p.panel==0,"settings returns home");
+        p.Action("toys");Assert(p.panel==0,"toys live inside decor only");
+        p.Action("status");p.Action("decor");p.Action("games");p.Action("decor");p.BackKey();
+        Assert(p.panel==1,"no decor arcade cycle");
+        p.Action("dismiss");p.Action("games");p.Action("play0");p.Tick(.04,false);
+        p.Action("pause");double seconds=p.elapsed;p.Tick(.05,false);p.Shot("pause");
+        Assert(p.paused && p.elapsed==seconds && p.Hit(PanelScreen(new Point(330,250)))=="resume","pause freezes game");
+        p.Action("resume");p.Tick(.04,false);Assert(p.elapsed>seconds,"resume");
+        p.Finish();p.Action("again");p.Finish();p.BackKey();
+        Assert(p.panel==9 && p.path.Count==0,"replay returns to menu");
+        p.BackKey();Assert(p.panel==0,"arcade exit");
+        p.Detail(g.Fish[0]);p.Action("b2");p.BackKey();
+        Assert(p.panel==0,"direct profile to book");
+        for(int i=0;i<2;i++){g.Advance(28800);g.Upgrade();}
+        g.Advance(28800);p.Sync();
+        p.Action("b2");p.Action("next");p.Action("row0");var pet=p.selected;
+        Assert(pet!=null && p.page==1,"second page");
+        p.Action("dress");p.BackKey();Assert(p.panel==4 && p.selected==pet,"wardrobe return");
+        p.Action("inspect");p.Action("outside");p.Shot("profile");
+        Assert(p.panel==4 && p.selected==pet && p.Hit(PanelScreen(new Point(73,61)))=="back","3d return");
+        p.BackKey();Assert(p.panel==2 && p.page==1,"book keeps page");
+        p.Action("album");p.Action("dismiss");Assert(p.panel==0 && p.path.Count==0,"dismiss all");
+    }
+}

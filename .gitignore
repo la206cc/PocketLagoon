@@ -1,0 +1,18 @@
+# 测试输出、截图与历史版本留档（只保留在本地，不提交）
+/check/
+
+# 编译 / IDE 中间产物
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# 临时文件与备份
+*.bak
+*.old
+*.tmp
+*.zip
+Thumbs.db
+Desktop.ini
+.DS_Store
