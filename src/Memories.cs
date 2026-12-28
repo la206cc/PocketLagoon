@@ -36,12 +36,21 @@ public partial class Pool {
         if(memoryFish==null || !g.Fish.Contains(memoryFish))memoryFish=g.Fish[memoryPage*4];
         return memoryFish;
     }
+    bool ReadVisibleLetter(){
+        int index=panel==7?letter:panel==MemoryPage && memoryTab==1?memoryLetter:-1;
+        if(index<0 || index>=g.Mail.Count || !g.UnreadLetter(g.Mail[index]))return false;
+        g.Mail[index].Read=true;
+        return true;
+    }
     bool MemoryAction(string id){
         if(panel!=MemoryPage)return false;
         bool redraw=false,saved=false;
         if(id=="memoryTab0" || id=="memoryTab1"){
             int tab=id=="memoryTab0"?0:1;
-            if(memoryTab!=tab){memoryTab=tab;memoryLetter=-1;redraw=true;}
+            if(memoryTab!=tab){
+                memoryTab=tab;memoryLetter=-1;redraw=true;
+                if(tab==1 && g.HasMail)memoryMailPage=g.FirstUnreadLetter/4;
+            }
             else if(tab==1 && memoryLetter>=0){memoryLetter=-1;redraw=true;}
         }else if(id.StartsWith("memoryFish") && id.Length==11 && char.IsDigit(id[10])){
             int slot;
@@ -62,7 +71,10 @@ public partial class Pool {
         }else if(id=="memoryBook"){
             page=0;Open(2);return true;
         }else if(id.StartsWith("memoryMail")){
-            if(id=="memoryMailBack"){
+            if(id=="memoryMailUnread" && g.HasMail){
+                memoryLetter=g.FirstUnreadLetter;memoryMailPage=memoryLetter/4;
+                saved=ReadVisibleLetter();redraw=true;
+            }else if(id=="memoryMailBack"){
                 if(memoryLetter>=0){memoryLetter=-1;redraw=true;}
             }else if(id=="memoryMailPrev" || id=="memoryMailNext"){
                 int pages=(g.Mail.Count+3)/4;
@@ -73,8 +85,7 @@ public partial class Pool {
                 if(int.TryParse(id.Substring(10),out slot) && slot>=0 && slot<4){
                     int index=memoryMailPage*4+slot;
                     if(index<g.Mail.Count){
-                        var m=g.Mail[index];memoryLetter=index;
-                        if(m.Due<=g.Clock && !m.Read){m.Read=true;saved=true;}
+                        memoryLetter=index;saved=ReadVisibleLetter();
                         redraw=true;
                     }
                 }
@@ -94,7 +105,7 @@ public partial class Pool {
     void MemoryView(){
         Btn("memoryTab0","关系",244,45,72,31,memoryTab==0);
         Btn("memoryTab1","信笺",322,45,72,31,memoryTab==1);
-        if(g.HasMail)E(388,49,4,4,"#FF7C64",white,1.2);
+        if(g.HasMail)Badge(388,49);
         if(memoryTab==0)MemoryRelationView();
         else{
             if(memoryLetter>=0 && memoryLetter<g.Mail.Count)MemoryLetterView();
@@ -181,14 +192,15 @@ public partial class Pool {
             Txt(m.Name,x+14,y+42,11.5,sub,false,-1,110);
             Txt(arrived?memoryNotes[m.Place]:"还需 "+Garden.Duration(m.Due-g.Clock),x+14,y+62,11.5,arrived?ink:sub,false,-1,116);
             DrawFish(m.Kind,x+148,y+58,.22,1,t*4,0,false,false);
-            if(!arrived && !m.Read)E(x+178,y+8,3.5,3.5,"#FF7C64",white,1.2);
+            if(g.UnreadLetter(m))Badge(x+181,y+9);
         }
         if(pages>1){
             Btn("memoryMailPrev","‹",60,290,32,27,false,memoryMailPage>0);
             Txt((memoryMailPage+1)+" / "+pages,112,304,12,sub);
             Btn("memoryMailNext","›",132,290,32,27,false,memoryMailPage<pages-1);
         }
-        Txt("点一张明信片，再读一遍来信",260,334,12,sub,false);
+        if(g.HasMail)Btn("memoryMailUnread","查看新信",309,289,139,31,true);
+        Txt("点开明信片读信 · 旅途中的信会显示送达时间",260,337,12,sub,false);
     }
     void MemoryLetterView(){
         var m=g.Mail[memoryLetter];bool arrived=m.Due<=g.Clock;
@@ -204,6 +216,7 @@ public partial class Pool {
         Txt("—— "+m.Name,438,238,15,coral,true,1);
         Txt(arrived?"已收进回忆":"还在路上",82,264,12.5,mint,false,-1,200);
         Btn("memoryMailBack","返回信笺",60,310,130,31,true);
-        Txt("翻翻其他明信片",458,326,11.5,sub,false,1,128);
+        if(g.HasMail)Btn("memoryMailUnread","下一封未读",306,310,154,31,true);
+        else Txt("翻翻其他明信片",458,326,11.5,sub,false,1,128);
     }
 }

@@ -14,7 +14,11 @@ public partial class Pool {
     static readonly string[] scenes={"贝壳湾","落樱里","星光洞","莲叶池","沉船港","清水湾"};
     int lookIndex=-1;
     bool lookSea;
-    string tank{get{return tanks[g.Tank];}}
+    // Preview only the rendered scene. Autosave and breeding use the confirmed environment.
+    int DisplayTank {get{return panel==8 && !lookSea && lookIndex>=0?lookIndex:g.Tank;}}
+    int DisplayHabitat {get{return panel==8 && lookSea && lookIndex>=0?lookIndex:g.Habitat;}}
+    int DisplayLight {get{return panel==Studio && lightOffer>=0?lightOffer:g.Light;}}
+    string tank{get{return tanks[DisplayTank];}}
     // All four outlines are symmetric. Cache each scanline as it is used.
     static readonly double[,] wallInset=new double[4,366];
     internal static double GlassInset(int frame,double y){
@@ -31,7 +35,7 @@ public partial class Pool {
         return wallInset[frame,row];
     }
     void Rim(){
-        if(g.Tank==1){
+        if(DisplayTank==1){
             G(tank,null,"#FFC1CE",5);
             G("M31,97 Q-1,221 54,294 M489,97 Q521,221 466,294",null,"#8DFFFFFF",5);
             for(int i=0;i<2;i++){
@@ -39,7 +43,7 @@ public partial class Pool {
                 for(int j=0;j<5;j++){A(72*j);E(0,-8,6,8,"#FFF3FA/#FF759A",white,1);Pop();}
                 E(0,0,5,5,"#FFE781",white,1);Pop();
             }
-        }else if(g.Tank==2){
+        }else if(DisplayTank==2){
             for(int i=0;i<2;i++){
                 T(0,i==0?16:331);R(9,0,502,26,9,"#FFE6B1/#CF8243","#985B38",2.2);
                 L(17,5,502,5,"#FEEAC3",2);L(16,22,504,22,"#A7613F",1.4);
@@ -47,7 +51,7 @@ public partial class Pool {
                 Pop();
             }
             for(int i=0;i<2;i++){T(i==0?28:492,28);E(0,0,5,5,"#B17B3C/#FFDC94","#9D5E37",1);L(-2,-1,2,1,"#975835",1.5);Pop();}
-        }else if(g.Tank==3){
+        }else if(DisplayTank==3){
             G(tank,null,"#324668",10);G(tank,null,"#FFDA8D",4);
             G("M16,54 L48,32 H472 L504,54 M16,297 L81,339 H439 L504,297",null,"#FFD994",3);
             R(47,12,426,20,6,"#4B608A/#20304C","#FBD18A",2);
@@ -62,6 +66,7 @@ public partial class Pool {
     }
     void DecorPanel(){
         Pearl(325,62,9);Txt(g.Pearls.ToString(),367,62,15,ink);
+        Txt("点击预览 · 确认后生效",446,105,12,sub,false,1);
         Txt("水下背景",72,105,15,sub,true,-1);
         for(int i=0;i<scenes.Length;i++){
             int x=71+i*64;string id="sea"+i;bool on=g.Habitat==i,ok=g.OwnLook(true,i);
@@ -86,15 +91,21 @@ public partial class Pool {
             Btn("openUpgrade",max?"已是最大鱼缸":"搬家扩容",72,321,146,32,g.CanUpgrade,!max);
             Btn("studio",path.Contains(Studio)?"返回装饰":"摆放装饰",321,321,124,32,true);
         }else{
-            int cost=(lookSea?Garden.SeaPrices:Garden.FramePrices)[lookIndex];
-            Txt((lookSea?scenes:frames)[lookIndex]+" · "+cost+" 珍珠",73,338,14,ink,true,-1);
+            bool owned=g.OwnLook(lookSea,lookIndex);
+            int cost=owned?0:(lookSea?Garden.SeaPrices:Garden.FramePrices)[lookIndex];
+            Txt("预览 · "+(lookSea?scenes:frames)[lookIndex]+(owned?"":" · "+cost+" 珍珠"),73,338,13,ink,true,-1,154);
             Btn("cancelLook","取消",230,321,72,32);
-            Btn("buyLook",g.Pearls>=cost?"购买并使用":"还差 "+(cost-g.Pearls)+" 珍珠",309,321,139,32,true,g.Pearls>=cost);
+            Btn("buyLook",owned?"应用":g.Pearls>=cost?"购买并使用":"还差 "+(cost-g.Pearls)+" 珍珠",309,321,139,32,true,g.Pearls>=cost);
         }
     }
     bool hiddenPage;
     int previewKind;
     static readonly string[] rareHints={"一对长耳朵","六瓣小花鳃","顶着一颗星","叶脉般的鳍","金色小皇冠","会发光的翼"};
+    int recentRares;
+    void ViewRares(){
+        recentRares=g.NewRares;
+        g.NewRares=0;
+    }
     void HiddenAlbum(bool change){
         for(int i=0;i<Garden.Favorite.Length;i++){
             int k=Garden.Common+i;
@@ -105,7 +116,10 @@ public partial class Pool {
             bool wearing=change && selected.Look==k;
             R(x,y,122,91,16,hover==id?"#D6F8EE":known?"#FFF0CC/#FFF9EE":"#E5E8FB/#F1F4FC",wearing?mint:known?"#F2C375":white,wearing?2.5:1.3);
             if(known){
-                Spark(x+16,y+16,7,"#E7A432");Spark(x+104,y+43,4,"#FFBC56");
+                if((recentRares&(1<<k))!=0){
+                    R(x+6,y+6,28,18,9,"#FF8469");Txt("新",x+20,y+15,11,white);
+                }else Spark(x+16,y+16,7,"#E7A432");
+                Spark(x+104,y+43,4,"#FFBC56");
                 DrawFish(k,x+67,y+37,.64,1,1,0,false,false);
                 Txt(Garden.Styles[k],x+61,y+76,14,ink);
             }else{
@@ -116,13 +130,14 @@ public partial class Pool {
                 Txt(scenes[Garden.Favorite[i]]+" 更常见",x+61,y+76,12,sub,false);
             }
         }
-        Txt(change?"点亮后可换装":"繁殖或捡珍珠时偶遇",69,311,14,ink,true,-1);
+        Txt(change?"点亮后可换装":"仅跨种繁育有机会获得",69,311,14,ink,true,-1);
         Txt("已遇见 "+g.RareCount+" / "+Garden.Favorite.Length+"    ·    优先发现新伙伴",69,335,13,sub,false,-1);
         Btn(change?"original":"list",change?"换回原样":"返回鱼册",328,306,119,38,true);
     }
     void Album(){
         bool change=selected!=null;
         Btn("toggleRare",hiddenPage?"常规款":"隐藏款 "+g.RareCount+"/6",202,45,115,32,!hiddenPage);
+        if(!hiddenPage && g.NewRares!=0)Badge(310,50);
         Txt(g.Stars+" 星",405,61,14,coral,true,1);
         if(hiddenPage){HiddenAlbum(change);return;}
         int n=0;
@@ -143,16 +158,20 @@ public partial class Pool {
 
     }
     bool ExtraAction(string k){
-        if(k=="memory"){Open(MemoryPage);return true;}
+        if(k=="memory"){
+            ResetMemory();
+            if(g.HasMail){memoryTab=1;memoryMailPage=g.FirstUnreadLetter/4;}
+            Open(MemoryPage);return true;
+        }
         if(k=="decor"){Open(8);return true;}
         if(DecorFavoritesAction(k))return true;
         if(k=="sense"){g.IgnorePointer=!g.IgnorePointer;return true;}
         if(k=="toggleRare"){
             hiddenPage=!hiddenPage;
-            if(hiddenPage)g.NewRares=0;
+            if(hiddenPage)ViewRares();
             toastEnd=0;hit.Clear();InvalidateVisual();return true;
         }
-        if(k=="dress"){hiddenPage=selected.Look>=Garden.Common;Open(6);return true;}
+        if(k=="dress"){hiddenPage=selected.Look>=Garden.Common;if(hiddenPage)ViewRares();Open(6);return true;}
         if(k=="original"){selected.Costume=-1;Detail(selected);return true;}
         if(k=="games"){g.Day();Open(9);return true;}
         if(k=="again"){StartGame(game);return true;}
@@ -160,20 +179,28 @@ public partial class Pool {
         if(k.StartsWith("look")){
             int j=int.Parse(k.Substring(4));
             if(j>=Garden.Common && !g.Available(j))
-                Say("试试「"+scenes[Garden.Favorite[j-Garden.Common]]+"」 · 繁殖或捡珍珠都有机会",3);
+                Say("试试「"+scenes[Garden.Favorite[j-Garden.Common]]+"」 · 跨种繁育更容易遇见",3);
             else if(!g.Available(j))Say(Garden.Styles[j]+" · 再积累 "+(Garden.Need[j]-g.Stars)+" 星或等宝宝出生");
             else if(selected==null){previewKind=j;orbit=.83;tilt=.075;spin=true;Open(13);}
             else{selected.Costume=j;Detail(selected);}
             return true;
         }
+        return false;
+    }
+    bool LookAction(string k){
+        if(panel!=8)return false;
         if(k=="cancelLook" || k=="buyLook"){
-            if(k=="buyLook" && lookIndex>=0)g.EquipLook(lookSea,lookIndex,true);
-            lookIndex=-1;InvalidateVisual();return true;
+            if(k=="buyLook" && lookIndex>=0){
+                if(!g.EquipLook(lookSea,lookIndex,true))return true;
+                Save();
+            }
+            lookIndex=-1;RefreshShelf();return true;
         }
         if(k.StartsWith("sea")||k.StartsWith("tank")){
-            bool sea=k.StartsWith("sea");int i=int.Parse(k.Substring(sea?3:4));
-            lookSea=sea;lookIndex=g.EquipLook(sea,i,false)?-1:i;
-            toastEnd=0;InvalidateVisual();return true;
+            bool sea=k.StartsWith("sea");int i;
+            if(!int.TryParse(k.Substring(sea?3:4),out i) || i<0 || i>=(sea?scenes:frames).Length)return true;
+            lookSea=sea;lookIndex=i==(sea?g.Habitat:g.Tank)?-1:i;
+            toastEnd=0;RefreshShelf();return true;
         }
         return false;
     }

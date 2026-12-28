@@ -86,8 +86,15 @@ public partial class Pool {
         var preview=panel==Studio?trial:null;
         bool swap=preview!=null && preview.Floor;
         if(swap && preview.Foreground==front)ShowItem(preview);
-        foreach(var o in g.Ornaments)
-            if(!o.Stored && o.Foreground==front && !(swap && o.Floor))ShowItem(o);
+        foreach(var o in g.Ornaments){
+            if(o.Stored || o.Foreground!=front || (swap && o.Floor))continue;
+            if(DisplayTank==g.Tank)ShowItem(o);
+            else{
+                var copy=o.Copy();
+                copy.Move(o.X,o.Y,DisplayTank,ContentScale);
+                ShowItem(copy);
+            }
+        }
         if(!swap && preview!=null && preview.Foreground==front)ShowItem(preview);
     }
     Ornament TopDecorAt(Point pt,bool front){
@@ -195,13 +202,14 @@ public partial class Pool {
                 LightPreview(k,new Rect(x+3,455,86,42));
                 R(x+3,455,86,42,10,null,active?mint:offered?coral:hover==id?"#6DDCC8":"#CBE7E9",active||offered?2:1);
                 Txt(lightNames[k],x+46,514,14,ink);
-                Txt(active?"使用中":owned?"点击切换":Garden.LightPrices[k]+" 珍珠",x+46,537,13,active?mint:offered?coral:sub);
+                Txt(active?"使用中":offered?"预览中":owned?"点击预览":Garden.LightPrices[k]+" 珍珠",x+46,537,13,active?mint:offered?coral:sub);
             }
             if(lightOffer>=0 && lightOffer<Garden.LightCount){
-                int price=Garden.LightPrices[lightOffer];
-                Txt(lightNames[lightOffer]+" · "+price+" 珍珠",20,588,15,ink,true,-1,246);
+                bool available=g.OwnLight(lightOffer);
+                int price=available?0:Garden.LightPrices[lightOffer];
+                Txt("预览 · "+lightNames[lightOffer]+" · "+lightNotes[lightOffer],20,588,14,ink,true,-1,246);
                 Btn("lightCancel","取消",274,572,58,33);
-                Btn("lightBuy",g.Pearls<price?"还差 "+(price-g.Pearls)+" 珍珠":price+" 珍珠 · 购买并使用",338,572,160,33,true,g.Pearls>=price);
+                Btn("lightBuy",available?"应用":g.Pearls<price?"还差 "+(price-g.Pearls)+" 珍珠":price+" 珍珠 · 购买并使用",338,572,160,33,true,g.Pearls>=price);
             }else Txt(lightNames[g.Light]+" · "+lightNotes[g.Light],260,588,15,sub,false,0,474);
             return;
         }
@@ -381,11 +389,7 @@ public partial class Pool {
             else{
                 int light;
                 if(int.TryParse(id.Substring(5),out light) && light>=0 && light<Garden.LightCount){
-                    if(g.OwnLight(light)){
-                        if(g.EquipLight(light,false)){lightOffer=-1;Save();}
-                    }else{
-                        lightOffer=light;
-                    }
+                    lightOffer=g.Light==light?-1:light;
                 }
             }
             ClearSelection();

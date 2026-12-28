@@ -14,20 +14,28 @@ public partial class Pool {
     double savedLeft,savedTop;
     double duckWait;
     bool duckServed;
-    void HoverFeed(bool inside,double dt){
-        if(!inside){duckWait=0;duckServed=false;return;}
-        if(duckServed || (g.Fish.Count>0 && g.Clock<g.FeedAt) || (hoverToy<0 && g.Fish.Count==0))return;
+    Point servedAt;
+    const double HoverSeconds=1.25;
+    void UpdateToyHover(double dt,bool overWindow){
+        bool over=layer!=IntPtr.Zero?cursorOnDesktop:overWindow;
+        bool sensing=over && panel==0 && !pending && !dragging && !g.IgnorePointer;
+        int floating=sensing?ToyAt(finger):-1;
+        // The ball and boat can jump out from under a stationary pointer.
+        if(duckServed && sensing && floating<0 && (finger-servedAt).Length<3)return;
+        if(floating!=hoverToy){hoverToy=floating;duckWait=0;duckServed=false;}
+        if(hoverToy<0 || duckServed)return;
+        if(g.Fish.Count>0 && g.Clock<g.FeedAt){duckWait=0;return;}
         duckWait+=dt;
-        if(duckWait<1.25)return;
-        duckWait=0;duckServed=true;
-        if(hoverToy>=0)PlayToy(hoverToy);
+        if(duckWait<HoverSeconds)return;
+        duckWait=0;duckServed=true;servedAt=finger;
+        PlayToy(hoverToy);
         if(g.Fish.Count>0)Action("b0");
     }
     void DuckProgress(Point center){
         if(duckWait<=0 || duckServed)return;
         for(int i=0;i<20;i++){
             double a=i*Math.PI/10;
-            E(center.X+Sin(a)*29*g.ContentScale,center.Y-Cos(a)*27*g.ContentScale,2.45,2.45,i*1.25<20*duckWait?"#FFBC42":"#7AFFFFFF",white,.7);
+            E(center.X+Sin(a)*29*g.ContentScale,center.Y-Cos(a)*27*g.ContentScale,2.45,2.45,i*HoverSeconds<20*duckWait?"#FFBC42":"#7AFFFFFF",white,.7);
         }
     }
     string attachReason="";

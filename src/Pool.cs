@@ -223,7 +223,10 @@ public partial class Pool : FrameworkElement {
         if(sent!=g.Sent){
             Sync();page=Math.Min(page,Math.Max(0,(g.Fish.Count-1)/4));
             if(panel==7)letter+=g.Sent-sent;
-            if(memoryLetter>=0)memoryLetter+=g.Sent-sent;
+            if(memoryLetter>=0){
+                memoryLetter+=g.Sent-sent;
+                memoryMailPage=memoryLetter/4;
+            }
             if(selected!=null && !g.Fish.Contains(selected))Open(2);
             if(touched!=null && !school.Contains(touched))touched=null;
             Say("有小鱼出海啦 · 去鱼册看动态",4);Save();
@@ -232,6 +235,11 @@ public partial class Pool : FrameworkElement {
         born=g.Born;adults=g.Adults;
         if(t>=saveAt){g.Day();Save();saveAt=t+30;}
         if(idle){NoteActivity();RetryDesktop();return;}
+        // An open travel card can become a readable letter while it is on screen.
+        if(ReadVisibleLetter())Save();
+        if(panel==6 && hiddenPage && g.NewRares!=0){
+            recentRares|=g.NewRares;g.NewRares=0;Save();
+        }
         if(!testMode && UpdateIdleMode())return;
         dt=Math.Min(dt,.08);UpdateTools(dt);
         for(int i=fx.Count-1;i>=0;i--){
@@ -242,9 +250,7 @@ public partial class Pool : FrameworkElement {
         Sense();ArcadeTick(dt);
         if(g.Clock>=g.BonusAt && !g.PearlPlaced)PickPearlSpot();
         if(panel==13 && spin)orbit+=dt*.82;
-        int floating=(layer!=IntPtr.Zero?cursorOnDesktop:(g.Clean && IsMouseOver)) && panel==0 && !dragging && !g.IgnorePointer ? ToyAt(finger):-1;
-        if(floating!=hoverToy){hoverToy=floating;HoverFeed(false,0);}
-        HoverFeed(floating>=0,dt);
+        UpdateToyHover(dt,IsMouseOver);
         if(cursorOnDesktop && g.Clock>=g.BonusAt && Distance(finger.X,finger.Y,Gift)<25){
             pearlWait+=dt;
             if(pearlWait>=.85){pearlWait=0;Action("gift");}
@@ -269,6 +275,12 @@ public partial class Pool : FrameworkElement {
                 }
             }else if(s==collector){
                 Point goal=Gift;tx=goal.X;ty=goal.Y;pace=96;chasing=true;
+            }else if(i==0 && GuideFocusFish){
+                // Stay in the water between the toolbar and card. Slow down for a first touch.
+                bool petting=GuideStep==2;
+                tx=220+(petting?12:94)*Sin(t*(petting?.53:.37));
+                ty=145+4*Sin(t*.84);
+                pace=petting?86:51;
             }else if(Approach(s,cue,ref tx,ref ty,ref pace)){
                 greeting=cue==1 && s.Mood!=2;
                 chasing=cue!=1 && s.Mood!=2;
@@ -331,6 +343,7 @@ public partial class Pool : FrameworkElement {
         // of dropping every pellet in a centre ribbon.
         double x=92+((i*0.61803398875+0.17)%1)*336;
         double y=100+Math.Min(158,(t-feedEnd+4)*42)+((i*0.38196601125+0.13)%1)*18;
+        if(i==0 && GuideFocusFish)return new Point(208,Math.Min(144,y));
         return new Point(x,y);
     }
     bool Inside(Point p){return p.X>18 && p.X<502 && p.Y>68 && p.Y<332;}
@@ -339,6 +352,11 @@ public partial class Pool : FrameworkElement {
         int owner=VisibleAt(p);
         if(owner>0 && owner<=school.Count)return school[owner-1];
         if(owner!=0)return null;
+        if(GuideVisible && GuideStep==2 && school.Count>0){
+            var first=school[0];
+            double dx=(p.X-first.X)/(39*first.Scale+10),dy=(p.Y-SwimY(first))/(27*first.Scale+10);
+            if(dx*dx+dy*dy<=1)return first;
+        }
         Swimmer best=null;
         foreach(var s in school){
             double u=(p.X-s.X)/((37+14*Math.Abs(Sin(s.Turn)))*s.Scale);
@@ -398,13 +416,18 @@ public partial class Pool : FrameworkElement {
         mouse=start=e.GetPosition(this);
         pending=true;dragging=false;
         downKey=Hit(mouse);shellMoving=false;
+        // A moving bubble is judged where it was pressed, before it drifts on release.
+        if(panel==10 && !paused && game==0 && downKey=="arena"){
+            pending=false;e.Handled=true;GameInput("arena");return;
+        }
+        if(IgnoreRepeat(downKey,e.ClickCount)){pending=false;e.Handled=true;return;}
         if(downKey=="greet1"){shellStart=ReefPosition(1);touched=null;dragOK=false;CaptureMouse();return;}
         if(panel==Studio && IgnoreStudioPress(downKey,e.ClickCount)){
             pending=false;return;
         }
         if(panel==Studio && StartItemDrag(downKey,mouse)){dragOK=false;CaptureMouse();return;}
         // Keep the first fish even if its greeting animation moves it between clicks.
-        if(e.ClickCount==2 && panel==0 && !g.Clean && touched!=null && school.Contains(touched)){
+        if(e.ClickCount==2 && (downKey=="fish" || downKey=="water") && panel==0 && !g.Clean && touched!=null && school.Contains(touched)){
             var pet=touched.F;touched=null;pending=false;
             page=g.Fish.IndexOf(pet)/4;Detail(pet);return;
         }
@@ -435,9 +458,9 @@ public partial class Pool : FrameworkElement {
             if(e.Key==Key.S){e.Handled=true;QuickSave();return;}
             if(e.Key==Key.O && panel==0){e.Handled=true;Action("records");return;}
         }
-        if(panel==10 && e.Key==Key.Space && game==3){Action("strike");return;}
+        if(panel==10 && e.Key==Key.Space && game==3){if(!e.IsRepeat)Action("strike");e.Handled=true;return;}
         if(edit!=null){if(e.Key==Key.Enter)Action("rename");return;}
-        if(panel!=0)return;
+        if(panel!=0 || e.IsRepeat)return;
         if(e.Key==Key.H)CleanView(!g.Clean);
         if(e.Key==Key.L){g.Locked=!g.Locked;Say(g.Locked?"位置已锁定":"可以拖动了");Save();}
         if(e.Key==Key.D)Open(12);
@@ -471,8 +494,8 @@ public partial class Pool : FrameworkElement {
             return;
         }
         if(ToyAction(k) || ReefAction(k))return;
-        if(EditorAction(k))return;
-        int born=g.Born,adults=g.Adults;
+        if(EditorAction(k) || LookAction(k))return;
+        int born=g.Born,adults=g.Adults,priorTasks=g.GuideTasks;
         if(k=="inspect" && selected!=null){orbit=.83;tilt=.075;spin=true;Open(13);return;}
         if(panel==13){
             if(k=="spin")spin=!spin;
@@ -515,27 +538,32 @@ public partial class Pool : FrameworkElement {
                 break;
             case "b0":
                 if(g.Fish.Count==0){if(layer==IntPtr.Zero)Open(FishShop);return;}
-                if(!g.Feed()){Say("还在嚼呢，"+Garden.Duration(g.FeedAt-g.Clock)+" 后再喂吧",1.8);break;}
+                if(!g.Feed()){Say("还在嚼呢，"+Garden.Duration(g.FeedAt-g.Clock)+" 后再喂吧",1.8);return;}
                 foreach(var a in school){a.Ate=false;a.SnackAt=t+Rnd(.02,Temper(a.F)==1?1.18:.68);}
                 nextThought=t+4.5;
                 feedEnd=t+4;Say(g.LastFeedPearls>0?"开饭啦！  珍珠 +"+g.LastFeedPearls:g.Pearls>=Garden.PearlLimit?"开饭啦！珍珠已满":"开饭啦！今天的投喂珍珠已领完",2.6);Daily(1);break;
             case "b2":if(panel!=4)page=0;Open(2);break;
-            case "news":newsPage=0;Open(NewsPage);break;
+            case "news":newsPage=Math.Max(0,g.News.FindIndex(n=>!n.Read))/4;Open(NewsPage);break;
             case "newsOlder":if((newsPage+1)*4<g.News.Count)newsPage++;break;
             case "newsNewer":newsPage=Math.Max(0,newsPage-1);break;
             case "newsRead":if(panel==NewsPage)foreach(var n in g.News)n.Read=true;break;
+            case "newsRow0":case "newsRow1":case "newsRow2":case "newsRow3":
+                int rowIndex=newsPage*4+k[7]-'0';
+                if(panel==NewsPage && rowIndex<g.News.Count)g.News[rowIndex].Read=true;
+                break;
             case "breeding":Open(BreedingPage);break;
             case "openUpgrade":Open(3);break;
 
             case "prev":page=Math.Max(0,page-1);break;
             case "next":if((page+1)*4<g.Fish.Count)page++;break;
             case "list":Open(2);break;
-            case "album":selected=null;hiddenPage=g.NewRares!=0;g.NewRares=0;Open(6);break;
+            case "album":selected=null;hiddenPage=g.NewRares!=0;if(hiddenPage)ViewRares();Open(6);break;
             case "mail":
-                letter=Math.Max(0,g.Mail.FindIndex(m=>!m.Read && m.Due<=g.Clock));
-                Open(7);break;
-            case "older":if(letter<g.Mail.Count-1)letter++;break;
-            case "newer":if(letter>0)letter--;break;
+                letter=Math.Max(0,g.FirstUnreadLetter);
+                Open(7);ReadVisibleLetter();break;
+            case "nextUnread":if(panel==7 && g.HasMail){letter=g.FirstUnreadLetter;ReadVisibleLetter();}break;
+            case "older":if(letter<g.Mail.Count-1)letter++;ReadVisibleLetter();break;
+            case "newer":if(letter>0)letter--;ReadVisibleLetter();break;
             case "rename":
                 if(edit==null)return;
                 string name=edit.Text.Trim();
@@ -552,7 +580,7 @@ public partial class Pool : FrameworkElement {
                 if(k.StartsWith("row")){int n=page*4+int.Parse(k.Substring(3));if(n<g.Fish.Count)Detail(g.Fish[n]);}break;
         }
         CheckGrowth(born,adults);
-        if(k=="fish")SaveSoon();
+        if(k=="fish" && priorTasks==g.GuideTasks)SaveSoon();
         else if(k!="water" && k!="drag")Save();
     }
     void Detail(Pet f){

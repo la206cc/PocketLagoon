@@ -105,17 +105,21 @@ public partial class Pool {
         Assert(p.ItemAt(new Point(185,272))==second,"can drag covered ornament after cycling");
         p.Action("raiseItem");p.Action("storeItem");
         p.Action("decor");p.Action("sea2");p.Action("buyLook");
-        Assert(g.Habitat==0 && g.Pearls==0,"no credit");
+        Assert(g.Habitat==0 && p.DisplayHabitat==2 && g.Pearls==0,"no credit still previews");
         g.Pearls=150;p.Action("sea2");p.Action("cancelLook");
-        Assert(g.Pearls==150 && g.Habitat==0,"cancel background");
-        p.Action("sea2");p.Action("buyLook");p.Action("sea0");p.Action("sea2");
-        p.Action("tank1");p.Action("buyLook");p.Action("tank0");p.Action("tank1");
+        Assert(g.Pearls==150 && g.Habitat==0 && p.DisplayHabitat==0,"cancel background");
+        p.Action("sea2");p.Action("buyLook");p.Action("sea0");
+        Assert(p.DisplayHabitat==0 && g.Habitat==2,"owned background remains a preview");
+        p.Action("buyLook");p.Action("sea2");p.Action("buyLook");
+        p.Action("tank1");p.Action("buyLook");p.Action("tank0");
+        Assert(p.DisplayTank==0 && g.Tank==1,"owned frame remains a preview");
+        p.Action("buyLook");p.Action("tank1");p.Action("buyLook");
         Assert(g.Pearls==128 && g.Habitat==2 && g.Tank==1,"pay once for scenery");
         p.Action("studio");Assert(p.panel==Studio,"return to editor");
         string file=Path.GetFullPath("check/decor.xml"),message;
-        p.Action("sample24");g.Save(file);
+        p.Action("sample24");p.Action("decor");p.Action("tank2");p.Shot("frame-preview");g.Save(file);
         var saved=Garden.Load(file,out message);
-        Assert(saved.Pearls==128 && saved.Ornaments.Count==2 && saved.Ornaments[0].Flipped &&
+        Assert(saved.Tank==1 && saved.Habitat==2 && saved.Pearls==128 && saved.Ornaments.Count==2 && saved.Ornaments[0].Flipped &&
             saved.Ornaments[0].Size==1 && saved.Ornaments[0].X==185 && saved.Ornaments[0].Y==265 &&
             saved.InStorage(0)==1 && saved.OwnLook(true,2) && saved.OwnLook(false,1),"decor reload without trial");
         // A 3.x save lacks both ownership fields and the entire ornament collection.
@@ -124,7 +128,7 @@ public partial class Pool {
         var legacy=Garden.Load(old,out message);
         Assert(legacy.Ornaments.Count==0 && legacy.Pearls==42 && legacy.OwnLook(true,4) && legacy.OwnLook(false,2),"keep old scenery");
         g=Garden.Start();g.Pearls=130;p=new Pool(null,g,"");p.Action("studio");
-        p.Action("decor");p.Action("sea5");p.Action("studio");
+        p.Action("decor");p.Action("sea5");p.Action("buyLook");p.Action("studio");
         Assert(g.Habitat==Garden.Sand && g.Pearls==130,"clear sand without purchase");
         int[] kinds={2,24,11,7,1,5,10,20,21};int[] xs={84,145,111,406,435,364,376,175,320};
         int[] baseY={309,304,318,300,314,311,320,321,320};

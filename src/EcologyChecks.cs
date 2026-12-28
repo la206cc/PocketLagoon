@@ -37,11 +37,17 @@ public partial class Pool {
     static void CheckEcology(){
         var mixed=Garden.Start();mixed.Guide=4;
         mixed.BuyFish(0);mixed.BuyFish(1);mixed.Fish[1].Costume=0;
-        mixed.Advance(4500);
+        mixed.BirthMisses=3;mixed.Advance(3300);
         Pet a,b;mixed.Candidates(out a,out b);
-        Assert(mixed.Born==2 && mixed.Pair==0 && b==null,"different species even when dressed alike");
-        var preview=new Pool(null,mixed,"");preview.Action("b2");preview.Action("breeding");preview.Shot("eco-mismatch");
-        Assert(preview.Hit(PanelScreen(new Point(350,330)))=="shop","incompatible pair can shop");
+        Assert(mixed.Born==2 && mixed.Pair>0 && b!=null && a.Kind!=b.Kind,"mixed pair despite same costume");
+        var preview=new Pool(null,mixed,"");preview.Action("b2");preview.Action("breeding");preview.Shot("eco-mixed");
+        mixed.Advance(1200);
+        Assert(mixed.Fish[2].Kind>=Garden.Common && mixed.NewRares!=0,"mixed pair unlocks rare");
+        var same=TestPair();same.BirthMisses=3;same.Fish[1].Costume=1;same.Advance(4500);
+        Assert(same.Fish[2].Kind<Garden.Common && same.BirthMisses==3 && same.NewRares==0,"same parents cannot trigger or spend pity");
+        same.Fish[2].Growth=1;same.Fish[0].Love=same.Fish[1].Love=50;
+        same.Candidates(out a,out b);
+        Assert(a.Kind!=b.Kind,"mixed pair preferred among ready adults");
 
         var home=TestPair();home.Level=1;home.Fish[0].Costume=3;home.Advance(3600);
         Assert(home.Pair==0 && home.Born==2,"missing habitat pauses breeding");
@@ -114,6 +120,12 @@ public partial class Pool {
         probe.Advance(3600);
         var unread=WallpaperBadge(dock);
         probe.News[0].Read=true;
+        probe.NewRares=1<<Garden.Common;
+        Assert(unread.SequenceEqual(WallpaperBadge(dock)),"wallpaper keeps discovery badge after news read");
+        probe.NewRares=0;
+        probe.Mail.Add(new Letter{Due=probe.Clock});
+        Assert(unread.SequenceEqual(WallpaperBadge(dock)),"wallpaper includes delivered letters");
+        probe.Mail[0].Read=true;
         var clear=WallpaperBadge(dock);
         dock.layer=IntPtr.Zero;
         Assert(glass!=null && glass==dock.glassLayer && unread[2]>unread[1] &&

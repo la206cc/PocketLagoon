@@ -19,7 +19,7 @@ public partial class Garden {
     const double TimeTolerance=1e-7;
     public double NextDeparture;
     public List<LagoonEvent> News=new List<LagoonEvent>();
-    public bool HasNews {get{return News.Count>0 && !News[0].Read;}}
+    public bool HasNews {get{return News.Exists(n=>!n.Read);}}
     [System.Xml.Serialization.XmlIgnore] public int LastWishPearls;
 
     public int Credit(int amount){
@@ -92,21 +92,20 @@ public partial class Garden {
         return mood==Feeling.Cheerful?.1:mood==Feeling.Low?-.2:mood==Feeling.Calm?0:-1;
     }
     public double PairRate(Pet first,Pet second){
-        if(first==null || second==null || first==second || first.Kind!=second.Kind || Full)return 0;
+        if(first==null || second==null || first==second || Full)return 0;
         int score=EnvironmentScore;
         double a=Affinity(first),b=Affinity(second);
         if(score<Level || a<=-1 || b<=-1)return 0;
         return 1+.1*score+a+b;
     }
     // A ready pair outranks an unhappy pair, which outranks a future pair.
-    // Only a matching original species qualifies. Costumes never enter the ranking.
+    // Prefer mixed original species among equally ready pairs. Ignore costumes.
     public void Candidates(out Pet first,out Pet second){
         first=second=null;
         double bestWait=double.MaxValue,bestLove=-1;
         int bestRank=3;
         for(int i=0;i<Fish.Count;i++)for(int j=i+1;j<Fish.Count;j++){
             Pet a=Fish[i],b=Fish[j];
-            if(a.Kind!=b.Kind)continue;
             double wait=Math.Max(a.Remaining,b.Remaining);
             int rank=wait>0?2:Affinity(a)<=-1 || Affinity(b)<=-1?1:0;
             double love=a.Love+b.Love;
@@ -115,9 +114,14 @@ public partial class Garden {
             if(rank>bestRank)continue;
             if(rank==bestRank){
                 if(wait>bestWait)continue;
-                if(wait==bestWait && love<bestLove)continue;
-                if(wait==bestWait && love==bestLove &&
-                    (a.Id<first.Id || (a.Id==first.Id && b.Id<=second.Id)))continue;
+                if(wait==bestWait){
+                    bool mixed=a.Kind!=b.Kind,lastMixed=first.Kind!=second.Kind;
+                    if(!mixed && lastMixed)continue;
+                    if(mixed==lastMixed){
+                        if(love<bestLove)continue;
+                        if(love==bestLove && (a.Id<first.Id || (a.Id==first.Id && b.Id<=second.Id)))continue;
+                    }
+                }
             }
             first=a;second=b;bestRank=rank;bestWait=wait;bestLove=love;
         }

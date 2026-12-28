@@ -5,34 +5,142 @@ using System.Windows;
 
 public partial class Pool {
     static void CheckGuide(){
-        var g=Garden.Start();var p=new Pool(null,g,"");
+        CheckMatchRoute();
+        var file=Path.GetFullPath("check/guide-active.xml");
+        var g=Garden.Start();var p=new Pool(null,g,file);
         p.guideTestMode=true;
         Assert(p.ShouldShowGuideAtStart() && p.GuideStep==0,"guide starts on an empty tank");
         p.Shot("guide-start");
-        Assert(p.Hit(new Point(374,281))=="guideMain","guide primary button");
-        p.Action("guideMain");Assert(p.panel==FishShop,"guide opens shop");
-        p.Action("buyFish0");p.Action("payOffer");p.BackKey();
+        Assert(p.Hit(new Point(374,281))=="guideShop","guide primary button");
+        p.Action("guideFold");p.Shot("guide-folded");
+        Assert(p.Hit(new Point(402,203))=="guideFold" && p.Hit(new Point(374,281))!="guideShop","fold frees the tank");
+        p.Action("guideFold");p.Action("guideShop");Assert(p.panel==FishShop,"guide opens shop");
+        p.Shot("guide-shop");p.Action("buyFish0");p.Action("outside");
+        Assert(g.Pearls==6 && p.offer==-1 && p.panel==FishShop,"outside cancels pending purchase only");
+        p.Action("buyFish0");p.Action("payOffer");
         Assert(g.Fish.Count==1 && p.panel==0 && p.GuideStep==1,"guide advances after first fish");
         p.Shot("guide-feed");
-        p.Action("guideMain");Assert(g.FeedAt>0 && p.GuideStep==2,"guide feeds once");
+        p.finger=p.FloatAt(0);
+        Assert(p.TrialDuck && p.Hit(p.finger)=="splash0","guide duck available without a purchase");
+        p.UpdateToyHover(.85,true);p.Shot("guide-hover");p.UpdateToyHover(.4,true);
+        Assert(g.FeedAt>0 && p.GuideStep==2 && !p.TrialDuck && g.Floats.Count==0 && !g.OwnToy(0),"guide hover feeds once without granting a toy");
         p.Shot("guide-pet");
-        p.Action("guideMain");Assert(g.PlayAt>0 && p.GuideStep==3,"guide pets once");
+        for(int i=0;i<180;i++){
+            p.finger=new Point(335+i%3*5,270);p.Tick(.05,false);
+            Assert(p.SwimY(p.school[0])<170,"first fish stays above the guide");
+        }
+        var fish=p.school[0];p.Shot("guide-pet-ready");
+        Assert(fish.Ate && p.Hit(new Point(fish.X,p.SwimY(fish)))=="fish" && p.GuideStep==2,"direct pet remains available after feeding");
+        g.Play(g.Fish[0]);
+        Assert(p.GuideStep==2,"passive approach cannot skip manual pet");
+        p.Action("guidePet");Assert(g.PlayAt>0 && p.GuideStep==3,"guide pets once");
         p.Shot("guide-game");
-        p.Action("guideMain");Assert(p.panel==9,"guide opens arcade");
-        p.StartGame(0);p.score=6;p.Finish();p.ClosePanel();
+        Assert(new Pool(null,Garden.ReadSnapshot(file),"").GuideStep==3,"in-progress guide survives restart");
+        p.Action("guideGames");Assert(p.panel==9,"guide opens arcade");
+        p.Shot("guide-park");
+        p.StartGame(0);p.BackKey();p.Action("leave");
+        Assert(p.GuideStep==3 && g.Games==0,"quitting a round does not finish tutorial");
+        p.StartGame(0);p.Tick(.05,false);p.Shot("guide-first-bubble");
+        Assert(p.waitingForBubble && p.elapsed==0 && p.orbs.Count==1,"first bubble waits for input");
+        p.start=p.GameScreen(new Point(150,155));p.Action("arena");
+        Assert(p.waitingForBubble && p.score==0,"missing the bubble does not start timer");
+        p.start=p.GameScreen(new Point(260,205));p.Action("arena");p.Tick(.05,false);
+        Assert(!p.waitingForBubble && p.elapsed>0 && p.score==1,"first hit starts timer and scores");
+        p.score=6;p.Finish();p.Shot("guide-result");
+        Assert(p.Hit(new Point(367,296))=="dismiss" && p.Hit(new Point(101,150))=="" && p.Hit(new Point(40,150))=="outside","result respects card bounds");
+        p.Action("dismiss");
         Assert(g.Games==1 && g.Stars==4 && p.GuideStep==4,"guide completes after a game and daily wish");
         p.Shot("guide-done");
         Assert(p.Hit(new Point(374,281))=="guideDesktop","guide desktop button");
         p.Action("guideStay");Assert(g.Guide==4 && !p.GuideActive,"guide can be dismissed");
 
-        var skipped=Garden.Start();var q=new Pool(null,skipped,"");q.guideTestMode=true;
+        var skipped=Garden.Start();var q=new Pool(null,skipped,Path.GetFullPath("check/guide-skipped.xml"));q.guideTestMode=true;
         q.Action("guideSkip");Assert(skipped.Guide==4,"guide skip");
+        q.Action("settings");q.Action("guideOpen");Assert(q.GuideStep==0 && q.GuideActive && q.panel==0,"resume skipped tutorial");
+        skipped.Pearls=1;q.Shot("guide-short");
+        Assert(q.Hit(new Point(374,281))=="guideGames","poor player can earn pearls");
+        skipped.GamePrizesToday=Garden.DailyGamePrizes;q.Shot("guide-wait");
+        Assert(q.Hit(new Point(374,281))=="guideShop","no reward promise after daily limit");
+        int games=g.Games,stars=g.Stars,marks=g.Marks,pearls=g.Pearls;
+        p.Action("settings");p.Action("guideOpen");
+        Assert(p.GuideStep==1 && g.Games==games && g.Stars==stars && g.Marks==marks && g.Pearls==pearls && g.Fish.Count==1,"replay preserves progress");
         var legacy=Path.GetFullPath("check/guide-legacy.xml");
-        g.Guide=0;g.Save(legacy);
+        g.Guide=0;g.GuideVersion=1;g.Save(legacy);
+        Assert(new Pool(null,Garden.ReadSnapshot(legacy),"").GuideStep==4,"previous guide version keeps progress");
         File.WriteAllText(legacy,File.ReadAllText(legacy).Replace("<GuideVersion>1</GuideVersion>",""));
         Assert(Garden.ReadSnapshot(legacy).Guide==4,"existing saves skip the guide");
     }
+    static void CheckMatchRoute(){
+        var file=Path.GetFullPath("check/guide-match.xml");
+        var g=Garden.Start();g.Pearls=90;g.Stars=99;
+        var p=new Pool(null,g,file);p.guideTestMode=true;
+        p.Action("guideShop");p.Action("stockNext");p.Action("stockNext");
+        p.Action("peek15");p.Shot("guide-preview");
+        Assert(p.Hit(PanelScreen(new Point(348,60)))=="pickPreview","select from shop preview");
+        p.Action("pickPreview");p.Shot("guide-confirm");
+        Assert(p.panel==FishShop && p.offer==15 && p.stockPage==2 && g.Pearls==90,"preview locates item without spending");
+        p.Action("payOffer");g.Fish[0].Costume=1;
+        int balance=g.Pearls;
+        g.GuideTasks=Garden.GuideAll;
+        p.Action("guideMatch");p.Shot("guide-cross-kind");
+        Assert(g.Guide==4 && p.panel==FishShop && p.offer==0 && p.stockPage==0 && g.Pearls==balance,"suggest affordable mixed partner without charging");
+        p.Action("outside");p.Action("outside");
+        Assert(p.panel==BreedingPage && g.Fish.Count==1 && g.Pearls==balance,"back cancels preselection");
+        p.Shot("guide-breed-one");
+        Assert(p.Hit(PanelScreen(new Point(353,197)))=="match","empty parent slot offers partner");
+        p.Action("list");p.Action("match");p.Action("cancelOffer");p.Action("stockNext");p.Action("stockNext");p.Action("peek15");p.Action("pickPreview");
+        p.Action("payOffer");p.Action("payOffer");p.Shot("guide-pair");
+        Assert(p.panel==BreedingPage && g.Fish.Count==2 && g.Fish[1].Kind==15 && !g.Full &&
+            g.Pearls==balance-Garden.FishPrices[15] && Garden.ReadSnapshot(file).Fish.Count==2,"confirm exactly once and return to pair");
+        p.BackKey();Assert(p.panel==2,"return to book without a shop loop");
+        p.Action("album");p.Action("look15");
+        Assert(!p.ShopPreview,"album inspection has no purchase action");
+        p.ClosePanel();
+        var poor=Garden.Start();poor.BuyFish(1);poor.Pearls=1;
+        var q=new Pool(null,poor,"");q.Action("b2");q.Action("match");q.Shot("guide-match-poor");
+        Assert(q.Hit(PanelScreen(new Point(380,335)))!="payOffer","insufficient funds disable confirmation");
+        q.Action("payOffer");Assert(poor.Fish.Count==1 && poor.Pearls==1,"no charge on failed match");
+        poor.Pearls=2;q.Action("payOffer");
+        Assert(poor.Fish[1].Kind==0 && q.panel==BreedingPage && poor.Pearls==0,"cross partner returns to breeding");
+    }
+    static void CheckNotifications(){
+        string path=Path.GetFullPath("check/notifications.xml");
+        var g=TestPair();var p=new Pool(null,g,path);
+        for(int i=0;i<6;i++){
+            g.News.Add(new LagoonEvent{Kind=0,Name="橘子",Read=i<4});
+            g.Mail.Add(new Letter{Kind=1,Name="泡泡",Due=i<4?20:0});
+        }
+        Assert(g.HasMail && g.HasNews && g.BookBadge && g.HasNotifications,"unread items beyond first page");
+        p.reveal=1;p.Shot("notices-home");
+        p.Action("b2");p.Shot("notices-book");
+        p.Action("news");p.Shot("notices-later");
+        Assert(p.newsPage==1 && p.Hit(PanelScreen(new Point(160,121)))=="newsRow0","news locates first unread");
+        p.Action("newsRow0");
+        Assert(g.News[4].Read && g.HasNews && Garden.ReadSnapshot(path).News[4].Read,"single read persisted");
+        p.Action("newsRead");Assert(!g.BookBadge && g.HasMail && g.HasNotifications,"no duplicate mail badge on book");
+        p.BackKey();p.Action("mail");p.Shot("notices-mail");
+        Assert(p.letter==4 && g.Mail[4].Read && g.HasMail,"book opens first arrived letter");
+        p.ClosePanel();p.Action("memory");p.Shot("notices-cards");
+        Assert(p.memoryMailPage==1 && !g.Mail[5].Read,"inbox opens first unread page");
+        p.Action("memoryMailUnread");
+        Assert(p.memoryLetter==5 && !g.HasNotifications && !Garden.ReadSnapshot(path).HasMail,"last read syncs");
+        p.Action("memoryMailBack");p.Action("memoryMailPrev");p.Action("memoryMail0");
+        p.Tick(19,false);Assert(!g.Mail[0].Read && !g.HasMail,"no early read");
+        p.Tick(1.1,false);
+        Assert(g.Mail[0].Read && g.HasMail && !g.Mail[1].Read && Garden.ReadSnapshot(path).Mail[0].Read,"open postcard arrives");
+        p.ClosePanel();p.Action("b2");p.Action("mail");p.Action("nextUnread");
+        Assert(g.Mail[1].Read && g.Mail[2].Read && !g.Mail[3].Read,"jump does not clear other letters");
+        p.Action("older");Assert(!g.HasNotifications,"page reads final mail");
+        p.BackKey();g.Seen|=1<<18;g.NewRares=1<<18;
+        Assert(g.BookBadge && !g.HasMail && !g.HasNews,"discovery only");
+        p.Action("album");Assert(!g.HasNotifications && p.recentRares==(1<<18),"locate new discovery");
+        g.Seen|=1<<19;g.NewRares=1<<19;p.Tick(.03,false);
+        Assert(p.recentRares==((1<<18)|(1<<19)) && !Garden.ReadSnapshot(path).HasNotifications,"discovery arrives in open album");
+        p.Action("toggleRare");p.Action("toggleRare");
+        Assert(p.recentRares==0,"new labels expire on second visit");
+    }
     static void CheckMemories(){
+        CheckNotifications();
         var empty=Garden.Start();empty.Guide=4;
         var p=new Pool(null,empty,"");
         p.Action("memory");Assert(p.panel==MemoryPage,"memory section opens");
@@ -46,7 +154,8 @@ public partial class Pool {
         g.Mail.Add(new Letter{Name=g.Fish[1].Name,Kind=g.Fish[1].Look,Place=0,Due=g.Clock+600,Read=false});
         p=new Pool(null,g,"");
         p.Action("memory");Assert(p.panel==MemoryPage,"memory opens with fish");
-        p.Shot("memory-relations");
+        Assert(p.memoryTab==1 && g.HasMail,"badge goes straight to unread cards without opening");
+        p.Action("memoryTab0");p.Shot("memory-relations");
         Assert(p.Hit(PanelScreen(new Point(128,117)))=="memoryFish0","memory fish row hit");
         p.Action("memoryFish1");Assert(p.memoryFish==g.Fish[1],"memory selects fish");
         p.Shot("memory-relations-2");

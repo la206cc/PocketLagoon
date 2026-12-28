@@ -17,13 +17,13 @@ public partial class Pool {
     };
 
     void DrawLighting(){
-        DrawLightEffect(g.Light,new Rect(0,0,520,368),g.Quiet?0:t);
+        DrawLightEffect(DisplayLight,new Rect(0,0,520,368),g.Quiet?0:t);
     }
     // A very light atmospheric glaze over the animals and front ornaments.
     // The substantial lighting is in LightingRigs (3D normals) and behind the
     // fish; this only keeps foreground elements in the same colour climate.
     void DrawLightingWrap(){
-        switch(g.Light){
+        switch(DisplayLight){
             case 0:R(0,8,520,124,0,"#10FFE8B0/#00FFE8B0");break;
             case 1:
                 R(0,8,520,354,0,"#0E15457A/#00132E52");
@@ -43,7 +43,7 @@ public partial class Pool {
     }
     void LightPreview(int style,Rect r){
         d.PushClip(new RectangleGeometry(new Rect(r.X,r.Y,r.Width,r.Height),10,10));
-        d.DrawImage(WaterScene(g.Habitat,style),r);
+        d.DrawImage(WaterScene(DisplayHabitat,style),r);
         DrawLightEffect(style,r,style*0.9);
         Pop();
     }

@@ -30,7 +30,7 @@ public partial class Pool {
     List<Orb> orbs=new List<Orb>();
     int game,score,got,seq,tries,round,lit,mark;
     double elapsed,phaseStart,spawn,lastHit,gateX,gateY,hero,center;
-    bool newRecord,dailyPrize,gameRewarded;
+    bool newRecord,dailyPrize,gameRewarded,waitingForBubble;
     int gameRewardStars,gameRewardPearls;
     double gameRewardCare;
     double Signal {get{return 260+158*Sin((elapsed-phaseStart)*(2.8+round*.23)-1.57);}}
@@ -38,15 +38,18 @@ public partial class Pool {
         Open(10);game=index;score=seq=round=0;tries=2;lit=-1;elapsed=0;spawn=0;phaseStart=0;lastHit=-2;
         gameRewarded=false;gameRewardStars=gameRewardPearls=0;gameRewardCare=0;
         orbs.Clear();pattern.Clear();hero=205;mark=0;
+        waitingForBubble=index==0 && GuideActive && g.Games==0;
+        if(waitingForBubble)orbs.Add(new Orb{X=260,Y=205,Good=true});
         for(int i=0;i<3;i++)pattern.Add(rand.Next(4));
         gateX=455;gateY=Rnd(149,269);center=Rnd(145,380);
     }
     void Finish(){
-        if(panel!=10 || paused)return;
+        if(panel!=10 || paused || waitingForBubble)return;
         g.Day();
         got=score>=levels[game,2]?3:score>=levels[game,1]?2:score>=levels[game,0]?1:0;
         newRecord=score>g.Best[game];g.Best[game]=Math.Max(score,g.Best[game]);
         g.Games++;
+        if(g.Guide==0)g.GuideTasks|=Garden.GuidePlayed;
         gameRewarded=g.GamePrizesToday<Garden.DailyGamePrizes;
         gameRewardStars=gameRewarded?got:0;
         gameRewardPearls=gameRewarded && score>0?1+got:0;
@@ -65,7 +68,7 @@ public partial class Pool {
         mark=success?1:-1;lastHit=elapsed;
     }
     void ArcadeTick(double dt){
-        if(panel!=10 || paused)return;
+        if(panel!=10 || paused || waitingForBubble)return;
         elapsed+=dt;
         if(game==0){
             if(elapsed>=18){Finish();return;}
@@ -103,6 +106,11 @@ public partial class Pool {
             for(int i=orbs.Count-1;i>=0;i--){
                 var b=orbs[i];
                 if(Distance(b.X,b.Y,GameLocal(start))>25)continue;
+                if(waitingForBubble){
+                    waitingForBubble=false;
+                    // Replace the opening bubble, keeping the ordinary spawn cadence.
+                    spawn=.66;
+                }
                 Pulse(b.Good);score=Math.Max(0,score+(b.Good?1:-1));orbs.RemoveAt(i);break;
             }
         }
@@ -122,18 +130,19 @@ public partial class Pool {
         for(int i=0;i<4;i++){
             int x=66+(i%2)*197,y=94+(i/2)*84;string id="play"+i;
             Target(id,x,y,189,77);
-            R(x,y,189,77,15,hover==id?"#D5F6E9":new[]{"#FFF2D7","#ECF0FF","#DCF7FC","#FFEAF1"}[i],white,1.4);
+            bool first=i==0 && GuideActive && GuideStep==3;
+            R(x,y,189,77,15,hover==id?"#D5F6E9":new[]{"#FFF2D7","#ECF0FF","#DCF7FC","#FFEAF1"}[i],first?mint:white,first?2.2:1.4);
             if(i==0){Bubble(x+30,y+36,20);Pearl(x+30,y+36,13);}
             if(i==1)for(int j=0;j<4;j++)E(x+21+j%2*18,y+28+j/2*18,8,8,pads[j],white,1.2);
             if(i==2){E(x+31,y+38,11,24,null,"#FFB355",4);DrawFish(10,x+34,y+38,.4,1,t*4,0,false,false);}
             if(i==3)Heart(x+30,y+36,19+2*Sin(t*5));
             Txt(games[i],x+57,y+18,16,ink,true,-1);
             Txt(tips[i],x+57,y+40,13,sub,false,-1);
-            Txt("最佳  "+g.Best[i],x+57,y+60,12,mint,true,-1);
+            Txt(first?"推荐先玩 · 18 秒":"最佳  "+g.Best[i],x+57,y+60,12,mint,true,-1);
         }
         Txt("今日游戏奖励  "+Math.Min(g.GamePrizesToday,Garden.DailyGamePrizes)+" / "+Garden.DailyGamePrizes+" 局",260,263,12,mint,true,0);
         Txt("今日心愿",72,282,16,ink,true,-1);
-        Txt(g.Marks==7?"已收下 3 星和 6 珍珠":"集齐奖励  3 星 + 6 珍珠",444,282,13,coral,true,1);
+        Txt(g.Marks==7?"今日心愿奖励已结算":"集齐奖励  3 星 + 6 珍珠",444,282,13,coral,true,1);
         string[] tasks={"喂一次鱼","摸摸小鱼","玩完一局"};
         for(int i=0;i<3;i++){
             int x=70+i*128;bool done=(g.Marks&(1<<i))!=0;
@@ -144,6 +153,7 @@ public partial class Pool {
         }
     }
     string GameHintText(){
+        if(waitingForBubble)return "点金泡加分，躲开紫泡  ·  准备好再开始";
         if(game==0)return "剩余 "+Math.Ceiling(Math.Max(0,18-elapsed))+" 秒   ·   金色 +1    紫色 −1";
         if(game==1){
             double since=elapsed-phaseStart-.45;
@@ -167,6 +177,11 @@ public partial class Pool {
         R(65,92,390,220,0,"#56133856");
         if(game==0){
             if(!paused)GameTarget("arena",65,92,390,220);
+            if(waitingForBubble && !paused){
+                E(260,205,31,31,null,"#DBFFF7D0",2+Sin(t*5)*.7);
+                Txt("点这颗金泡开始",260,145,18,white);
+                Txt("第一颗也计分 · 计时 18 秒",260,263,14,white);
+            }
             foreach(var o in orbs){
                 Bubble(o.X,o.Y,24);
                 if(o.Good)Pearl(o.X,o.Y,16);
@@ -211,18 +226,24 @@ public partial class Pool {
             R(64,91,392,222,20,"#DA21475C");
             Txt("休息一下",260,151,22,white);
             Txt("当前得分  "+score+"    ·    退出本局不结算",260,191,15,"#DDFFFF");
+            GameTarget("",64,91,392,222);
             GameBtn("leave","退出本局",108,234,140,40,false);
             GameBtn("resume","继续游戏",271,234,140,40,true);
         }
     }
     void DrawTankArcade(){
-        if(panel==11){DrawTankResult();return;}
+        if(panel==11){
+            Target("outside",0,0,520,H);
+            Target("",58,78,404,250);
+            DrawTankResult();return;
+        }
+        if(paused)Target("outside",0,0,520,H);
         d.PushClip(Geo(tank));
         R(0,36,520,68,0,"#D9FFFFFF/#00FFFFFF");
         Pop();
         Txt(games[game],62,65,18,ink,true,-1,220);
-        Txt("得分  "+score,447,65,17,mint,true,1,100);
-        Small(paused?"back":"pause",464,75);
+        Txt("得分  "+score,430,65,17,mint,true,1,100);
+        if(!paused)Small("pause",464,75);
         Txt(paused?"已暂停 · 继续游戏或退出本局":GameHintText(),260,86,13.5,ink,true,0,390);
         PushGame();
         GameView();
@@ -240,14 +261,26 @@ public partial class Pool {
             int x=206+i*54;E(x,151,27,27,i<got?"#FFF0CC":"#EBF1F6");
             Spark(x,151,22,i<got && gameRewarded?"#F9A32B":"#B9CDD6");
         }
-        if(gameRewarded){
+        if(dailyPrize){
+            Txt("合计   星星 +"+(gameRewardStars+3)+"     珍珠 +"+(gameRewardPearls+g.LastWishPearls),260,195,17,mint);
+            Txt("含今日心愿奖励   3 星 · "+g.LastWishPearls+" 珍珠",260,221,14,ink);
+            string roundNote=!gameRewarded?"今日游戏奖励已领完":got==0?"本局达到 "+levels[game,0]+" 分可得第一颗星":
+                "本局 "+got+" 星 · 成长加速 "+gameRewardCare+" 秒";
+            Txt(roundNote,260,246,13,sub,false);
+        }else if(gameRewarded){
             Txt("星星 +"+gameRewardStars+"     珍珠 +"+gameRewardPearls+"     成长 +"+gameRewardCare+" 秒",260,195,15.5,mint);
-            Txt(dailyPrize?"今日心愿达成，额外获得 3 星和 "+g.LastWishPearls+" 珍珠":got<3?"下一颗星需要 "+levels[game,got]+" 分":"三星达成！去试试其他小游戏吧",260,227,14,sub,false,0,360);
+            Txt(got<3?"下一颗星需要 "+levels[game,got]+" 分":"三星达成！去试试其他小游戏吧",260,227,14,sub,false,0,360);
         }else{
             Txt("今日 3 次奖励已领完，本局只记录成绩",260,195,15.5,mint);
-            Txt(dailyPrize?"今日心愿达成，额外获得 3 星和 "+g.LastWishPearls+" 珍珠":newRecord?"新纪录已记下，明天再来领取星星与珍珠":"明天再来领取奖励，今天还可以练习破纪录",260,227,14,sub,false,0,360);
+            Txt(newRecord?"新纪录已记下，明天再来领取星星与珍珠":"明天再来领取奖励，今天还可以练习破纪录",260,227,14,sub,false,0,360);
         }
-        Btn("games","返回乐园",78,282,170,38);
-        Btn("again","再来一次",272,282,170,38,true);
+        if(GuideActive){
+            Btn("games","返回乐园",78,278,110,38);
+            Btn("again","再来一次",196,278,110,38);
+            Btn("dismiss","继续引导",314,278,128,38,true);
+        }else{
+            Btn("games","返回乐园",78,282,170,38);
+            Btn("again","再来一次",272,282,170,38,true);
+        }
     }
 }

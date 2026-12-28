@@ -70,13 +70,14 @@ public partial class Pool {
         var g=Garden.Start();var p=new Pool(null,g,file);
         Assert(g.Fish.Count==0 && g.Ornaments.Count==0 && g.OwnedResidents==0 && g.Residents==0 && !g.Feed(),"start empty");
         p.Tick(.05,false);p.Shot("empty");p.Save();
-        p.HoverFeed(true,2);
+        p.finger=new Point(241,58);p.UpdateToyHover(2,true);
         Assert(p.Hit(new Point(77,276))=="water" && p.ToyAt(new Point(241,58))<0 && p.panel==0,"empty water interactions");
         Assert(Garden.ReadSnapshot(file).Fish.Count==0,"reload empty tank");
         p.Action("status");p.Shot("empty-status");p.ClosePanel();
         for(int i=2;i<4;i++){p.StartGame(i);p.Shot("empty-game-"+i);p.ClosePanel();}
         p.Action("b2");p.Shot("empty-book");p.Action("shop");p.Shot("fish-shop");
         Assert(p.Hit(PanelScreen(new Point(128,182)))=="buyFish0","open shop");
+        Assert(p.Hit(PanelScreen(new Point(128,295)))=="" && p.Hit(PanelScreen(new Point(128,240)))=="peek11","disabled price does not open preview");
         p.Action("buyFish0");p.BackKey();Assert(g.Pearls==6 && p.panel==FishShop,"cancel fish");
         p.Action("buyFish0");p.Shot("fish-confirm");p.Action("payOffer");p.Action("payOffer");
         Assert(g.Fish.Count==1 && g.Pearls==4 && Garden.ReadSnapshot(file).Fish.Count==1,"one fish purchase");

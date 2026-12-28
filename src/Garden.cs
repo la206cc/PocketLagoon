@@ -25,7 +25,11 @@ public class Letter {
 public partial class Garden {
     public int FamilyVersion;
     public List<Letter> Mail=new List<Letter>();
-    public bool HasMail {get{return Mail.Any(x=>!x.Read && x.Due<=Clock);}}
+    public bool UnreadLetter(Letter m){return !m.Read && m.Due<=Clock;}
+    public int FirstUnreadLetter {get{return Mail.FindIndex(UnreadLetter);}}
+    public bool HasMail {get{return FirstUnreadLetter>=0;}}
+    public bool BookBadge {get{return HasNews || NewRares!=0;}}
+    public bool HasNotifications {get{return BookBadge || HasMail;}}
     public static readonly int[] Caps={3,5,8,12,16}, Prices={16,50,120,220};
     // 3.22: care is deliberately slower. Feeding and petting are mostly about
     // growth, affection and the moment; only the first few each day pay pearls.
@@ -40,7 +44,9 @@ public partial class Garden {
     public static readonly int[] Need={0,0,3,6,10,15,21,28,36,45,0,1,4,8,13,19,26,34};
     public int Tank, Habitat, Stars, Games, Today, Marks;
     // 0 = the first-run guide is still active; 4 = finished or skipped.
-    public int Guide, GuideVersion;
+    public int Guide, GuideVersion, GuideTasks;
+    public const int GuideFed=1, GuidePetted=2, GuidePlayed=4;
+    public const int GuideAll=GuideFed|GuidePetted|GuidePlayed;
     public int[] Best=new int[4];
     public bool IgnorePointer;
     public bool Locked, Clean;
@@ -71,7 +77,7 @@ public partial class Garden {
     }
     public int BirthLimit { get { return RareCount==0?4:7; } }
     int BabyKind(Pet first,Pet second){
-        if(++BirthMisses>=BirthLimit || Roll()<.12+.025*(BirthMisses-1)){
+        if(first.Kind!=second.Kind && (++BirthMisses>=BirthLimit || Roll()<.12+.025*(BirthMisses-1))){
             BirthMisses=0;return DrawRare();
         }
         foreach(int species in Order)if((Seen&(1<<species))==0)return species;
@@ -80,10 +86,8 @@ public partial class Garden {
     public int PearlVisitor(){
         if(++ShellMisses<VisitorPity && Roll()>=VisitorChance)return -1;
         ShellMisses=0;
-        int kind=DrawRare();
-        if(!Available(kind))NewRares|=1<<kind;
-        Seen|=1<<kind;
-        return kind;
+        var known=Enumerable.Range(0,Common).Where(Available).ToArray();
+        return known[(int)(Roll()*known.Length)];
     }
     public void Day(){
         int date=(int)(DateTime.Today.Ticks/TimeSpan.TicksPerDay);
@@ -125,7 +129,7 @@ public partial class Garden {
     public double PairTime {get {return LifeTimeScale*(Born==2?75:Math.Min(900,180+(Born-3)*35.0));} }
     public static double GrowTime(Pet p){return LifeTimeScale*(p.Id<=2?750:2100+Math.Min(p.Generation,5)*300);}
     public static Garden Start(){
-        var g=new Garden{MarketStart=true,ToyShelf=true,SandLayer=true,Guide=0,GuideVersion=1,FamilyVersion=CurrentFamilyVersion};g.SchedulePearl();
+        var g=new Garden{MarketStart=true,ToyShelf=true,SandLayer=true,Guide=0,GuideVersion=2,FamilyVersion=CurrentFamilyVersion};g.SchedulePearl();
         return g;
     }
     public bool MarketStart;
@@ -150,6 +154,7 @@ public partial class Garden {
         Day();
         LastFeedPearls=0;
         if(Fish.Count==0 || Clock<FeedAt)return false;
+        if(Guide==0)GuideTasks|=GuideFed;
         FeedAt=Clock+FeedCooldown;
         if(FeedPearlsToday<DailyFeedPearls){FeedPearlsToday++;LastFeedPearls=Credit(FeedPearl);}
         foreach(var f in Fish){f.Love+=1;f.LastMeal=Clock;f.CheerUntil=Clock+CheerTime;}
@@ -169,6 +174,7 @@ public partial class Garden {
     }
     public bool PetFish(Pet f) {
         if(f==null || !Fish.Contains(f))return false;
+        if(Guide==0)GuideTasks|=GuidePetted;
         f.Love+=1;Comfort(f);
         return TryPlay(f,2);
     }
@@ -186,7 +192,7 @@ public partial class Garden {
     }
     public string Next(){
         if(Fish.Count==0)return "去水族小铺挑选第一条小鱼";
-        if(Fish.Count==1)return "再养一条同种鱼，给宝宝留一个空位";
+        if(Fish.Count==1)return "再养一条鱼，跨种繁育有机会出隐藏款";
         if(Full) {
             if(Level==Prices.Length)return Adults>2?"满缸暂停繁育 · 可从档案送成鱼旅行":"满缸暂停繁育 · 有 3 条成鱼后可送行";
             if(CanUpgrade)return "小家住满啦 · 去「装饰 → 鱼缸」搬家扩容";
@@ -194,9 +200,9 @@ public partial class Garden {
         }
         Pet first,second;
         Candidates(out first,out second);
-        if(second==null)return "缺少同类 · 去小铺再买一条同种鱼";
+        if(second==null)return "缺少伙伴 · 去小铺再挑一条鱼";
         if(EnvironmentScore<Level)return "环境不足 · 去装饰里增加布置种类";
-        if(!second.Adult)return "约 "+Duration(second.Remaining)+" 后有同种成鱼";
+        if(!second.Adult)return "约 "+Duration(second.Remaining)+" 后有两条成鱼";
         double speed=PairRate(first,second);
         return speed>0?"约 "+Duration((PairTime-Pair)/speed)+" 后宝宝出生":"心情低落 · 请喂食或陪伴小鱼";
     }
@@ -232,8 +238,12 @@ public partial class Garden {
             // while a full tank is paused, so migrate it once before offline care.
             if(g.FamilyVersion<2)g.Pair*=LifeTimeScale;
             g.RestoreEcology();
-            if(g.GuideVersion==0){g.Guide=4;g.GuideVersion=1;}
-            if(g.Guide<0 || g.Guide>4)g.Guide=4;
+            if(g.GuideVersion==0 || g.Guide!=0)g.Guide=4;
+            if(g.GuideVersion<2){
+                g.GuideTasks=(g.FeedAt>0?GuideFed:0)|(g.PlayAt>0?GuidePetted:0)|(g.Games>0?GuidePlayed:0);
+                g.GuideVersion=2;
+            }
+            g.GuideTasks&=GuideAll;
             if(g.Tank<0 || g.Tank>3)g.Tank=0;
             if(g.Habitat<0 || g.Habitat>=SeaPrices.Length)g.Habitat=0;
             if(g.Mail==null)g.Mail=new List<Letter>();

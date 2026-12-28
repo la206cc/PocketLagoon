@@ -83,6 +83,7 @@ public partial class Pool {
         readonly Pool pool;
         readonly List<HitBox> controls=new List<HitBox>();
         string pressed;
+        int pressedBorn,pressedSent;
         Rect frame;
         public Point Pointer {get;private set;}
         public ShelfSurface(Pool p){pool=p;SetPage();}
@@ -100,7 +101,11 @@ public partial class Pool {
             context.PushTransform(new TranslateTransform(-frame.X,-frame.Y));
             try{
                 if(pool.panel==Studio)pool.DrawStudio();
-                else {pool.DrawPanel();pool.Notices();}
+                else {
+                    // Give the transparent margin a hit surface in the layered window.
+                    context.DrawRectangle(B("#01000000"),null,frame);
+                    pool.DrawPanel();pool.Notices();
+                }
             }
             finally{context.Pop();pool.d=old;pool.hit=hits;}
         }
@@ -113,7 +118,10 @@ public partial class Pool {
         protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e){
             if(pool.edit!=null && pool.edit.IsMouseOver)return;
             string id=ControlAt(e.GetPosition(this));
-            if(id=="" || (pool.panel==Studio && pool.IgnoreStudioPress(id,e.ClickCount)))return;
+            if(id=="" || IgnoreRepeat(id,e.ClickCount) || (pool.panel==Studio && pool.IgnoreStudioPress(id,e.ClickCount))){
+                e.Handled=true;return;
+            }
+            pressedBorn=pool.g.Born;pressedSent=pool.g.Sent;
             pressed=id;CaptureMouse();e.Handled=true;
             if(pool.panel!=Studio)pool.start=Pointer=Logical(e.GetPosition(this));
             if(id=="orbit"){pool.orbitStart=pool.orbit;pool.tiltStart=pool.tilt;pool.spin=false;}
@@ -126,7 +134,7 @@ public partial class Pool {
             Pointer=Logical(e.GetPosition(this));
             if(pressed=="orbit")pool.OrbitDrag((Pointer-pool.start)/panelScale);
             pool.hover=ControlAt(e.GetPosition(this));
-            Cursor=pool.hover==""?Cursors.Arrow:Cursors.Hand;
+            Cursor=pool.hover=="" || pool.hover=="outside"?Cursors.Arrow:Cursors.Hand;
             // The frame clock draws the latest pointer and orbit once per frame.
         }
         protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e){
@@ -134,6 +142,9 @@ public partial class Pool {
             string id=pressed;pressed=null;
             if(pool.movingItem)pool.EndItemDrag(TankPoint(e));
             ReleaseMouseCapture();e.Handled=true;
+            // Birth and travel can change row indices between mouse down and up.
+            if((pressedBorn!=pool.g.Born || pressedSent!=pool.g.Sent) &&
+                (id.StartsWith("row") || id.StartsWith("memory") || id.StartsWith("news")))return;
             if(!id.StartsWith("sample") && id==ControlAt(e.GetPosition(this)))pool.Action(id);
         }
         protected override void OnLostMouseCapture(MouseEventArgs e){

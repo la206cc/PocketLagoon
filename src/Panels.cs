@@ -51,7 +51,7 @@ public partial class Pool {
             g.Candidates(out first,out second);
             Bar(74,131,367,g.Full?1:BreedingProgress(second));
             Txt(g.Next(),257,162,15,mint,true,0,389);
-            Txt("单击小鱼摸摸它，双击看档案，按空格投喂。",74,199,15,sub,false,-1);
+            Txt("单击摸鱼，双击看档案。悬停玩具或按空格喂食。",74,199,15,sub,false,-1);
             Txt("成鱼会帮忙捡珍珠泡泡，每次 +1。",74,225,15,sub,false,-1);
             Txt("每 5 分钟 +1 珍珠，离线最多结算 8 小时。",74,251,15,sub,false,-1);
             Txt("拖动水面移动鱼缸，按 M 切换迷你模式。",74,277,15,sub,false,-1);
@@ -60,13 +60,14 @@ public partial class Pool {
         }
         if(panel==2){
             Btn("news","动态",151,45,53,32,g.HasNews);
-            if(g.HasNews)E(198,51,5,5,"#FF6756",white,1);
+            if(g.HasNews)Badge(198,50);
             if(g.Mail.Count>0){
                 Btn("mail","来信",208,45,53,32);
-                if(g.HasMail)E(255,52,5,5,"#FF7C64",white,1.5);
+                if(g.HasMail)Badge(255,50);
             }
             Btn("shop","水族小铺",265,45,78,32,true);
-            Btn("album",g.NewRares==0?"图鉴":"新隐藏款",347,45,74,32,g.NewRares!=0);
+            Btn("album","图鉴",347,45,74,32,g.NewRares!=0);
+            if(g.NewRares!=0)Badge(414,50);
             for(int i=0;i<4;i++){
                 int idx=page*4+i;if(idx>=g.Fish.Count)break;
                 var f=g.Fish[idx];string k="row"+i;double y=116+54*i;
@@ -82,8 +83,12 @@ public partial class Pool {
             if(g.Fish.Count<2){
                 if(g.Fish.Count==0)Txt("还没有小鱼",260,154,19,ink);
                 Pearl(216,196,10);Txt(g.Pearls+" 颗珍珠",271,196,16,mint);
-                Btn("shop",g.Fish.Count==0?"挑选第一条鱼":"再挑一条鱼",172,225,176,39,true);
-            }else if(g.Fish.Count<4)Txt("点小鱼卡片，可以近看、改名和换装",260,g.Fish.Count==3?278:250,14,sub,false);
+                if(SingleStockKind>=0)Btn("match","挑选繁育伙伴",167,225,186,39,true);
+                else Btn("shop",g.Fish.Count==0?"挑选第一条鱼":"再挑一条鱼",172,225,176,39,true);
+            }else if(g.Fish.Count<4){
+                bool pair=g.Fish.Count==2;
+                Txt(pair?"两条成鱼即可繁育，只有跨种才有机会出隐藏款":"点小鱼卡片，可以近看、改名和换装",260,g.Fish.Count==3?278:250,14,pair?mint:sub,false);
+            }
             if(g.Fish.Count>4){
                 Btn("prev","上一页",74,312,90,34,false,page>0);Btn("next","下一页",353,312,90,34,false,(page+1)*4<g.Fish.Count);
                 Txt((page+1)+" / "+((g.Fish.Count+3)/4),202,329,14);
@@ -146,18 +151,16 @@ public partial class Pool {
         if(panel==7 && g.Mail.Count>0){
             var m=g.Mail[letter];
             bool arrived=m.Due<=g.Clock;
-            if(arrived)m.Read=true;
-            string[] names={"晚霞岛","云朵湾","月光礁","风铃岛","薄荷海","星星港"};
-            string[] notes={"我在海边等到一朵橘色的云。","今天的浪花像一团团奶油。","月亮在水里碎成了好多小银币。","这里的贝壳被风吹得叮当响。","我跟着海龟，游过了绿绿的海草。","我找到一颗特别亮的星星。"};
-            string[] ends={"跟你给我的第一口鱼粮一样甜。","你忙完了，也去吃点喜欢的东西吧。","给你留了一枚，祝你今晚做个好梦。","听起来，像你轻轻敲鱼缸的声音。","慢慢游，也能看到这么多风景呀。","想我的时候，就抬头看看天空吧。"};
+            Txt((letter+1)+" / "+g.Mail.Count,256,61,13,sub,true,1);
             R(70,97,380,190,19,"#E1F8F8/#FFFAE8","#C9EBE9",1.5);
-            Txt(arrived?"来自"+names[m.Place]:"旅行途中",93,130,18,mint,true,-1);
+            Txt(arrived?"来自"+memoryPlaces[m.Place]:"旅行途中",93,130,18,mint,true,-1);
             DrawFish(m.Kind,395,132,.58,1,t*4,-5,true,false);
-            Txt(arrived?notes[m.Place]:m.Name+"正游向"+names[m.Place]+"。",93,175,16,ink,false,-1);
-            Txt(arrived?ends[m.Place]:"再过 "+Garden.Duration(m.Due-g.Clock)+" 就能收到来信。",93,205,16,ink,false,-1);
+            Txt(arrived?memoryNotes[m.Place]:m.Name+"正游向"+memoryPlaces[m.Place]+"。",93,175,16,ink,false,-1);
+            Txt(arrived?memoryEnds[m.Place]:"再过 "+Garden.Duration(m.Due-g.Clock)+" 就能收到来信。",93,205,16,ink,false,-1);
             Txt("—— "+m.Name,421,250,16,coral,true,1);
-            Btn("newer","更新",71,307,81,36,false,letter>0);
-            Btn("older","更早",366,307,81,36,false,letter<g.Mail.Count-1);
+            Btn("newer","上一封",71,307,96,36,false,letter>0);
+            if(g.HasMail)Btn("nextUnread","下一封未读",273,45,106,31,true);
+            Btn("older","下一封",353,307,96,36,false,letter<g.Mail.Count-1);
             Btn("list","返回鱼册",193,307,134,36,true);
         }
     }

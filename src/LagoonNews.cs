@@ -5,6 +5,7 @@ public partial class Pool {
     int newsPage;
 
     void NewsView(){
+        if(g.HasNews)Txt("点击标为已读",278,61,12,sub,false,1,92);
         Btn("newsRead","全部已读",289,45,115,32,true,g.HasNews);
         if(g.News.Count==0){
             Heart(260,162,17);
@@ -20,9 +21,11 @@ public partial class Pool {
             if(index>=g.News.Count)break;
             var n=g.News[index];
             double y=121+row*53;
-            R(64,y-23,392,48,13,n.Departure?"#FFF3DE":"#E2F8F4");
+            string id="newsRow"+row;
+            if(!n.Read)Target(id,64,y-23,392,48);
+            R(64,y-23,392,48,13,!n.Read && hover==id?"#C9F4EA":n.Departure?"#FFF3DE":"#E2F8F4");
             DrawFish(n.Kind,106,y,.40,1,1,0,false,false);
-            if(!n.Read)E(74,y-13,4.5,4.5,"#FF6756",white,1);
+            if(!n.Read)Badge(74,y-13);
             string label=n.Automatic?"自动出海":n.Departure?"送行出海":"宝宝出生";
             Txt(label+" · "+n.Name,145,y-9,14,ink,true,-1,217);
             Txt(Garden.Styles[n.Kind]+"  ·  "+(n.Reward>0?"珍珠 +"+n.Reward:"珍珠已满"),145,y+10,12,sub,false,-1,235);
@@ -33,5 +36,8 @@ public partial class Pool {
         Btn("newsNewer","上一页",73,316,102,33,false,newsPage>0);
         Txt((newsPage+1)+" / "+pages,260,332,14,sub);
         Btn("newsOlder","下一页",345,316,102,33,false,newsPage+1<pages);
+        int first=g.News.FindIndex(n=>!n.Read);
+        if(first>=0 && first/4<newsPage)Badge(168,321);
+        if(g.News.FindLastIndex(n=>!n.Read)/4>newsPage)Badge(440,321);
     }
 }

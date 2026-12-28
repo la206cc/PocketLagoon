@@ -11,15 +11,15 @@ public partial class Pool {
     // not the runtime offline allowance, which remains eight hours.
     const int MatureSchoolSeconds=18*3600;
     // Existing breeding and UI tests exercise a stocked tank.
-    static Garden TestPair(){
+    static Garden TestPair(int secondKind=0){
         var g=Garden.Start();
-        Assert(g.BuyFish(0) && g.BuyFish(0),"purchase test pair");
+        Assert(g.BuyFish(0) && g.BuyFish(secondKind),"purchase test pair");
         g.Pearls=6;
         g.Guide=4;g.GuideVersion=1;
         return g;
     }
     static void TestSurprises(){
-        var g=TestPair();g.SurpriseSeed=32;g.Stars=999;
+        var g=TestPair(1);g.BirthMisses=3;g.SurpriseSeed=32;g.Stars=999;
         var p=new Pool(null,g,"");p.Action("b2");p.Action("album");p.Action("toggleRare");p.Shot("mystery");
         Assert(g.RareCount==0 && !g.Available(18),"no star bypass");
         p.Action("look18");Assert(p.panel==6,"rare locked");
@@ -27,19 +27,22 @@ public partial class Pool {
         g.Advance(3600);Assert(g.Full,"full tank");
         p.Sync();int pop=g.Fish.Count;
         g.ShellMisses=Garden.VisitorPity-1;g.BonusAt=0;p.Action("gift");p.t+=4.2;
-        Assert(p.visitor>=18 && g.Available(p.visitor) && g.Fish.Count==pop,"visitor no slot");
+        Assert(p.visitor>=0 && p.visitor<Garden.Common && g.Available(p.visitor) && g.Fish.Count==pop && g.RareCount==1,"visitor no slot");
         p.Shot("guest");
         Assert(p.Hit(p.VisitorPoint())=="visitor","guest hit");
         p.Action("visitor");Assert(p.visitHappy>p.t,"visitor reacts");
         p.Action("b2");p.Action("album");Assert(p.hiddenPage && g.NewRares==0,"discovery");
-        p.Action("look"+p.visitor);p.Shot("rareInspect");p.Action("detail");
+        p.Action("look"+g.Fish[2].Kind);p.Shot("rareInspect");p.Action("detail");
         Assert(p.panel==6 && p.hiddenPage,"preview return");
         p.ClosePanel();
         p.t+=20;
         Assert(!p.VisitorAt(p.VisitorPoint()),"guest hit expires");
+        g.Level=4;EquipTestHabitat(g);
         for(int i=g.RareCount;i<6;i++){
-            int n=0,j;do{j=g.PearlVisitor();n++;}while(j<0 && n<=Garden.VisitorPity);
-            Assert(n<=Garden.VisitorPity && g.RareCount==i+1,"visitor streak, no duplicates");
+            int unread=g.NewRares,n=0,j;do{j=g.PearlVisitor();n++;}while(j<0 && n<=Garden.VisitorPity);
+            Assert(n<=Garden.VisitorPity && j<Garden.Common && g.RareCount==i && g.NewRares==unread,"visitors never unlock hidden fish");
+            g.BirthMisses=g.BirthLimit-1;g.Care(g.PairTime+1);
+            Assert(g.RareCount==i+1,"mixed births prioritize undiscovered rare fish");
         }
         p.Action("b2");p.Action("album");p.Shot("hidden");
         p.ClosePanel();p.Action("b2");p.Action("row0");p.Action("dress");p.Action("toggleRare");p.Action("look23");
@@ -48,10 +51,10 @@ public partial class Pool {
         g.ShellMisses=5;g.Save(path);var loaded=Garden.Load(path,out note);
         Assert(loaded.ShellMisses==5 && loaded.RareCount==6 && loaded.Fish[0].Look==23 && loaded.SurpriseSeed==g.SurpriseSeed,"rare persistence");
         for(int n=0;n<40;n++){
-            var h=TestPair();h.SurpriseSeed=n*160001;
+            var h=TestPair(1);h.SurpriseSeed=n*160001;
             h.Level=4;GrowTestSchool(h,MatureSchoolSeconds);
             Assert(h.Fish.Skip(2).Take(4).Any(x=>x.Kind>=Garden.Common) && h.RareCount>=2,"birth streak");
-            Assert(h.Fish.Skip(1).Select(f=>f.Kind).Distinct().Count()==15,"all births distinct after same-kind founders");
+            Assert(h.Fish.Select(f=>f.Kind).Distinct().Count()==16,"all births distinct after mixed founders");
         }
         var a=TestPair();a.Level=4;GrowTestSchool(a,MatureSchoolSeconds);
         var q=new Pool(null,a,"");
@@ -260,11 +263,12 @@ public partial class Pool {
         p.RightPress(1);Assert(g.Clean,"single right click keeps controls hidden");
         p.RightPress(2);Assert(!g.Clean,"double right click restores controls");
         p.Action("games");p.Shot("games");
-        var eating=TestPair();var demo=new Pool(null,eating,"");
-        demo.HoverFeed(true,1.1);Assert(eating.FeedAt==0,"wait to feed");
-        demo.HoverFeed(false,.1);demo.HoverFeed(true,1);Assert(eating.FeedAt==0,"hover resets");
-        demo.HoverFeed(true,.3);Assert(eating.FeedAt>0 && eating.Pearls==8,"duck hover feed");
-        eating.Advance(16);demo.HoverFeed(true,1.5);Assert(eating.Pearls==8,"hover reward only once");
+        var eating=TestPair();eating.OwnedToys=1;eating.Floats.Add(0);
+        var demo=new Pool(null,eating,"");demo.finger=demo.FloatAt(0);
+        demo.UpdateToyHover(1.1,true);Assert(eating.FeedAt==0,"wait to feed");
+        demo.UpdateToyHover(.1,false);demo.UpdateToyHover(1,true);Assert(eating.FeedAt==0,"hover resets");
+        demo.UpdateToyHover(.3,true);Assert(eating.FeedAt>0 && eating.Pearls==8,"duck hover feed");
+        eating.Advance(16);demo.UpdateToyHover(1.5,true);Assert(eating.Pearls==8,"hover reward only once");
         for(int stage=1;stage<5;stage++){
             Assert(TankWidth(stage,false)>TankWidth(stage-1,false) && TankWidth(stage,true)>TankWidth(stage-1,true),"width growth");
         }

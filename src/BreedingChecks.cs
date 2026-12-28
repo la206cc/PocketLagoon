@@ -74,7 +74,7 @@ public partial class Pool {
         Assert(a2==late.Fish[1],"time to adult beats growth percent");
         late.Ornaments.Add(new Ornament{Kind=25});late.Fish[2].Love=20;late.Advance(2200);
         Assert(late.Born==4 && late.Fish.Last().ParentA==late.Fish[2].Name,"newly mature adult can enter pair");
-        var pity=TestPair();pity.BirthMisses=3;
+        var pity=TestPair(1);pity.BirthMisses=3;
         Assert(pity.BirthLimit==4,"first hidden limit");
         pity.Advance(3600);
         Assert(pity.Fish.Last().Kind>=18 && pity.BirthLimit==7 && pity.BirthMisses==0,"birth pity and reset");
@@ -107,9 +107,9 @@ public partial class Pool {
         Assert(p.panel==BreedingPage,"shop returns to breeding panel");
         g.Fish[0].Name="小小的月亮鱼";g.Fish[1].Name="一条红色锦鲤";
         p.Shot("breed-growing");
-        Assert(p.Hit(PanelScreen(new Point(320,330)))=="b0","boost button enabled");
+        Assert(p.Hit(PanelScreen(new Point(320,330)))!="b0","no separate feed button");
         p.Action("b0");p.Shot("breed-fed");
-        Assert(g.FeedAt==40 && p.Hit(PanelScreen(new Point(320,330)))!="b0","boost cooldown disables hit");
+        Assert(g.FeedAt==40 && p.Hit(PanelScreen(new Point(320,330)))!="b0","space shortcut cooldown");
         g.Advance(3555);p.Sync();
         int seed=g.SurpriseSeed;
         p.Shot("breed-ready");

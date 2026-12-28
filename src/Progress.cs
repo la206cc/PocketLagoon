@@ -82,7 +82,6 @@ public partial class Pool {
             Open(SlotsPage);Say("记录已变动或无法读取，当前进度未更改");return;
         }
         next.Day();
-        if(request==Change.Reset){next.Guide=0;next.GuideVersion=1;}
         next.Mini=g.Mini;next.Pinned=g.Pinned;next.Quiet=g.Quiet;next.Locked=g.Locked;
         next.Clean=g.Clean;next.Desktop=g.Desktop;next.IgnorePointer=g.IgnorePointer;next.CloseToTray=g.CloseToTray;
         if(!Save())return;
@@ -92,12 +91,14 @@ public partial class Pool {
             next.Save(file);
         }catch{Say("无法写入备份或新进度，已取消操作");return;}
         int oldLevel=g.Level;
-        g=next;
+        g=next;guideFolded=false;
+        if(g.Guide==0){resumeDock=0;g.Desktop=0;g.Clean=false;g.Mini=false;}
         ResizeSavedDock(oldLevel);
         fx.Clear();school.Clear();schoolFrame=null;visitor=-1;
         lastCue=0;duckServed=nearby=false;ResetHabits();feedEnd=tapEnd=nearUntil=duckWait=pearlWait=0;
         page=letter=0;hiddenPage=false;Sync();
         ClosePanel();
+        if(g.Guide==0)Resize();
         Say(request==Change.Reset?"已重新开始，原进度在「回退记录」":"已载入"+SlotName(i),3);
     }
     bool ProgressAction(string id){
@@ -149,8 +150,9 @@ public partial class Pool {
         ToggleRow("startup","开机自启  ·  登录 Windows 后启动",210,startupEnabled);
         ToggleRow("closeTray","点击窗口 × 时收起到托盘",254,g.CloseToTray);
         L(72,279,448,279,"#DAEDEB",1);
-        Btn("folder","打开存档目录",70,301,181,39);
-        Danger("resetProgress","重置游戏",264,301,184);
+        Btn("guideOpen",g.Guide==0?"继续引导":"新手引导",70,301,116,39,true);
+        Btn("folder","存档目录",195,301,116,39);
+        Danger("resetProgress","重置游戏",332,301,116);
     }
     void Danger(string id,string label,double x,double y,double w){
         R(x,y,w,39,19,hover==id?"#FFDBD2":"#FFECE6");

@@ -52,7 +52,7 @@ public partial class Pool {
             Txt(toyMoves[toyOffer],67,337,13,ink,true,-1,167);
             Btn("toyCancel","取消",235,322,67,30);
             Btn("toyBuy",g.Pearls<cost?"还差 "+(cost-g.Pearls)+" 珍珠":cost+" 珍珠 · 放入",310,322,144,30,true,g.Pearls>=cost);
-        }else Txt(n==g.ToyLimit?"水面已满，先收起一件"+(g.ToyLimit==3?"":"，升至 "+(g.Level==0?2:4)+" 级可多放一件"):"点击玩具互动，壁纸模式下悬停还能投喂",260,337,14,sub,false);
+        }else Txt(n==g.ToyLimit?"水面已满，先收起一件"+(g.ToyLimit==3?"":"，升至 "+(g.Level==0?2:4)+" 级可多放一件"):"点击玩具互动，鼠标停留 1.25 秒喂食",260,337,14,sub,false);
     }
     bool ToyAction(string id){
         if(id=="toys"){
@@ -61,7 +61,7 @@ public partial class Pool {
         }
         if(panel==0 && id.StartsWith("splash")){
             int k=int.Parse(id.Substring(6));
-            if(g.Floats.Contains(k))PlayToy(k);
+            if(g.Floats.Contains(k) || (TrialDuck && k==0))PlayToy(k);
             return true;
         }
         if(panel!=ToyPage)return false;
@@ -80,8 +80,12 @@ public partial class Pool {
         RefreshShelf();return true;
     }
     double ToyTime(int k){return Clamp(1-(playingUntil[k]-t)/1.8,0,1);}
+    // A guide-only toy never enters the inventory or affects the habitat score.
+    bool TrialDuck {get{return g.Floats.Count==0 && GuideVisible && GuideStep==1 && !g.IgnorePointer;}}
+    int FloatCount {get{return TrialDuck?1:g.Floats.Count;}}
+    int FloatKind(int slot){return g.Floats.Count==0?0:g.Floats[slot];}
     Point FloatAt(int slot){
-        int k=g.Floats[slot],count=g.Floats.Count;
+        int k=FloatKind(slot),count=FloatCount;
         double f=ToyTime(k),hop=Math.Abs(Sin(f*Math.PI*3))*(1-f);
         double x=count==1?241:count==2?164+151*slot:124+106*slot;
         double y=count>1 && !mini && !g.Clean && panel==0 && layer==IntPtr.Zero?70:58;
@@ -91,20 +95,20 @@ public partial class Pool {
         return new Point(x,y);
     }
     int ToyAt(Point pt){
-        for(int i=0;i<g.Floats.Count;i++)if((FloatAt(i)-pt).Length<(mini?30:23)*g.ContentScale)return g.Floats[i];
+        for(int i=0;i<FloatCount;i++)if((FloatAt(i)-pt).Length<(mini?30:23)*g.ContentScale)return FloatKind(i);
         return -1;
     }
     void PlayToy(int k){
         if(playingUntil[k]>t+.9)return;
-        var q=FloatAt(g.Floats.IndexOf(k));
+        var q=FloatAt(Math.Max(0,g.Floats.IndexOf(k)));
         playingUntil[k]=t+1.8;
         Burst(q.X,q.Y+8,k==4?0:k==5?2:1,k==3?9:4);
         if(k==0 && layer==IntPtr.Zero)Say(new[]{"肩膀松一松，陪我漂一会儿吧","今天的你也值得一朵小红花","喝口水吧，我也陪你一起","慢一点也没关系，我在这里呀"}[rand.Next(4)]);
         tap=new Point(q.X,103);tapEnd=t+2.35;lastCue=0;
     }
     void FloatToys(){
-        for(int i=0;i<g.Floats.Count;i++){
-            int k=g.Floats[i];Point q=FloatAt(i);
+        for(int i=0;i<FloatCount;i++){
+            int k=FloatKind(i);Point q=FloatAt(i);
             double f=ToyTime(k);
             double angle=5*Sin(t*2.7+i)+13*Sin(f*18)*(1-f);
             if(k==1)angle+=360*f;

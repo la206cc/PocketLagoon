@@ -15,19 +15,24 @@ public partial class Pool {
     bool paused;
 
     void DrawPanel(){
-        if(testMode)Target("outside",0,0,520,H);
+        Target("outside",0,0,520,H);
         T(panelX,panelY);S(panelScale,panelScale);
         drawingPanel=true;
-        try{
-            PanelView();
-            if(panel==10 && paused){
-                R(64,91,392,222,20,"#DA21475C");
-                Txt("休息一下",260,151,22,white);
-                Txt("当前得分  "+score+"    ·    退出本局不结算",260,191,15,"#DDFFFF");
-                Btn("leave","退出本局",108,234,140,40);
-                Btn("resume","继续游戏",271,234,140,40,true);
-            }
-        }finally{drawingPanel=false;Pop(2);}
+        try{PanelView();}
+        finally{drawingPanel=false;Pop(2);}
+    }
+    // A second click in the same spot can land on a newly revealed action.
+    // Only dedicated confirmation presses can spend, replace a save or send a fish.
+    static bool IgnoreRepeat(string id,int clicks){
+        if(clicks<2)return false;
+        switch(id){
+            case "commitProgress":case "confirm":case "payOffer":case "toyBuy":
+            case "envConfirmOverwrite":case "buyLook":case "lightBuy":case "upgrade":
+            case "outside":case "guideMatch":case "guideDesktop":case "guidePet":
+            case "guideGames":case "guideSkip":case "guideStay":case "guideFold":
+            case "leave":case "again":case "pause":case "newsRead":case "guideOpen":return true;
+            default:return false;
+        }
     }
     void ResetRoute(){
         offer=-1;
@@ -41,19 +46,20 @@ public partial class Pool {
         if(n==4 && selected!=null)Detail(selected);else Open(n);
     }
     void BackKey(){
-        if(panel==MemoryPage && memoryLetter>=0){memoryLetter=-1;InvalidateVisual();if(shelfView!=null)shelfView.InvalidateVisual();return;}
+        if(panel==MemoryPage && memoryLetter>=0){memoryLetter=-1;RefreshShelf();return;}
         if(panel==ToyPage && toyOffer>=0){toyOffer=-1;RefreshShelf();return;}
-        if((panel==FishShop || panel==ReefPage) && offer>=0){offer=-1;InvalidateVisual();return;}
-        if(panel==Studio && lightOffer>=0){lightOffer=-1;InvalidateVisual();if(shelfView!=null)shelfView.InvalidateVisual();return;}
+        if((panel==FishShop || panel==ReefPage) && offer>=0){offer=-1;RefreshShelf();return;}
+        if(panel==Studio && lightOffer>=0){lightOffer=-1;RefreshShelf();return;}
         if(panel==Studio && Picked!=null){ResetDecor();InvalidateVisual();return;}
-        if(panel==DecorFavoritesPage && pendingOverwrite>=0){pendingOverwrite=-1;InvalidateVisual();if(shelfView!=null)shelfView.InvalidateVisual();return;}
-        if(panel==8 && lookIndex>=0){lookIndex=-1;InvalidateVisual();return;}
-        if(panel==10){paused=!paused;InvalidateVisual();return;}
+        if(panel==DecorFavoritesPage && pendingOverwrite>=0){pendingOverwrite=-1;RefreshShelf();return;}
+        if(panel==8 && lookIndex>=0){lookIndex=-1;RefreshShelf();return;}
+        if(panel==10){paused=!paused;RefreshShelf();return;}
         BackOne();
     }
     void Open(int n){
         toyOffer=-1;
         offer=-1;
+        if(!((panel==FishShop && n==13) || (panel==13 && n==FishShop)))choosingMate=false;
         if(n!=13)viewingAnimal=-1;
         ResetDecor();
         if(panel==4 && edit!=null)nameDraft=edit.Text;
@@ -74,12 +80,7 @@ public partial class Pool {
     }
     bool NavigationAction(string k){
         if(panel==0)return false;
-        if(k=="pause"){BackKey();return true;}
-        if(k=="outside" || k=="back"){
-            if(panel==10 && paused && k=="back")BackOne();
-            else BackKey();
-            return true;
-        }
+        if(k=="outside" || k=="back" || k=="pause"){BackKey();return true;}
         if(k=="dismiss"){
             if(panel==10 && !paused){paused=true;InvalidateVisual();}
             else ClosePanel();
@@ -104,6 +105,29 @@ public partial class Pool {
         p.reveal=1;p.Shot("toolbar");
         Assert(p.Hit(new Point(337,57))=="desktop","expanded bar");
         Assert(p.Hit(settings)=="settings","settings beside desktop");
+        for(int i=0;i<Garden.ToyPrices.Length;i++){
+            var home=TestPair();home.OwnedToys=1<<i;home.Floats.Add(i);
+            var q=new Pool(null,home,"");q.reveal=1;q.finger=q.FloatAt(0);
+            q.Shot("toy-ready-"+i);
+            Assert(q.Hit(q.finger)=="splash"+i,"upper rail leaves toy clickable");
+            q.UpdateToyHover(1,true);q.UpdateToyHover(.2,false);
+            q.UpdateToyHover(.5,true);q.pending=true;q.UpdateToyHover(2,true);q.pending=false;
+            q.Open(2);q.UpdateToyHover(2,true);q.ClosePanel();
+            home.IgnorePointer=true;q.UpdateToyHover(2,true);home.IgnorePointer=false;
+            Assert(home.FeedAt==0 && q.duckWait==0,"leaving, pressing, panels and disabled sensing reset hover");
+            if(i==1)home.Clean=true;
+            if(i==2)home.Mini=true;
+            if(i==3){q.layer=(IntPtr)1;q.cursorOnDesktop=true;}
+            q.UpdateToyHover(1.2,i!=3);Assert(home.FeedAt==0,"wait for ring");
+            q.UpdateToyHover(.06,i!=3);Assert(home.FeedAt==40,"all toys feed including desktop");
+            q.t=.3;q.UpdateToyHover(.05,i!=3);
+            q.t=2;home.Advance(41);q.UpdateToyHover(2,i!=3);
+            Assert(home.FeedAt==40,"staying on toy never repeats automatically");
+            q.layer=IntPtr.Zero;q.cursorOnDesktop=false;q.UpdateToyHover(.1,false);q.UpdateToyHover(1.3,true);
+            Assert(home.FeedAt==81,"return after cooldown feeds again");
+        }
+        Assert(IgnoreRepeat("commitProgress",2) && IgnoreRepeat("confirm",2) && IgnoreRepeat("payOffer",2) &&
+            !IgnoreRepeat("confirm",1) && !IgnoreRepeat("fish",2) && !IgnoreRepeat("arena",2),"repeat click protection");
         p.Action(p.Hit(settings));Assert(p.panel==SettingsPage,"home settings");
         p.BackKey();Assert(p.panel==0,"settings returns home");
         p.Action("toys");Assert(p.panel==0,"toys live inside decor only");
@@ -135,7 +159,9 @@ public partial class Pool {
         tank.BackKey();tank.Shot("tank-pause");
         Assert(tank.Hit(tank.GameScreen(new Point(330,250)))=="resume" &&
             tank.Hit(tank.GameScreen(new Point(178,254)))=="leave","tank pause controls");
-        tank.Action("leave");Assert(tank.panel==9 && tank.path.Count==0,"tank exit returns to park");
+        Assert(tank.Hit(new Point(42,162))=="outside" && tank.Hit(tank.GameScreen(new Point(214,180)))=="","pause bounds");
+        tank.Action("outside");Assert(!tank.paused && tank.panel==10 && arcade.Games==0,"outside resumes without scoring");
+        tank.BackKey();tank.Action("leave");Assert(tank.panel==9 && tank.path.Count==0,"tank exit returns to park");
         tank.Action("play1");tank.Tick(.05,false);tank.Shot("tank-pads");
         Assert(tank.Hit(tank.GameScreen(new Point(128,205)))=="pad0","tank pad hit");
         tank.ClosePanel();

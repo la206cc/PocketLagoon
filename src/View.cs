@@ -38,21 +38,21 @@ public partial class Pool {
         if(layer==IntPtr.Zero && surface==null){T(0,6);G(tank,"#42568395","#2688A9AF",7);Pop();}
         G(tank,"#D2F4FFFF/#DAA3E3E8","#B6FFFFFF",6);
         d.PushClip(Geo(tank));
-        if(g.Tank==0 || g.Tank==1){
+        if(DisplayTank==0 || DisplayTank==1){
             // The contour of the glass itself is the single upper rim.
-            d.DrawImage(WaterScene(g.Habitat,g.Light),new Rect(7,10,506,353));
-            R(7,10,506,82,0,g.Light==0?"#AEFFFFFF/#00FFFFFF":"#30CAEEFF/#00CAEEFF");
+            d.DrawImage(WaterScene(DisplayHabitat,DisplayLight),new Rect(7,10,506,353));
+            R(7,10,506,82,0,DisplayLight==0?"#AEFFFFFF/#00FFFFFF":"#30CAEEFF/#00CAEEFF");
         }else{
             E(260,27,248,16,"#F0FDFF/#A6EAEC","#C0FFFFFF",2);
             E(260,32,240,14,"#8DE4E9/#D0FFFF","#81FFFFFF",2);
-            d.DrawImage(WaterScene(g.Habitat,g.Light),new Rect(7,48,506,315));
+            d.DrawImage(WaterScene(DisplayHabitat,DisplayLight),new Rect(7,48,506,315));
         }
         Pop();
     }
     void Scene(){
         DrawLayer(ref waterLayer,DrawWater);
         d.PushClip(Geo(tank));
-        if(g.Tank>=2){
+        if(DisplayTank>=2){
             T(0,Sin(t*1.6)*1.3);
             G("M10,48 C90,23 154,65 254,46 S400,22 510,46 L510,72 Q267,96 10,72 Z","#70B9F9F0/#00FFFFFF");
             G("M8,36 Q110,31 180,43 T323,42 T511,34 L511,59 C418,43 388,70 289,59 S133,70 8,57 Z","#C2E0FFFD/#A269EAE6");
@@ -107,7 +107,7 @@ public partial class Pool {
         DrawLayer(ref glassLayer,DrawGlass);
         if(panel!=Studio)FloatToys();
         // Unread state changes while the wallpaper glass bitmap stays cached.
-        if(layer!=IntPtr.Zero && g.HasNews)E(467,45,5,5,"#FF6756",white,1);
+        if(layer!=IntPtr.Zero && g.HasNotifications)E(467,45,5,5,"#FF6756",white,1);
     }
     void DrawQuietDecor(){
         ShowDecor(false);
@@ -118,7 +118,7 @@ public partial class Pool {
         // Refracted edges and reflections on the front glass.
         G(tank,">#8BFFFFFF/#02FFFFFF/#00FFFFFF/#00FFFFFF/#00FFFFFF/#00FFFFFF/#00FFFFFF/#00FFFFFF/#00FFFFFF/#01FFFFFF/#88FFFFFF");
         if(layer==IntPtr.Zero && surface==null)G(tank,null,"#84F4FFFF",15);
-        if(g.Tank==0)G("M27,62 C20,130 23,208 29,251 M492,64 Q500,170 491,229",null,"#9FFFFFFF",3);
+        if(DisplayTank==0)G("M27,62 C20,130 23,208 29,251 M492,64 Q500,170 491,229",null,"#9FFFFFFF",3);
         G("M32,100 Q28,137 31,159 M32,177 L32,188 M485,102 Q489,122 486,145",null,"#B1FFFFFF",6);
         G("M41,306 Q51,335 99,335 M483,296 Q476,322 452,327",null,"#B6FFFFFF",5);
         Pop();
@@ -133,7 +133,7 @@ public partial class Pool {
     static readonly string[] surfaces={"#F6FFFF/#D4F3F2","#FFFDFD/#FFE4EB","#FFFCED/#FFE0AE","#FFF9E6/#FFE4A2"};
     double reveal=1,foldAt=2.4;
     void UpdateTools(double dt){
-        if(IsMouseOver || pending)foldAt=t+.65;
+        if(IsMouseOver || pending || GuideVisible)foldAt=t+.65;
         reveal=Clamp(reveal+(t<foldAt?dt*7:-dt*4.6),0,1);
     }
     void Glyph(string id,double x,double y,string c,double scale){
@@ -198,14 +198,14 @@ public partial class Pool {
         }
         double ease=reveal*reveal*(3-2*reveal);
         if(reveal>0){Op(ease);TopRail();Pop();}
-        double bow=g.Tank==2?0:1;
+        double bow=DisplayTank==2?0:1;
         // Follow the curve and material of the tank's base.
-        string lip=g.Tank==2?"M-155,-17 H155 Q172,-17 172,0 Q172,17 155,17 H-155 Q-172,17 -172,0 Q-172,-17 -155,-17 Z":
+        string lip=DisplayTank==2?"M-155,-17 H155 Q172,-17 172,0 Q172,17 155,17 H-155 Q-172,17 -172,0 Q-172,-17 -155,-17 Z":
             "M-155,-22 Q0,-12 155,-22 C178,-23 179,10 156,12 Q0,22 -156,12 C-179,10 -178,-23 -155,-22 Z";
         Op(.78+.22*ease);
         T(260,339);S(.92+.08*ease,.74+.26*ease);
-        T(0,2.6);G(lip,trims[g.Tank],trims[g.Tank],1.6);Pop();
-        G(lip,surfaces[g.Tank],white,1.7);
+        T(0,2.6);G(lip,trims[DisplayTank],trims[DisplayTank],1.6);Pop();
+        G(lip,surfaces[DisplayTank],white,1.7);
         Pop(3);
         int n=tools.Length;
         for(int j=0;j<n;j++){
@@ -216,7 +216,7 @@ public partial class Pool {
             bool hot=hover==id;
             if(hot)R(x-27,y-14,54,28,14,white);
             if(j!=0 && ease>.01){
-                Op(ease*.56);L(x-28.5,y-6,x-28.5,y+6,trims[g.Tank],1);Pop();
+                Op(ease*.56);L(x-28.5,y-6,x-28.5,y+6,trims[DisplayTank],1);Pop();
             }
             double ix=x-15*ease,iy=y-(hot?1.4:0);
             double size=hot?.72:.52+.13*ease;
@@ -229,25 +229,24 @@ public partial class Pool {
                 Txt(captions[j],x+10,y,13,ink);
                 Pop();
             }
-            if(id=="b2" && (g.HasNews || g.HasMail || g.NewRares!=0))
-                E(x+12+14*ease,y-11,4,4,"#FF7C64",white,1.4);
-            if(id=="memory" && g.HasMail)
-                E(x+12+14*ease,y-11,4,4,"#FF7C64",white,1.4);
+            if((id=="b2" && g.BookBadge) || (id=="memory" && g.HasMail))
+                Badge(x+12+11*ease,y-11);
         }
     }
+    void Badge(double x,double y){E(x,y,4.7,4.7,"#FF6756",white,1.35);}
     void Notices(){
         if(g.Clean && panel==0)return;
-        if(panel==0 && !mini && GuideActive)return;
+        bool guiding=panel==0 && !mini && GuideActive;
         string str=t<toastEnd?toast:"";
-        if(panel==0 && !mini && t-hoverAt>.45){
+        if(str=="" && panel==0 && !mini && (!guiding || guideFolded) && t-hoverAt>.45){
             switch(hover){
                 case "pin":str=g.Pinned?"取消置顶":"窗口置顶";break;
                 case "mini":str="迷你模式  ·  按 M 切换";break;
                 case "min":str="最小化";break;
                 case "close":str=g.CloseToTray?"保存并收起到托盘":"保存并退出";break;
                 case "status":str="查看成长进度和陪伴设置";break;
-                case "b2":str="小鱼档案、动态、图鉴与来信";break;
-                case "memory":str="小鱼关系与旅行信笺";break;
+                case "b2":str=g.HasNews?"鱼册 · 有未读动态":g.NewRares!=0?"图鉴 · 发现了新隐藏款":"小鱼档案、动态、图鉴与来信";break;
+                case "memory":str=g.HasMail?"信笺 · 有新明信片":"小鱼关系与旅行信笺";break;
                 case "studio":str="用珍珠购买装饰，自由摆放";break;
                 case "games":str="小游戏和今日心愿";break;
                 case "settings":str="存档与设置";break;
@@ -257,13 +256,14 @@ public partial class Pool {
                 case "fish":if(str=="" && t-hoverAt>1)str="轻点摸摸，双击查看档案";break;
                 case "house":if(str=="")str="叫小鱼回家";break;
             }
-            if(str=="" && hover.StartsWith("splash"))str=toyMoves[int.Parse(hover.Substring(6))];
+            if(str=="" && hover.StartsWith("splash"))str=g.Fish.Count==0 || g.IgnorePointer?
+                toyMoves[int.Parse(hover.Substring(6))]:g.Clock<g.FeedAt?Garden.Duration(g.FeedAt-g.Clock)+" 后可再喂":"停留 1.25 秒喂食 · 点击玩耍";
             if(str=="" && hover.StartsWith("greet"))str=reefNames[int.Parse(hover.Substring(5))]+"  ·  轻点打招呼";
         }
         bool compact=mini && panel==0;
         if(str=="" || (compact && !IsMouseOver))return;
         double width=Math.Min(panel==0?454:394,42+str.Length*(compact?19:14.5));
-        double y=panel==0?(hover.StartsWith("greet") && mouse.Y>260?251:292):15;
+        double y=guiding?(duckWait>0?104:97):panel==0?(hover.StartsWith("greet") && mouse.Y>260?251:292):15;
         R(260-width/2,y-14,width,28,14,"#E5235366","#A5FFFFFF",1);
         Txt(str,260,y,compact?18:13,white,true,0,width-18);
     }
@@ -272,8 +272,8 @@ public partial class Pool {
         if(panel==10 || panel==11)DrawTankArcade();
         else if(panel==0){Hud();GuideView();}
         else if(panel==Studio){
-            Target("waterArea",8,30,504,329);
-            DrawSelection();
+            if(lightOffer>=0)Target("outside",0,0,520,H);
+            else{Target("waterArea",8,30,504,329);DrawSelection();}
             if(testMode)DrawStudio();
         }else if(testMode)DrawPanel();
         else Target("outside",0,0,520,H);

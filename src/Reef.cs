@@ -133,6 +133,25 @@ public partial class Pool {
     const int FishShop=19;
     static readonly int[] stockOrder={0,1,10,11,2,3,4,5,6,7,8,9,12,13,14,15,16,17};
     int offer=-1,stockPage;
+    bool choosingMate;
+    // Compare the original species, including when the resident wears a costume.
+    int SingleStockKind {
+        get{return g.Fish.Count==1?g.Fish[0].Kind:-1;}
+    }
+    bool ShopPreview {
+        get{return panel==13 && viewingAnimal<0 && selected==null &&
+            path.Count>0 && path[path.Count-1]==FishShop && previewKind>=0 && previewKind<Garden.Common;}
+    }
+    void OfferMatch(){
+        int kind=SingleStockKind;
+        if(kind<0 || g.Full)return;
+        if(panel==0)Open(2);
+        if(panel!=BreedingPage)Open(BreedingPage);
+        Open(FishShop);
+        choosingMate=true;
+        offer=kind==0?1:0;
+        stockPage=Array.IndexOf(stockOrder,offer)/6;
+    }
     FishRenderer reefGallery;
     void ReefPanel(){
         bool fish=panel==FishShop;
@@ -146,11 +165,16 @@ public partial class Pool {
             bool locked=fish && !g.Available(k);
             string id=fish?"peek"+k:"animal"+k;
             R(x,y,124,105,15,hover==id?"#D6F8F5":on?"#E4F9F7":"#EFF6F8",offer==k?coral:on?"#83DAD0":white,1.6);
-            Target(id,x,y,124,105);
+            // Disabled purchase buttons must not activate the preview beneath them.
+            Target(id,x,y,124,73);
             if(fish){
                 if(locked)Op(.45);
                 DrawFish(k,x+68,y+30,.49,1,1,0,false,false);
                 if(locked)Pop();
+                if(SingleStockKind>=0 && !locked){
+                    R(x+4,y+4,33,17,8,"#168E83");
+                    Txt(SingleStockKind==k?"同种":"跨种",x+20.5,y+12.5,10,white);
+                }
             }
             Txt(fish?Garden.Styles[k]:reefNames[k],x+62,y+62,14,ink);
             int price=fish?Garden.FishPrices[k]:Garden.PartnerPrices[k];
@@ -170,18 +194,31 @@ public partial class Pool {
         if(offer>=0){
             int price=fish?Garden.FishPrices[offer]:Garden.PartnerPrices[offer];
             if(fish && !g.Full){
+                bool lastSlot=g.Fish.Count+1==g.Capacity,match=offer==SingleStockKind;
+                string detail=lastSlot?"买后满缸，繁育暂停":match?"同种繁育 · 仅常规款":
+                    SingleStockKind>=0?"跨种繁育 · 有机会出隐藏款":g.Pearls<price?"每 5 分钟攒 1 颗珍珠":"买后剩 "+(g.Pearls-price)+" 颗珍珠";
                 Txt(Garden.Styles[offer]+" · "+price+" 珍珠",69,328,13,ink,true,-1,158);
-                Txt(g.Fish.Count+1==g.Capacity?"买后满缸，繁育暂停":"成长 "+(int)(g.PurchaseGrowth*100)+"% · 同种才繁育",69,346,12,g.Fish.Count+1==g.Capacity?coral:sub,false,-1,158);
+                Txt(detail,69,346,12,lastSlot?coral:SingleStockKind>=0?mint:sub,false,-1,158);
             }else Txt(fish?"已满缸，无法购买":reefNames[offer]+" · "+price+" 珍珠",69,337,14,ink,true,-1);
             Btn("cancelOffer","取消",233,322,70,30);
             Btn("payOffer",fish && g.Full?"已满缸":g.Pearls<price?"还差 "+(price-g.Pearls)+" 珍珠":"购买并入缸",311,322,142,30,true,g.Pearls>=price && (!fish || !g.Full));
         }else if(fish){
             Btn("stockPrev","上一页",67,322,81,30,false,stockPage>0);
-            Txt(g.Fish.Count+"/"+g.Capacity+" 条   ·   第 "+(stockPage+1)+" 页",260,337,14,sub);
+            if(g.Fish.Count==0)Txt("点小鱼近看 · 点价格选购",260,337,13,mint);
+            else if(SingleStockKind>=0)Txt("跨种繁育有机会出隐藏款",260,337,13,mint);
+            else if(g.Fish.Count==2 && !g.Full)
+                Btn("breeding","已配对 · 看进度",172,322,176,30,true);
+            else Txt(g.Fish.Count+"/"+g.Capacity+" 条   ·   第 "+(stockPage+1)+" 页",260,337,14,sub);
             Btn("stockNext","下一页",372,322,81,30,false,stockPage<2);
         }else Txt(g.InReef(1)?"回到鱼缸，拖动珍珠扇贝即可摆放":"伙伴不占鱼位，买过后可以随时加入或休息",260,336,14,sub,false);
     }
     bool ReefAction(string id){
+        if(id=="match"){OfferMatch();return true;}
+        if(id=="pickPreview" && ShopPreview){
+            int kind=previewKind;
+            if(!g.Full && g.Available(kind)){BackOne();offer=kind;RefreshShelf();}
+            return true;
+        }
         if(id=="reef" || id=="shop"){stockPage=0;Open(id=="reef"?ReefPage:FishShop);return true;}
         if(panel==0 && id.StartsWith("greet")){
             GreetResident(int.Parse(id.Substring(5)));return true;
@@ -197,7 +234,17 @@ public partial class Pool {
             int k=offer;
             if(k<0)return true;
             if(fish?g.BuyFish(k):g.BuyPartner(k)){
-                offer=-1;Sync();Save();
+                offer=-1;Sync();
+                if(fish && g.Fish.Count==1 && GuideActive && resumeDock==0){
+                    page=0;ClosePanel();Say(Garden.Styles[k]+" 入缸啦 · 它叫"+g.Fish[0].Name,2);
+                    return true;
+                }
+                if(fish && choosingMate && g.Fish.Count==2){
+                    Open(BreedingPage);
+                    Say("配对成功 · 留一个空位等宝宝",3);
+                    Save();return true;
+                }
+                Save();
                 if(fish)page=(g.Fish.Count-1)/4;
                 Say((fish?Garden.Styles:reefNames)[k]+" 已入缸",1.6);
             }
@@ -206,7 +253,8 @@ public partial class Pool {
             if(!g.OwnPartner(k))offer=k;
             else{offer=-1;g.Residents^=1<<k;SyncCritter(k);schoolFrame=null;Save();}
         }else if(fish && id.StartsWith("buyFish")){
-            offer=int.Parse(id.Substring(7));
+            int kind=int.Parse(id.Substring(7));
+            if(!g.Full && kind>=0 && kind<Garden.Common && g.Available(kind))offer=kind;
         }else if(id.StartsWith("animal") || id.StartsWith("peek")){
             int k=int.Parse(id.Substring(fish?4:6));
             if(fish && !g.Available(k)){Say("累计 "+Garden.Need[k]+" 星或等宝宝出生");return true;}

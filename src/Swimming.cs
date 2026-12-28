@@ -79,7 +79,7 @@ public partial class Pool {
         if(visitor<0){Say(reward>0?"捡到闪亮珍珠  +"+reward:"已收集 · 珍珠已满",1.8);return;}
         visitStart=t;visitOrigin=pearl;visitDir=pearl.X<260?1:-1;
         Burst(pearl.X,pearl.Y,2,14);
-        Say("隐藏访客 · "+Garden.Styles[visitor]+"  珍珠 +"+reward,4);
+        Say("小鱼来访 · "+Garden.Styles[visitor]+"  珍珠 +"+reward,4);
     }
     void DrawVisitor(){
         if(visitor<0)return;
@@ -102,6 +102,7 @@ public partial class Pool {
     int VisibleAt(Point p){
         return schoolFrame==null?0:tankMesh.OwnerAt(p.X,p.Y-SchoolTop);
     }
+    int renderedLight;
     BitmapSource schoolFrame;
     double renderedAt=-1;
     readonly RadialGradientBrush waterShadow=new RadialGradientBrush(Col("#53406A7C"),Col("#00406A7C"));
@@ -111,11 +112,11 @@ public partial class Pool {
         ReefLighting();
         foreach(var s in school)
             d.DrawEllipse(waterShadow,null,new Point(s.X+4,301+(SwimY(s)-178)*.08+s.Depth*.18),48*s.Scale,9*s.Scale);
-        if(schoolFrame!=null && renderedAt==t && !testMode){
+        if(schoolFrame!=null && renderedAt==t && renderedLight==DisplayLight && !testMode){
             d.DrawImage(schoolFrame,view);return;
         }
         if(tankMesh==null)tankMesh=new FishRenderer(520,322,2,true);
-        tankMesh.SetLighting(LightingRigs.For(g.Light));
+        tankMesh.SetLighting(LightingRigs.For(DisplayLight));
         tankMesh.Clear();
         for(int i=0;i<school.Count;i++){
             var s=school[i];
@@ -127,7 +128,7 @@ public partial class Pool {
         }
         DrawVisitor();
         DrawReef(); // Translucent bell samples the already depth-tested school.
-        renderedAt=t;schoolFrame=tankMesh.Frame();
+        renderedAt=t;renderedLight=DisplayLight;schoolFrame=tankMesh.Frame();
         d.DrawImage(schoolFrame,view);
         foreach(var s in school){
             if(s.F.Look<Garden.Common)continue;
@@ -185,7 +186,11 @@ public partial class Pool {
             (k==16||k==23?.29:.04)*Sin(orbit),t*4.32*Tempo(k),false,false,.66,0,t%6.2<.23?Sin(Math.PI*(t%6.2)/.23):0);
         d.DrawImage(inspector.Frame(),box);Pop();
         Target("orbit",63,91,394,214);
-        Txt("拖动旋转",365,66,14,mint);
+        if(ShopPreview){
+            R(210,272,100,26,13,"#C4235366");
+            Txt("拖动旋转",260,285,13,white);
+            Btn("pickPreview",g.Full?"已满缸":"选购 · "+Garden.FishPrices[k]+" 珍珠",278,45,136,32,true,!g.Full);
+        }else Txt("拖动旋转",365,66,14,mint);
         Btn("detail",path.Contains(FishShop)||path.Contains(ReefPage)?"返回小铺":selected==null?"返回图鉴":"返回档案",65,316,115,34);
         Btn("front","看正面",191,316,114,34);
         Btn("spin",spin?"暂停旋转":"自动旋转",316,316,139,34,true);

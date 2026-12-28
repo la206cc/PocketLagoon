@@ -21,9 +21,9 @@ public partial class Pool {
         p.Action("lightBuy");
         Assert(g.Light==1 && g.OwnLight(1) && g.Pearls==300-Garden.LightPrices[1] && p.lightOffer==-1,"buy light with pearls");
         p.Shot("decor-light-active");
-        p.Action("light0");Assert(g.Light==0 && g.Pearls==300-Garden.LightPrices[1],"free baseline switch");
-        p.Action("light1");Assert(g.Light==1 && p.lightOffer==-1 && g.Pearls==300-Garden.LightPrices[1],"owned light switches freely");
-        p.Action("light3");Assert(p.lightOffer==3 && g.Light==1 && g.Pearls==300-Garden.LightPrices[1],"second unowned light waits");
+        p.Action("light0");Assert(p.DisplayLight==0 && g.Light==1,"owned preview");p.Action("lightBuy");Assert(g.Light==0 && g.Pearls==300-Garden.LightPrices[1],"free baseline switch");
+        p.Action("light1");p.Action("lightBuy");Assert(g.Light==1 && p.lightOffer==-1 && g.Pearls==300-Garden.LightPrices[1],"owned light switches freely");
+        p.Action("light3");Assert(p.DisplayLight==3 && p.lightOffer==3 && g.Light==1 && g.Pearls==300-Garden.LightPrices[1],"second unowned light waits");
         p.Action("lightCancel");Assert(p.lightOffer==-1 && g.Light==1,"cancel light purchase");
         for(int k=2;k<4;k++){
             p.Action("light"+k);p.Action("lightBuy");

@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Threading;
 using System.Linq;
-[assembly: System.Reflection.AssemblyFileVersion("3.29.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.32.0.0")]
 [assembly: System.Reflection.AssemblyTitle("泡泡小缸")]
 
 public partial class Pool {
@@ -120,7 +120,11 @@ public partial class Pool {
                         Assert(above?card.Top+card.Height<=original.Top:card.Top>=original.Bottom,"popup side "+key);
                         Assert(p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(445,61))))=="dismiss","popup close "+key);
                         Assert(original==new Rect(w.Left,w.Top,w.Width,w.Height),"tank moved on "+key);
-                        if(key=="b2")p.PopupShot(above?"book-above":"book-below");
+                        if(key=="b2"){
+                            Assert(p.shelfView.ControlAt(new Point(30,12))=="outside" &&
+                                p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(260,280))))=="","shelf margin vs card body");
+                            p.PopupShot(above?"book-above":"book-below");
+                        }
                         if(key=="reef"){
                             p.PopupShot(above?"reef-above":"reef-below");
                             Assert(p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(128,182))))=="join0","resident popup");
@@ -160,10 +164,18 @@ public partial class Pool {
                 p.PopupShot("toys-under-decor");
                 p.BackKey();w.UpdateLayout();p.shelfWindow.UpdateLayout();
                 Assert(p.panel==Studio && p.shelfView.ControlAt(new Point(193,26))=="toys","toy back to decor");
+                p.Action("decor");p.Action("sea2");p.PopupShot("preview-sea");
+                Assert(p.DisplayHabitat==2 && state.Habitat==0,"live background preview");
+                p.Action("tank2");p.PopupShot("preview-tank");
+                Assert(p.DisplayTank==2 && p.DisplayHabitat==0 && state.Tank==0,"live frame preview");
+                p.Action("outside");p.PopupShot("preview-cancel");
+                Assert(p.DisplayTank==0 && p.panel==8,"outside cancels preview");
+                p.BackKey();w.UpdateLayout();p.shelfWindow.UpdateLayout();
                 state.OwnedLights|=1<<4;
                 p.Action("group10");p.shelfWindow.UpdateLayout();
                 Assert(p.shelf==LightingShelf && p.shelfView.ControlAt(new Point(66,132))=="light0","detached light shelf");
                 p.Action("light4");p.shelfWindow.UpdateLayout();
+                Assert(state.Light==0 && p.DisplayLight==4,"detached light preview");p.Action("lightBuy");
                 Assert(state.Light==4,"detached light selection");
                 p.PopupShot("studio-lights");
                 p.Action("decorFavorites");w.UpdateLayout();p.shelfWindow.UpdateLayout();
@@ -216,9 +228,14 @@ public partial class Pool {
                 p.BackKey();p.Action("resetProgress");p.Action("commitProgress");w.UpdateLayout();
                 Assert(p.g.Level==0 && w.ActualWidth==478 && p.panel==0,"window reset size");
                 Assert(p.g.Fish.Count==0 && p.g.OwnedResidents==0 && p.g.Ornaments.Count==0 && p.g.UsedEnvironmentSlots==0,"window reset empty");
-                p.g.Guide=0;p.g.GuideVersion=1;p.StartAtFirstRun();w.UpdateLayout();
+                p.g.Guide=0;p.StartAtFirstRun();w.UpdateLayout();
                 Assert(w.IsVisible && p.layer==IntPtr.Zero && p.GuideActive,"first run opens the interactive window");
                 p.Action("guideSkip");Assert(p.g.Guide==4,"first run guide can be skipped");
+                p.Action("mini");p.Action("settings");p.shelfWindow.UpdateLayout();
+                Assert(p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(125,320))))=="guideOpen","guide settings button");
+                p.Action("guideOpen");w.UpdateLayout();
+                Assert(p.panel==0 && !p.mini && p.GuideActive && w.ActualWidth==478,"reopen guide from mini mode");
+                p.Action("guideSkip");
                 p.Action("b0");p.shelfWindow.UpdateLayout();p.PopupShot("new-market");
                 Assert(p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(128,182))))=="buyFish0","first fish popup");
                 p.Action("buyFish0");p.Action("payOffer");p.Action("dismiss");
@@ -247,7 +264,7 @@ public partial class Pool {
     static void Test(){
         Directory.CreateDirectory("check");
         try{
-            Garden g=TestPair();
+            Garden g=TestPair(1);
             var p=new Pool(null,g,"");
             p.BuildIcon();new Pool(null,Garden.Start(),"").Shot("initial");
             Assert(g.Fish.Count==2 && g.Capacity==3 && !g.Upgrade(),"start");
