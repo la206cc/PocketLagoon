@@ -1,7 +1,6 @@
 using System;
 using System.Windows;
 using System.Windows.Media;
-using System.Linq;
 using System.Collections.Generic;
 
 public partial class Pool {
@@ -65,8 +64,7 @@ public partial class Pool {
             double r=2.2+(i*7)%8;
             Bubble(x,y,r,Math.Min(1,Math.Min(u,1-u)*7)*.86);
         }
-        if(g.Quiet)DrawLayer(ref rearDecor,DrawQuietDecor);
-        else ShowDecor(false);
+        ShowDecor(false);
         // The light is part of the water and background now. Fish and reef
         // animals are lit separately by LightingRigs in their renderer, so a
         // painted wash is no longer laid over the finished 3D animals.
@@ -92,9 +90,7 @@ public partial class Pool {
             if(f.Type==1) Bubble(f.X,f.Y,f.Size,f.Life*3);
             if(f.Type==2) Spark(f.X,f.Y,f.Size,"#FFF6A1",f.Life*3);
         }
-        if(g.Quiet && g.Ornaments.Any(o=>o.Foreground && !o.Stored))
-            DrawLayer(ref frontDecor,()=>ShowDecor(true));
-        else ShowDecor(true);
+        ShowDecor(true);
         DrawLightingWrap();
         if(g.Clock>=g.BonusAt && panel!=Studio){
             Point p=Gift;
@@ -108,10 +104,6 @@ public partial class Pool {
         if(panel!=Studio)FloatToys();
         // Unread state changes while the wallpaper glass bitmap stays cached.
         if(layer!=IntPtr.Zero && g.HasNotifications)E(467,45,5,5,"#FF6756",white,1);
-    }
-    void DrawQuietDecor(){
-        ShowDecor(false);
-        R(0,0,520,368,0,"#41073368");
     }
     void DrawGlass(){
         d.PushClip(Geo(tank));

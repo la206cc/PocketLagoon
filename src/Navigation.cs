@@ -30,6 +30,7 @@ public partial class Pool {
             case "envConfirmOverwrite":case "buyLook":case "lightBuy":case "upgrade":
             case "outside":case "guideMatch":case "guideDesktop":case "guidePet":
             case "guideGames":case "guideSkip":case "guideStay":case "guideFold":
+            case "guideSkipGame":case "coralStart":
             case "leave":case "again":case "pause":case "newsRead":case "guideOpen":return true;
             default:return false;
         }
@@ -96,7 +97,7 @@ public partial class Pool {
 
     static void TestRoutes(){
         var g=TestPair();var p=new Pool(null,g,"");
-        p.reveal=0;p.Shot("quiet-window");
+        p.reveal=0;p.Shot("folded-window");
         Assert(tools.Length==4 && tools.SequenceEqual(new[]{"games","b2","memory","studio"}) &&
             !tools.Contains("b0") && !tools.Contains("toys") && !tools.Contains("b3"),"retired tool shortcuts");
         for(int j=0;j<tools.Length;j++)Assert(p.Hit(new Point(176+j*56,338))==tools[j],"folded hit "+j);
@@ -162,8 +163,13 @@ public partial class Pool {
         Assert(tank.Hit(new Point(42,162))=="outside" && tank.Hit(tank.GameScreen(new Point(214,180)))=="","pause bounds");
         tank.Action("outside");Assert(!tank.paused && tank.panel==10 && arcade.Games==0,"outside resumes without scoring");
         tank.BackKey();tank.Action("leave");Assert(tank.panel==9 && tank.path.Count==0,"tank exit returns to park");
-        tank.Action("play1");tank.Tick(.05,false);tank.Shot("tank-pads");
-        Assert(tank.Hit(tank.GameScreen(new Point(128,205)))=="pad0","tank pad hit");
+        tank.Action("play1");tank.Shot("tank-coral-intro");
+        Assert(tank.arcadeIntro && tank.Hit(tank.GameScreen(new Point(260,249)))=="coralStart" &&
+            tank.Hit(tank.GameScreen(new Point(128,205)))!="pad0","coral instructions before play");
+        tank.Action("coralStart");tank.Tick(.05,false);tank.Shot("tank-coral-countdown");
+        Assert(tank.startCountdown>0 && tank.Hit(tank.GameScreen(new Point(128,205)))!="pad0","coral countdown blocks pads");
+        tank.ArcadeTick(3.1);tank.ArcadeTick(.05);tank.Shot("tank-pads");
+        Assert(tank.startCountdown==0 && tank.Hit(tank.GameScreen(new Point(128,205)))=="pad0","tank pad hit after countdown");
         tank.ClosePanel();
     }
 }

@@ -17,7 +17,7 @@ public partial class Pool {
     };
 
     void DrawLighting(){
-        DrawLightEffect(DisplayLight,new Rect(0,0,520,368),g.Quiet?0:t);
+        DrawLightEffect(DisplayLight,new Rect(0,0,520,368),t);
     }
     // A very light atmospheric glaze over the animals and front ornaments.
     // The substantial lighting is in LightingRigs (3D normals) and behind the
@@ -109,7 +109,7 @@ public partial class Pool {
                 }
                 break;
             case 3:
-                // Quiet blue-teal night water with small soft specks. No
+                // Deep blue-teal night water with small soft specks. No
                 // four-point star shapes and no shooting-star streak.
                 R(0,8,520,354,0,"#3612264C/#000B1934");
                 E(138,126,190,118,"~#2E3B80C0/#003B80C0");

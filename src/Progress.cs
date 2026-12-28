@@ -82,7 +82,7 @@ public partial class Pool {
             Open(SlotsPage);Say("记录已变动或无法读取，当前进度未更改");return;
         }
         next.Day();
-        next.Mini=g.Mini;next.Pinned=g.Pinned;next.Quiet=g.Quiet;next.Locked=g.Locked;
+        next.Mini=g.Mini;next.Pinned=g.Pinned;next.Locked=g.Locked;
         next.Clean=g.Clean;next.Desktop=g.Desktop;next.IgnorePointer=g.IgnorePointer;next.CloseToTray=g.CloseToTray;
         if(!Save())return;
         next.Left=g.Left;next.Top=g.Top;

@@ -278,9 +278,12 @@ public partial class Pool {
         p.Shot("sakura");p.Daily(1);p.Daily(2);
         for(int i=0;i<4;i++){
             p.StartGame(i);
+            if(i==1)p.Shot("coral-intro");
             for(int j=0;j<2100 && p.panel==10;j++){
+                if(i==1 && p.arcadeIntro)p.GameInput("coralStart");
                 p.ArcadeTick(.04);
-                if(j==41)p.Shot("play"+i);
+                if(j==41)p.Shot(i==1?"coral-countdown":"play"+i);
+                if(i==1 && !p.arcadeIntro && p.startCountdown<=0 && j==120)p.Shot("play1");
                 if(p.panel!=10)break;
                 if(i==0 && p.elapsed>1.75 && p.orbs.Count>0){
                     var o=p.orbs[0];if(o.Good){p.start=p.GameScreen(new Point(o.X,o.Y));p.GameInput("arena");}

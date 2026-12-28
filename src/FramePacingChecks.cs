@@ -8,7 +8,7 @@ public partial class Pool {
         Assert(Math.Abs(FramePeriodFor(true,false,true,false,999)-1.0)<eps,"parked and minimized stay near 1 Hz");
         Assert(Math.Abs(FramePeriodFor(false,true,true,false,999)-CoveredTick)<eps,"covered windows do not paint");
         Assert(Math.Abs(FramePeriodFor(false,false,true,false,999)-1.0/60)<eps,"foreground window keeps full cadence");
-        Assert(Math.Abs(FramePeriodFor(false,false,true,true,999)-1.0/30)<eps,"quiet and mini keep their active cadence");
+        Assert(Math.Abs(FramePeriodFor(false,false,true,true,999)-1.0/30)<eps,"mini keeps its active cadence");
         Assert(Math.Abs(FramePeriodFor(false,false,false,false,0)-1.0/60)<eps,"just left foreground window stays smooth");
         Assert(Math.Abs(FramePeriodFor(false,false,false,false,IdleAfter-.01)-1.0/60)<eps,"no early idle throttle");
         Assert(Math.Abs(FramePeriodFor(false,false,false,false,IdleAfter+.01)-1.0/IdleFrameRate)<eps,"visible background slows after leaving");

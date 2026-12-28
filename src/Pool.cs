@@ -503,7 +503,7 @@ public partial class Pool : FrameworkElement {
             if(k=="detail"){if(selected==null)BackOne();else Detail(selected);}
             if(k!="back")return;
         }
-        if(panel==10 && (k=="strike" || k.StartsWith("pad") || k=="arena")){GameInput(k);return;}
+        if(panel==10 && (k=="strike" || k.StartsWith("pad") || k=="arena" || k=="coralStart")){GameInput(k);return;}
         if(ProgressAction(k) || DesktopAction(k))return;
         if(ExtraAction(k)){Save();return;}
         switch(k){
@@ -511,7 +511,6 @@ public partial class Pool : FrameworkElement {
             case "min":win.WindowState=WindowState.Minimized;return;
             case "mini":ToggleMini();return;
             case "pin":win.Topmost=g.Pinned=!g.Pinned;Say(g.Pinned?"已置顶":"已取消置顶",1.5);break;
-            case "quiet":g.Quiet=!g.Quiet;break;
             case "status":Open(1);break;
             case "house":
                 tap=mouse;Burst(tap.X,tap.Y,1,10);

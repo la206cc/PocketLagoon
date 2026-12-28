@@ -8,6 +8,9 @@ public partial class Pool {
     static string[] tips={"戳金泡，避开紫泡","记住闪光顺序","上下移动带鱼钻圈","指针入绿区时点击"};
     static string[] pads={"#FF8575","#56C36F","#4D9FF1","#AC73EC"};
     static int[,] levels={{5,11,18},{3,12,25},{2,5,8},{3,6,9}};
+    // Heartbeat stays readable from the first beat to the last: a wider green
+    // zone, a slower swing that ramps gently, and more time before a miss.
+    const double BeatHalf=40,BeatTimeout=4.0,BeatBaseSpeed=1.3,BeatRoundSpeed=.05;
     // The arcade keeps its compact design coordinates, but paints them directly
     // inside the tank glass. One uniform scale preserves every hit shape.
     const double GameScale=1.04,GameCenterX=260,GameCenterY=214;
@@ -29,13 +32,14 @@ public partial class Pool {
     class Orb {public double X,Y,V;public bool Good;}
     List<Orb> orbs=new List<Orb>();
     int game,score,got,seq,tries,round,lit,mark;
-    double elapsed,phaseStart,spawn,lastHit,gateX,gateY,hero,center;
-    bool newRecord,dailyPrize,gameRewarded,waitingForBubble;
+    double elapsed,phaseStart,spawn,lastHit,gateX,gateY,hero,center,startCountdown;
+    bool newRecord,dailyPrize,gameRewarded,waitingForBubble,arcadeIntro;
     int gameRewardStars,gameRewardPearls;
     double gameRewardCare;
-    double Signal {get{return 260+158*Sin((elapsed-phaseStart)*(2.8+round*.23)-1.57);}}
+    double Signal {get{return 260+158*Sin((elapsed-phaseStart)*(BeatBaseSpeed+round*BeatRoundSpeed)-1.57);}}
     void StartGame(int index){
         Open(10);game=index;score=seq=round=0;tries=2;lit=-1;elapsed=0;spawn=0;phaseStart=0;lastHit=-2;
+        arcadeIntro=index==1;startCountdown=0;
         gameRewarded=false;gameRewardStars=gameRewardPearls=0;gameRewardCare=0;
         orbs.Clear();pattern.Clear();hero=205;mark=0;
         waitingForBubble=index==0 && GuideActive && g.Games==0;
@@ -69,6 +73,8 @@ public partial class Pool {
     }
     void ArcadeTick(double dt){
         if(panel!=10 || paused || waitingForBubble)return;
+        if(arcadeIntro)return;
+        if(startCountdown>0){startCountdown=Math.Max(0,startCountdown-dt);return;}
         elapsed+=dt;
         if(game==0){
             if(elapsed>=18){Finish();return;}
@@ -94,7 +100,7 @@ public partial class Pool {
                 if(++round==10)Finish();
             }
         }
-        if(game==3 && elapsed-phaseStart>2.75)Beat(false);
+        if(game==3 && elapsed-phaseStart>BeatTimeout)Beat(false);
     }
     void Beat(bool success){
         if(success)score++;
@@ -102,6 +108,9 @@ public partial class Pool {
         if(++round>=10)Finish();
     }
     void GameInput(string id){
+        if(game==1 && id=="coralStart" && arcadeIntro){
+            arcadeIntro=false;startCountdown=3.0;elapsed=0;phaseStart=0;lastHit=-2;return;
+        }
         if(game==0 && id=="arena"){
             for(int i=orbs.Count-1;i>=0;i--){
                 var b=orbs[i];
@@ -123,10 +132,11 @@ public partial class Pool {
                 pattern.Add(rand.Next(4));
             }
         }
-        if(game==3 && id=="strike" && elapsed-phaseStart>.27)Beat(Math.Abs(Signal-center)<32);
+        if(game==3 && id=="strike" && elapsed-phaseStart>.27)Beat(Math.Abs(Signal-center)<BeatHalf);
     }
     void GamesPanel(){
         Btn("decor","造景  ·  "+g.Pearls+" 珍珠",267,44,140,34,true);
+        if(GuideActive && GuideStep==3)Btn("guideSkipGame","跳过游戏",157,45,104,33);
         for(int i=0;i<4;i++){
             int x=66+(i%2)*197,y=94+(i/2)*84;string id="play"+i;
             Target(id,x,y,189,77);
@@ -154,6 +164,8 @@ public partial class Pool {
     }
     string GameHintText(){
         if(waitingForBubble)return "点金泡加分，躲开紫泡  ·  准备好再开始";
+        if(arcadeIntro)return "先看说明，准备好再开始";
+        if(startCountdown>0)return "准备开始  ·  倒计时 "+Math.Ceiling(startCountdown);
         if(game==0)return "剩余 "+Math.Ceiling(Math.Max(0,18-elapsed))+" 秒   ·   金色 +1    紫色 −1";
         if(game==1){
             double since=elapsed-phaseStart-.45;
@@ -188,20 +200,35 @@ public partial class Pool {
                 else{E(o.X,o.Y,16,16,"*#D69BFF/#7C4ABD",white);L(o.X-5,o.Y-5,o.X+5,o.Y+5,white,3);L(o.X+5,o.Y-5,o.X-5,o.Y+5,white,3);}
             }
         }else if(game==1){
-            double since=elapsed-phaseStart-.45;
-            bool show=since<pattern.Count*.66+.1;
-            int idx=(int)(since/.66);
-            int on=show?(since>=0 && idx<pattern.Count && since%.66<.46?pattern[idx]:-1):elapsed-lastHit<.23?lit:-1;
-            for(int i=0;i<4;i++){
-                int x=128+88*i;
-                if(!paused)GameTarget("pad"+i,x-39,155,78,102);
-                if(on==i)E(x,205,42,42,"#FFFFB2",white,2);
-                E(x,205,34,34,pads[i],white,on==i?5:1.8);
-                Txt((i+1).ToString(),x,204,26,white);
-                if(on==i)Spark(x+22,173,12,white);
+            if(arcadeIntro){
+                R(65,92,390,220,0,"#A6133856");
+                R(96,112,328,176,18,"#FAFFFFFF/#F0FCF9",white,1.4);
+                Txt("珊瑚回声",260,136,21,ink);
+                Txt("记住彩珠亮起的顺序，",260,163,14.5,ink,true,0,300);
+                Txt("再按相同顺序点它们，每轮会多亮一颗。",260,184,14.5,ink,true,0,310);
+                Txt("初始有 2 次机会，点错一次扣 1 次。",260,205,13.5,sub,false,0,310);
+                GameBtn("coralStart","看懂了，开始",171,230,178,38,true);
+            }else if(startCountdown>0){
+                Txt("准备好了吗？",260,148,18,white);
+                E(260,206,53,53,null,"#70FFFFFF",2);
+                Txt(Math.Ceiling(startCountdown).ToString(),260,206,62,white);
+                Txt("倒计时结束后开始记顺序",260,270,14,"#DDFFFF");
+            }else{
+                double since=elapsed-phaseStart-.45;
+                bool show=since<pattern.Count*.66+.1;
+                int idx=(int)(since/.66);
+                int on=show?(since>=0 && idx<pattern.Count && since%.66<.46?pattern[idx]:-1):elapsed-lastHit<.23?lit:-1;
+                for(int i=0;i<4;i++){
+                    int x=128+88*i;
+                    if(!paused)GameTarget("pad"+i,x-39,155,78,102);
+                    if(on==i)E(x,205,42,42,"#FFFFB2",white,2);
+                    E(x,205,34,34,pads[i],white,on==i?5:1.8);
+                    Txt((i+1).ToString(),x,204,26,white);
+                    if(on==i)Spark(x+22,173,12,white);
+                }
+                for(int i=0;i<pattern.Count;i++)E(260+(i-(pattern.Count-1)*.5)*24,276,6,6,i<seq?"#FFF990":"#80FFFFFF",white);
+                Txt(show?"看闪光顺序":"轮到你了",260,126,18,white);
             }
-            for(int i=0;i<pattern.Count;i++)E(260+(i-(pattern.Count-1)*.5)*24,276,6,6,i<seq?"#FFF990":"#80FFFFFF",white);
-            Txt(show?"看闪光顺序":"轮到你了",260,126,18,white);
         }else if(game==2){
             E(gateX,gateY,16,37,null,"#FFFABA",7);E(gateX,gateY,17,38,null,"#FFB744",3);
             Spark(gateX,gateY-36,9,white);
@@ -211,11 +238,11 @@ public partial class Pool {
             if(!paused)GameTarget("strike",65,92,390,220);
             DrawFish(g.Fish.Count>0?g.Fish[0].Look:0,178,160,.72,1,elapsed*5,0,false,false);
             DrawFish(g.Fish.Count>1?g.Fish[1].Look:1,342,160,.72,-1,elapsed*5,0,false,false);
-            Heart(260,157,20+Sin(elapsed*6)*3);
+            Heart(260,157,20+Sin(elapsed*3.2)*3);
             R(92,215,336,31,15,"#99557A99",white,1.5);
-            R(center-32,216,64,29,12,"#36E59F",white,1.5);
+            R(center-BeatHalf,216,BeatHalf*2,29,12,"#36E59F",white,1.5);
             R(Signal-5,208,10,45,5,white,ink,1.3);
-            Bar(134,274,252,Clamp(1-(elapsed-phaseStart)/2.75,0,1));
+            Bar(134,274,252,Clamp(1-(elapsed-phaseStart)/BeatTimeout,0,1));
         }
         if(elapsed-lastHit<.36){
             R(232,99,56,26,13,mark==1?"#15AA97":"#E76666");

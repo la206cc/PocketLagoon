@@ -106,7 +106,7 @@ public partial class Pool {
             bool interacting=nearby || pending || dragging || movingItem || t<feedEnd || t<tapEnd ||
                 pearlWait>0 || duckWait>0 || hovering;
             if(foreground || interacting)lastVisualActivity=t;
-            bool background=panel==0 && (g.Quiet || (!interacting && (mini || layer!=IntPtr.Zero)));
+            bool background=panel==0 && !interacting && (mini || layer!=IntPtr.Zero);
             // Covered or parked windows keep simulation, saves and icon scans
             // live without doing any painting. Idle visible frames are paced
             // down progressively; touching or hovering over the tank resumes

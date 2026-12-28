@@ -33,7 +33,7 @@ public partial class Pool {
     }
     double Flow(Ornament o){
         int k=o.Kind;
-        if(g.Quiet || panel==Studio || !(k<=3 || k==8 || k==41 || k==43 || k==44))return 0;
+        if(panel==Studio || !(k<=3 || k==8 || k==41 || k==43 || k==44))return 0;
         double phase=o.X*.038+o.Y*.017+k*.8;
         return .76*Sin(t*1.46+phase)+.24*Sin(t*2.36+phase*.74);
     }
@@ -45,7 +45,7 @@ public partial class Pool {
         var box=ItemBox(o,ContentScale);
         var f=ItemFrame(o,ContentScale);
         int k=o.Kind;
-        bool animate=!g.Quiet && panel!=Studio;
+        bool animate=panel!=Studio;
         double phase=o.X*.038+o.Y*.017+k*.8,scale=o.Scale*ContentScale;
         bool crystal=k>=15 && k<=19 || k==37;
         if(o.Floor){

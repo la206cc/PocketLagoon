@@ -55,8 +55,7 @@ public partial class Pool {
             Txt("成鱼会帮忙捡珍珠泡泡，每次 +1。",74,225,15,sub,false,-1);
             Txt("每 5 分钟 +1 珍珠，离线最多结算 8 小时。",74,251,15,sub,false,-1);
             Txt("拖动水面移动鱼缸，按 M 切换迷你模式。",74,277,15,sub,false,-1);
-            Btn("quiet",g.Quiet?"恢复明亮":"柔光省电",74,306,169,39);
-            Btn("settings","存档与设置",269,306,172,39,true);
+            Btn("settings","存档与设置",74,306,367,39,true);
         }
         if(panel==2){
             Btn("news","动态",151,45,53,32,g.HasNews);

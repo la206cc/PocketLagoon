@@ -45,7 +45,7 @@ public partial class Pool {
             }
         }
         if(thinking!=null && (t>=thoughtAt+2.8 || !school.Contains(thinking) || panel!=0))thinking=null;
-        if(t<nextThought || panel!=0 || school.Count==0 || t<toastEnd || pending || g.Quiet || hover=="fish")return;
+        if(t<nextThought || panel!=0 || school.Count==0 || t<toastEnd || pending || hover=="fish")return;
         // Prefer fish asking for care. Rotate among them so one hungry fish
         // cannot crowd out all the other residents' requests.
         int offset=rand.Next(school.Count);
@@ -67,7 +67,7 @@ public partial class Pool {
         nextThought=t+(mood>=Feeling.Low?Rnd(24,44):Rnd(45,85));
     }
     void DrawThought(){
-        if(thinking==null || panel!=0 || g.Quiet || hover=="fish" || t<toastEnd)return;
+        if(thinking==null || panel!=0 || hover=="fish" || t<toastEnd)return;
         double age=t-thoughtAt;
         if(age<0 || age>=2.8)return;
         double x=Clamp(thinking.X,83,437);

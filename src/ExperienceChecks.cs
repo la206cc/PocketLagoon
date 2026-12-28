@@ -4,7 +4,60 @@ using System.Linq;
 using System.Windows;
 
 public partial class Pool {
+    static void CheckDesktopPanel(){
+        string path=Path.GetFullPath("check/desktop-states.xml");
+        var g=Garden.Start();g.Guide=4;g.BuyFish(0);g.Pearls=6;
+        var p=new Pool(null,g,path);
+        p.Action("desktop");
+        Assert(p.panel==12,"desktop mode panel");
+        p.Shot("desktop-states");
+        Assert(p.Hit(PanelScreen(new Point(150,263)))=="sense","desktop sensing switch target");
+        Assert(!g.IgnorePointer,"desktop sensing starts on");
+        p.Action("sense");Assert(g.IgnorePointer && Garden.ReadSnapshot(path).IgnorePointer,"desktop sensing off");
+        p.Shot("desktop-states-on");
+        p.Action("sense");
+        Assert(!g.IgnorePointer && !Garden.ReadSnapshot(path).IgnorePointer,"desktop sensing restored and saved");
+        p.Shot("desktop-states-off");
+        string xml=File.ReadAllText(path);
+        Assert(!xml.Contains("Quiet"),"removed soft-light state is no longer saved");
+        File.WriteAllText(path,xml.Replace("</Garden>","<Quiet>true</Quiet></Garden>"));
+        Assert(Garden.ReadSnapshot(path)!=null,"saves with the removed soft-light field still load");
+        p.ClosePanel();p.Action("hideui");
+        Assert(g.Clean,"desktop panel hides buttons");
+        p.RightPress(2);Assert(!g.Clean,"double right-click shows hidden buttons");
+    }
+    static int BeatGreenSamples(Pool p,int round){
+        p.round=round;p.elapsed=0;p.phaseStart=0;p.center=260;
+        int streak=0,longest=0;
+        for(int i=0;i<(int)(BeatTimeout*100);i++){
+            p.elapsed=i*.01;
+            if(Math.Abs(p.Signal-p.center)<=BeatHalf){if(++streak>longest)longest=streak;}
+            else streak=0;
+        }
+        return longest;
+    }
+    static void CheckArcadePacing(){
+        var g=TestPair();var p=new Pool(null,g,"");
+        p.StartGame(3);
+        Assert(BeatGreenSamples(p,0)>=34,"opening heartbeat timing window");
+        Assert(BeatGreenSamples(p,9)>=25,"late heartbeat timing window");
+        var c=TestPair();var q=new Pool(null,c,"");
+        q.StartGame(1);
+        q.Shot("coral-intro");
+        Assert(q.arcadeIntro && q.startCountdown==0 && q.elapsed==0 &&
+            q.Hit(q.GameScreen(new Point(128,205)))!="pad0","coral starts with instructions");
+        q.Tick(.8,false);Assert(q.arcadeIntro && q.elapsed==0,"coral intro waits for the player");
+        q.Action("pad0");Assert(q.seq==0,"pads inactive before instructions end");
+        q.Action("coralStart");Assert(!q.arcadeIntro && q.startCountdown==3 && q.elapsed==0,"coral countdown starts");
+        q.ArcadeTick(1);Assert(Math.Abs(q.startCountdown-2)<1e-9 && q.elapsed==0,"coral countdown waits before play");
+        q.Shot("coral-countdown");
+        q.paused=true;q.ArcadeTick(1);q.paused=false;Assert(Math.Abs(q.startCountdown-2)<1e-9,"paused coral countdown freezes");
+        q.ArcadeTick(1);q.ArcadeTick(1);Assert(q.startCountdown==0 && q.elapsed==0,"coral countdown ends before play");
+        q.ArcadeTick(.04);q.Shot("coral-play");
+        Assert(q.elapsed>0 && q.Hit(q.GameScreen(new Point(128,205)))=="pad0","coral play starts after countdown");
+    }
     static void CheckGuide(){
+        CheckDesktopPanel();
         CheckMatchRoute();
         var file=Path.GetFullPath("check/guide-active.xml");
         var g=Garden.Start();var p=new Pool(null,g,file);
@@ -36,8 +89,10 @@ public partial class Pool {
         p.Action("guidePet");Assert(g.PlayAt>0 && p.GuideStep==3,"guide pets once");
         p.Shot("guide-game");
         Assert(new Pool(null,Garden.ReadSnapshot(file),"").GuideStep==3,"in-progress guide survives restart");
+        Assert(p.Hit(new Point(230,282))=="guideSkipGame","guide game skip target");
         p.Action("guideGames");Assert(p.panel==9,"guide opens arcade");
         p.Shot("guide-park");
+        Assert(p.Hit(PanelScreen(new Point(209,61)))=="guideSkipGame","arcade skip target");
         p.StartGame(0);p.BackKey();p.Action("leave");
         Assert(p.GuideStep==3 && g.Games==0,"quitting a round does not finish tutorial");
         p.StartGame(0);p.Tick(.05,false);p.Shot("guide-first-bubble");
@@ -51,8 +106,16 @@ public partial class Pool {
         p.Action("dismiss");
         Assert(g.Games==1 && g.Stars==4 && p.GuideStep==4,"guide completes after a game and daily wish");
         p.Shot("guide-done");
-        Assert(p.Hit(new Point(374,281))=="guideDesktop","guide desktop button");
+        Assert(p.Hit(new Point(374,281))=="guideDeskSetup","guide desktop setup button");
+        p.Action("guideDeskSetup");
+        Assert(p.GuideStep==5 && g.Guide==0 && p.GuideActive,"desktop reminder step");
+        var resumedSetup=new Pool(null,Garden.ReadSnapshot(file),"");resumedSetup.guideTestMode=true;
+        Assert(resumedSetup.GuideStep==5 && resumedSetup.GuideActive,"desktop reminder survives restart");
+        p.Shot("guide-desktop");
+        Assert(p.Hit(new Point(100,287))=="guideStay" && p.Hit(new Point(374,287))=="guideDesktop","guide desktop choices");
         p.Action("guideStay");Assert(g.Guide==4 && !p.GuideActive,"guide can be dismissed");
+        g.Guide=0;g.GuideTasks=Garden.GuideAll;
+        p.Action("guideDesktop");Assert(g.Guide==4 && !p.GuideActive,"guide docks after the desktop reminder");
 
         var skipped=Garden.Start();var q=new Pool(null,skipped,Path.GetFullPath("check/guide-skipped.xml"));q.guideTestMode=true;
         q.Action("guideSkip");Assert(skipped.Guide==4,"guide skip");
@@ -64,6 +127,20 @@ public partial class Pool {
         int games=g.Games,stars=g.Stars,marks=g.Marks,pearls=g.Pearls;
         p.Action("settings");p.Action("guideOpen");
         Assert(p.GuideStep==1 && g.Games==games && g.Stars==stars && g.Marks==marks && g.Pearls==pearls && g.Fish.Count==1,"replay preserves progress");
+        var skipping=Garden.Start();skipping.BuyFish(0);skipping.GuideTasks=Garden.GuideFed|Garden.GuidePetted;
+        var r=new Pool(null,skipping,Path.GetFullPath("check/guide-skip-game.xml"));r.guideTestMode=true;
+        r.Shot("guide-skip-game-card");
+        Assert(r.GuideStep==3 && r.Hit(new Point(230,282))=="guideSkipGame","guide card skip target");
+        r.Action("guideGames");r.Shot("guide-skip-game");
+        Assert(r.panel==9 && r.Hit(PanelScreen(new Point(209,61)))=="guideSkipGame","arcade skip target");
+        int priorGames=skipping.Games,priorStars=skipping.Stars;
+        r.Action("guideSkipGame");
+        Assert(r.panel==0 && skipping.Guide==0 && r.GuideStep==4 && r.GuideActive &&
+            skipping.Games==priorGames && skipping.Stars==priorStars &&
+            (Garden.ReadSnapshot(Path.GetFullPath("check/guide-skip-game.xml")).GuideTasks&Garden.GuidePlayed)!=0,
+            "skipping the guide game advances without rewards and persists");
+        r.Shot("guide-skip-game-done");
+        r.Action("guideDeskSetup");Assert(r.GuideStep==5,"guide continues after skipping the game");
         var legacy=Path.GetFullPath("check/guide-legacy.xml");
         g.Guide=0;g.GuideVersion=1;g.Save(legacy);
         Assert(new Pool(null,Garden.ReadSnapshot(legacy),"").GuideStep==4,"previous guide version keeps progress");
@@ -81,7 +158,7 @@ public partial class Pool {
         Assert(p.panel==FishShop && p.offer==15 && p.stockPage==2 && g.Pearls==90,"preview locates item without spending");
         p.Action("payOffer");g.Fish[0].Costume=1;
         int balance=g.Pearls;
-        g.GuideTasks=Garden.GuideAll;
+        g.GuideTasks=Garden.GuideCore;
         p.Action("guideMatch");p.Shot("guide-cross-kind");
         Assert(g.Guide==4 && p.panel==FishShop && p.offer==0 && p.stockPage==0 && g.Pearls==balance,"suggest affordable mixed partner without charging");
         p.Action("outside");p.Action("outside");

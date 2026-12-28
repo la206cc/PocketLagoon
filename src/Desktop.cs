@@ -186,7 +186,7 @@ public partial class Pool {
     RenderTargetBitmap layerBitmap;
     // Native wallpaper is rebuilt after editing the tank. Keep static layers
     // at its exact pixel size, independent of the live Explorer icon clip.
-    DrawingGroup waterLayer,glassLayer,rearDecor,frontDecor;
+    DrawingGroup waterLayer,glassLayer;
     void DrawLayer(ref DrawingGroup cache,Action paint){
         if(layerBitmap==null){paint();return;}
         if(cache==null){
@@ -236,7 +236,7 @@ public partial class Pool {
         if(layerDib!=IntPtr.Zero){DeleteObject(layerDib);layerDib=IntPtr.Zero;}
         if(layerDC!=IntPtr.Zero){DeleteDC(layerDC);layerDC=IntPtr.Zero;}
         layerBits=IntPtr.Zero;layerBitmap=null;layerW=layerH=0;
-        waterLayer=glassLayer=rearDecor=frontDecor=null;
+        waterLayer=glassLayer=null;
     }
     void BlitLayer(IntPtr hdc){
         if(layerDC!=IntPtr.Zero && layerW>0 && layerH>0)BitBlt(hdc,0,0,layerW,layerH,layerDC,0,0,0x00CC0020);
@@ -388,12 +388,21 @@ public partial class Pool {
     }
     void DesktopPanel(){
         Btn("settings","存档与设置",272,45,137,32);
-        Btn("below","互动壁纸模式",72,98,376,46,true);
-        Txt("首页闲置 "+HideAfterMinutes+" 分钟收起按钮，"+WallpaperAfterMinutes+" 分钟进入互动壁纸模式。",74,172,14,ink,false,-1,378);
-        Txt("双击右键恢复按钮，双击托盘小鱼打开互动窗口。",74,198,14,sub,false,-1,378);
-        Btn("sense",g.IgnorePointer?"开启靠近互动":"关闭靠近互动",72,224,376,39);
-        Txt("悬停在水面玩具上投喂，停在珍珠泡泡上收集。",74,284,14,sub,false,-1);
-        Btn("lock",g.Locked?"解锁位置  L":"锁定位置  L",72,307,180,39,g.Locked);
-        Btn("hideui","收起按钮  H",268,307,180,39);
+        Btn("below","互动壁纸模式",72,94,376,40,true);
+        R(72,146,376,62,15,"#FFF8E8/#FFFDF5","#FFE1AE",1.2);
+        Txt("1  收起按钮后：在鱼缸上双击鼠标右键显示按钮",84,165,12.5,ink,true,-1,352);
+        Txt("2  互动壁纸模式：双击 Windows 右下角托盘小鱼恢复窗口",84,186,12.5,"#7B5420",true,-1,352);
+        Txt("首页闲置 "+HideAfterMinutes+" 分钟收起按钮，"+WallpaperAfterMinutes+" 分钟进入互动壁纸模式。",74,226,12.5,sub,false,-1,378);
+        DesktopSwitch("sense","靠近互动",g.IgnorePointer?"安静观赏，仍可从托盘投喂":"悬停玩具投喂，停留珍珠泡泡收集",!g.IgnorePointer,244);
+        Btn("lock",g.Locked?"解锁位置  L":"锁定位置  L",72,298,180,38,g.Locked);
+        Btn("hideui","收起按钮  H",268,298,180,38);
+    }
+    void DesktopSwitch(string id,string title,string detail,bool on,double y){
+        bool over=hover==id;
+        Target(id,67,y,386,40);
+        Txt(title+"  ·  "+(on?"已开启":"已关闭"),77,y+13,15,over?mint:ink,true,-1,292);
+        Txt(detail,77,y+29,11.5,sub,false,-1,292);
+        R(384,y+7,54,26,13,on?(over?"#129D93":"#18B6A4"):(over?"#9ABBC3":"#AAC8CD"));
+        E(on?425:397,y+20,10,10,white);
     }
 }

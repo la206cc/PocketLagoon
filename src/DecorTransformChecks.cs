@@ -122,7 +122,7 @@ public partial class Pool {
         g.Tank=1;p.Shot("decor-round");
     }
     static void ForegroundCoversAnimals(){
-        var g=TestPair();g.Clean=true;g.Quiet=true;g.Pearls=300;g.Residents=g.OwnedResidents=63;
+        var g=TestPair();g.Clean=true;g.Pearls=300;g.Residents=g.OwnedResidents=63;
         var rock=new Ornament{Kind=11,X=260,Y=226,Size=6};
         Assert(g.PlaceDecor(rock),"cover rock purchase");
         var p=new Pool(null,g,"");
@@ -182,10 +182,10 @@ public partial class Pool {
             }
         };
         Func<string,byte[]> shot=delegate(string name){
-            // Exercise the cached desktop-layer path used by Quiet wallpaper mode.
+            // Exercise the cached water and glass desktop-layer path.
             p.layerBitmap=new RenderTargetBitmap(702,494,96,96,PixelFormats.Pbgra32);
             p.layerW=702;p.layerH=494;
-            p.waterLayer=p.glassLayer=p.rearDecor=p.frontDecor=null;
+            p.waterLayer=p.glassLayer=null;
             p.Shot(name);
             using(var stream=File.OpenRead(Path.GetFullPath("check/"+name+".png"))){
                 var frame=BitmapFrame.Create(stream,BitmapCreateOptions.None,BitmapCacheOption.OnLoad);

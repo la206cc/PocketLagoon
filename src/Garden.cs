@@ -45,8 +45,9 @@ public partial class Garden {
     public int Tank, Habitat, Stars, Games, Today, Marks;
     // 0 = the first-run guide is still active; 4 = finished or skipped.
     public int Guide, GuideVersion, GuideTasks;
-    public const int GuideFed=1, GuidePetted=2, GuidePlayed=4;
-    public const int GuideAll=GuideFed|GuidePetted|GuidePlayed;
+    public const int GuideFed=1, GuidePetted=2, GuidePlayed=4, GuideDesktop=8;
+    public const int GuideCore=GuideFed|GuidePetted|GuidePlayed;
+    public const int GuideAll=GuideCore|GuideDesktop;
     public int[] Best=new int[4];
     public bool IgnorePointer;
     public bool Locked, Clean;
@@ -112,7 +113,7 @@ public partial class Garden {
         BonusAt=Clock+180+420*Roll();
         RandomPearl=true;
     }
-    public bool Pinned=true, Mini, Quiet;
+    public bool Pinned=true, Mini;
     public double Left=-1e6, Top;
     public long Saved;
     public int Capacity { get { return Caps[Level]; } }
