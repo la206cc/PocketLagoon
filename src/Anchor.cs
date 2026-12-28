@@ -169,7 +169,7 @@ public partial class Pool {
             Park();return;
         }
         // Let the foreground window settle after hiding the interactive tank.
-        desktopWarmUntil=t+1;coveredRefreshAt=0;
+        desktopWarmUntil=t+1;
         loginRetries=0;parked=false;g.Desktop=1;ResetIcons();Save();
         RecordDock("native "+width+" x "+height+" "+attachReason);
         if(win.IsVisible)win.Hide();

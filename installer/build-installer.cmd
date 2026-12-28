@@ -22,4 +22,4 @@ if not defined iscc (
 "%iscc%" /Qp "installer\PocketLagoon.iss"
 if errorlevel 1 exit /b 1
 
-echo Built PocketLagoon-Setup-3.32.0.exe
+echo Built PocketLagoon-Setup-3.33.0.exe

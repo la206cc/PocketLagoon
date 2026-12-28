@@ -286,7 +286,7 @@ public partial class Pool {
         NativeRect native;
         if(!IsWindowVisible(layer)||!GetWindowRect(layer,out native)||native.R<=native.L||native.B<=native.T||surfaceFrames==0)
             throw new InvalidOperationException("surface not visible");
-        verifyAt=t+.6;hover="";nearby=false;
+        verifyAt=t+.6;hover="";nearby=false;lastVisualActivity=t;
     }
     // Older Windows builds do not expose the per-pixel redirection bitmap
     // alpha. Keep the original colour-key surface there as a compatibility path.
@@ -316,7 +316,7 @@ public partial class Pool {
         NativeRect native;
         if(!IsWindowVisible(layer)||!GetWindowRect(layer,out native)||native.R<=native.L||native.B<=native.T||surfaceFrames==0)
             throw new InvalidOperationException("surface not visible");
-        verifyAt=t+.6;hover="";nearby=false;
+        verifyAt=t+.6;hover="";nearby=false;lastVisualActivity=t;
     }
     static bool DesktopBusy(){
         // No hook, capture, replay, or interpretation of desktop clicks.

@@ -11,7 +11,7 @@ winget install JRSoftware.InnoSetup
 .\installer\build-installer.cmd
 ```
 
-脚本会先运行根目录的 `build.cmd`，再编译 `PocketLagoon.iss`，最终在仓库根目录生成 `PocketLagoon-Setup-3.32.0.exe`。只需要重新打包现有程序时可运行：
+脚本会先运行根目录的 `build.cmd`，再编译 `PocketLagoon.iss`，最终在仓库根目录生成 `PocketLagoon-Setup-3.33.0.exe`。只需要重新打包现有程序时可运行：
 
 ```powershell
 .\installer\build-installer.cmd nobuild

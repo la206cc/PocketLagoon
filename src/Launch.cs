@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Threading;
 using System.Linq;
-[assembly: System.Reflection.AssemblyFileVersion("3.32.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.33.0.0")]
 [assembly: System.Reflection.AssemblyTitle("泡泡小缸")]
 
 public partial class Pool {
@@ -292,7 +292,7 @@ public partial class Pool {
             File.WriteAllText(file,"bad");
             Assert(Garden.Load(file,out str).Fish.Count==16 && str.Contains("备份"),"backup");
             CheckBreeding();CheckEcology();
-            CheckHabits();TestProgress();CheckDecor();CheckDecorExtras();CheckReef();CheckActivities();TestModels();TestSurprises();TestRoutes();MoreTests();CheckGuide();CheckMemories();CheckScale();CheckPacing();CheckSwimSpread();CheckFeeding();CheckLightingRigs();File.WriteAllText("check/test.txt","PASS");
+            CheckHabits();TestProgress();CheckDecor();CheckDecorExtras();CheckReef();CheckActivities();TestModels();TestSurprises();TestRoutes();MoreTests();CheckGuide();CheckMemories();CheckScale();CheckPacing();CheckSwimSpread();CheckFeeding();CheckLightingRigs();CheckFramePacing();File.WriteAllText("check/test.txt","PASS");
         }catch(Exception ex){File.WriteAllText("check/test.txt",ex.ToString());Environment.Exit(1);}
     }
 }

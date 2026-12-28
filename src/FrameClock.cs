@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using Microsoft.Win32.SafeHandles;
 
@@ -15,32 +16,54 @@ public partial class Pool {
     static extern bool SetWaitableTimer(SafeWaitHandle timer,ref long due,int period,IntPtr callback,IntPtr arg,bool resume);
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr hwnd,out NativeRect rect);
-    // Throttle painting whenever the foreground app's client area covers the
-    // entire tank, not just when that window is maximized. Keep the simulation,
-    // saves, icon scans and wake checks live.
-    double coveredRefreshAt,desktopWarmUntil;
+    // Keep the same art and full resolution. Only the cadence changes while the
+    // tank is not being looked at or used; interaction immediately restores it.
+    const double IdleAfter=3.0,DeepIdleAfter=30.0;
+    const double IdleFrameRate=15.0,DeepIdleFrameRate=8.0,CoveredTick=1.0/4.0;
+    double desktopWarmUntil,lastVisualActivity;
     bool frameCovered;
-    bool CoversTank(IntPtr top){
+    static double FramePeriodFor(bool idle,bool covered,bool foreground,bool slowActive,double idleFor){
+        if(idle)return 1.0;
+        if(covered)return CoveredTick;
+        if(!foreground){
+            if(idleFor>=DeepIdleAfter)return 1.0/DeepIdleFrameRate;
+            if(idleFor>=IdleAfter)return 1.0/IdleFrameRate;
+        }
+        return slowActive?1.0/30:1.0/60;
+    }
+    bool CoversBounds(IntPtr top,NativeRect bounds){
         // On a split desktop, clicking empty space activates the WorkerW
         // containing DefView. It is neither Progman nor the wallpaper host.
         if(top==IntPtr.Zero || top==shell || top==backdrop || top==icons || top==iconList ||
            top==GetShellWindow() || (icons!=IntPtr.Zero && top==GetParent(icons)))return false;
         NativeRect client;
-        var origin=new ScreenPoint{X=anchor.L,Y=anchor.T};
+        var origin=new ScreenPoint{X=bounds.L,Y=bounds.T};
         return IsWindowVisible(top) && (GetWindowLong(top,-20)&0x80020)==0 &&
             GetClientRect(top,out client) && ScreenToClient(top,ref origin) &&
-            origin.X>=0 && origin.Y>=0 && origin.X+anchor.R-anchor.L<=client.R &&
-            origin.Y+anchor.B-anchor.T<=client.B;
+            origin.X>=0 && origin.Y>=0 && origin.X+bounds.R-bounds.L<=client.R &&
+            origin.Y+bounds.B-bounds.T<=client.B;
+    }
+    bool CoversTank(IntPtr top){
+        return CoversBounds(top,anchor);
+    }
+    // A normal topmost window cannot be hidden by a non-topmost foreground app.
+    // Popup panels are interactive surfaces, so they keep their own full cadence.
+    bool MainFrameCovered(){
+        if(win==null || layer!=IntPtr.Zero || parked || !win.IsVisible ||
+           win.WindowState!=WindowState.Normal || panel!=0 || shelfWindow!=null)return false;
+        var top=GetForegroundWindow();
+        var hwnd=new WindowInteropHelper(win).Handle;
+        if(top==IntPtr.Zero || top==hwnd)return false;
+        if(win.Topmost && (GetWindowLong(top,-20)&0x8)==0)return false;
+        NativeRect bounds;
+        return GetWindowRect(hwnd,out bounds) && CoversBounds(top,bounds);
     }
     bool DesktopFrameDue(){
-        if(t<desktopWarmUntil || !CoversTank(GetForegroundWindow())){
-            coveredRefreshAt=0;
-            return true;
-        }
+        if(t<desktopWarmUntil || !CoversTank(GetForegroundWindow()))return true;
         frameCovered=true;
-        if(t<coveredRefreshAt)return false;
-        coveredRefreshAt=t+.5;
-        return true;
+        // Do not repaint a frame nobody can see. The next visible frame is
+        // scheduled as soon as this check detects that the cover is gone.
+        return false;
     }
     void StartFrames(){
         var watch=Stopwatch.StartNew();
@@ -71,14 +94,24 @@ public partial class Pool {
                 if(DesktopFrameDue()){
                     if(wall!=null)surface.InvalidateVisual();else PaintDesktopFrame();
                 }
-            }else if(!idle)InvalidateVisual();
+            }else if(!idle){
+                if(MainFrameCovered())frameCovered=true;else InvalidateVisual();
+            }
             // Budget from the start of the frame, not from the end of painting.
             // Drop missed deadlines instead of queuing catch-up frames.
-            bool interacting=nearby || pending || t<feedEnd || t<tapEnd || pearlWait>0 || duckWait>0;
+            bool foreground=layer==IntPtr.Zero && !idle && win.IsVisible &&
+                (win.IsActive || (shelfWindow!=null && shelfWindow.IsActive));
+            bool hovering=layer==IntPtr.Zero && !idle && win.IsVisible && IsMouseOver &&
+                t-lastActivity<IdleAfter;
+            bool interacting=nearby || pending || dragging || movingItem || t<feedEnd || t<tapEnd ||
+                pearlWait>0 || duckWait>0 || hovering;
+            if(foreground || interacting)lastVisualActivity=t;
             bool background=panel==0 && (g.Quiet || (!interacting && (mini || layer!=IntPtr.Zero)));
-            // While completely covered, keep simulation timers and saves live
-            // at a lower tick rate; the next visible frame is at most 100ms away.
-            double period=idle?.9:frameCovered?.1:background?1.0/30:1.0/60;
+            // Covered or parked windows keep simulation, saves and icon scans
+            // live without doing any painting. Idle visible frames are paced
+            // down progressively; touching or hovering over the tank resumes
+            // the previous full frame rate on the next tick.
+            double period=FramePeriodFor(idle,frameCovered,foreground,background,t-lastVisualActivity);
             next=Math.Max(next+period,now+period*.85);
             if(!stopped)schedule();
         };
