@@ -279,11 +279,11 @@ public partial class Pool {
                 if(j==41)p.Shot("play"+i);
                 if(p.panel!=10)break;
                 if(i==0 && p.elapsed>1.75 && p.orbs.Count>0){
-                    var o=p.orbs[0];if(o.Good){p.start=PanelScreen(new Point(o.X,o.Y));p.GameInput("arena");}
+                    var o=p.orbs[0];if(o.Good){p.start=p.GameScreen(new Point(o.X,o.Y));p.GameInput("arena");}
                     else p.orbs.RemoveAt(0);
                 }
                 if(i==1)p.GameInput("pad"+p.pattern[p.seq]);
-                if(i==2)p.mouse=PanelScreen(new Point(144,p.gateY));
+                if(i==2)p.mouse=p.GameScreen(new Point(144,p.gateY));
                 if(i==3 && Math.Abs(p.Signal-p.center)<25)p.GameInput("strike");
             }
             Assert(p.panel==11 && p.got==3 && g.Best[i]>0,"game "+i);

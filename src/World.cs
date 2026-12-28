@@ -82,7 +82,8 @@ public partial class Pool {
             Txt(frames[i],x+43,296,14,on?mint:ink);
         }
         if(lookIndex<0){
-            Txt("已购买的款式可以随时更换",73,338,14,sub,false,-1);
+            bool max=g.Level>=Garden.Prices.Length;
+            Btn("openUpgrade",max?"已是最大鱼缸":"搬家扩容",72,321,146,32,g.CanUpgrade,!max);
             Btn("studio",path.Contains(Studio)?"返回装饰":"摆放装饰",321,321,124,32,true);
         }else{
             int cost=(lookSea?Garden.SeaPrices:Garden.FramePrices)[lookIndex];

@@ -189,8 +189,8 @@ public partial class Garden {
         if(Fish.Count==1)return "再养一条同种鱼，给宝宝留一个空位";
         if(Full) {
             if(Level==Prices.Length)return Adults>2?"满缸暂停繁育 · 可从档案送成鱼旅行":"满缸暂停繁育 · 有 3 条成鱼后可送行";
-            if(CanUpgrade)return "小家住满啦，去换个大鱼缸吧";
-            return "小家住满啦  ·  再攒 "+(Prices[Level]-Pearls)+" 颗珍珠就能换缸";
+            if(CanUpgrade)return "小家住满啦 · 去「装饰 → 鱼缸」搬家扩容";
+            return "小家住满啦  ·  再攒 "+(Prices[Level]-Pearls)+" 颗珍珠就能搬家";
         }
         Pet first,second;
         Candidates(out first,out second);

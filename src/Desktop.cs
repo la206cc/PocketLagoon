@@ -112,7 +112,7 @@ public partial class Pool {
         menu.Items.Add("打开互动窗口",null,delegate{Restore();});
         var feed=menu.Items.Add("投喂小鱼",null,delegate{Action("b0");});
         menu.Items.Add("装饰鱼缸",null,delegate{TemporaryPanel(Studio);});
-        menu.Items.Add("更换背景与缸体",null,delegate{TemporaryPanel(8);});
+        menu.Items.Add("更换背景与鱼缸",null,delegate{TemporaryPanel(8);});
         menu.Items.Add("打开小游戏",null,delegate{TemporaryPanel(9);});
         menu.Items.Add("存档与设置",null,delegate{TemporaryPanel(SettingsPage);});
         var book=menu.Items.Add("我的小鱼",null,delegate{page=0;TemporaryPanel(2);});
@@ -123,10 +123,6 @@ public partial class Pool {
         var sense=new Forms.ToolStripMenuItem("鼠标靠近互动");
         sense.Click+=delegate{g.IgnorePointer=!g.IgnorePointer;Save();};
         menu.Items.Add(sense);
-        var upgrade=menu.Items.Add("换缸",null,delegate{
-            if(!g.CanUpgrade)return;
-            DockUpgrade();
-        });
         menu.Opening+=delegate{
             NoteActivity();
             status.Text=ModeName();
@@ -136,9 +132,6 @@ public partial class Pool {
             space.Text=g.Locked?"找空位（位置已锁定）":"找空位";
             space.Enabled=layer!=IntPtr.Zero && !g.Locked && iconRects!=null && !refreshPending && t<validUntil;
 
-            upgrade.Enabled=g.CanUpgrade;
-            upgrade.Text=g.Level==Garden.Prices.Length?"已经是最大的鱼缸":
-                "扩容至 "+Garden.Caps[g.Level+1]+" 条 · "+Garden.Prices[g.Level]+" 珍珠";
         };
         menu.Items.Add("退出泡泡小缸",null,delegate{win.Close();});
         tray.ContextMenuStrip=menu;

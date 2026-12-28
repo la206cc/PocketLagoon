@@ -22,7 +22,7 @@ public partial class Pool {
         R(46,34,428,53,23,"#DBF7F3/#F5FCFA");
         L(70,87,450,87,"#D8EFED",1);
         Target("",43,31,434,337);
-        if(path.Count>0)Small(panel==10 && !paused?"pause":"back",73,61);
+        if(path.Count>0)Small("back",73,61);
         string[] titles={"","小缸日常","鱼册","换个大鱼缸","小鱼档案","海洋旅行",selected==null?"小鱼图鉴":"自由换装","海洋来信","我的水世界","泡泡乐园",games[game],"本局成绩","桌面模式","","","存档与设置","存档管理","操作确认","","","","装饰收藏夹","回忆"};
         double tx=path.Count==0?72:100;
         double end=panel==2?193:panel==13?306:panel==9?262:panel==3?275:panel==1?258:343;
@@ -35,8 +35,6 @@ public partial class Pool {
         Small("dismiss",445,61);
         if(panel==8)DecorPanel();
         if(panel==9)GamesPanel();
-        if(panel==10)GameView();
-        if(panel==11)GameResult();
         if(panel==12)DesktopPanel();
         if(panel==SettingsPage)SettingsView();
         if(panel==SlotsPage)SlotsView();
@@ -52,11 +50,7 @@ public partial class Pool {
             Pet first,second;
             g.Candidates(out first,out second);
             Bar(74,131,367,g.Full?1:BreedingProgress(second));
-            if(g.CanUpgrade){
-                Target("openUpgrade",74,145,367,34);
-                R(74,145,367,34,17,hover=="openUpgrade"?"#129F95":"#26BDAA/#16A696");
-                Txt("小家住满啦 · 搬进新家",257.5,162,15,white,true,0,350);
-            }else Txt(g.Next(),257,162,15,mint,true,0,389);
+            Txt(g.Next(),257,162,15,mint,true,0,389);
             Txt("单击小鱼摸摸它，双击看档案，按空格投喂。",74,199,15,sub,false,-1);
             Txt("成鱼会帮忙捡珍珠泡泡，每次 +1。",74,225,15,sub,false,-1);
             Txt("每 5 分钟 +1 珍珠，离线最多结算 8 小时。",74,251,15,sub,false,-1);
@@ -107,10 +101,14 @@ public partial class Pool {
             Icon(3,128,151,2.2);
             Txt(Garden.Homes[to],191,121,20,ink,true,-1);
             Txt(max?"已是最大的鱼缸":"容量   "+g.Capacity+" 条   →   "+Garden.Caps[to]+" 条",191,151,16,mint,true,-1);
-            Txt(max?"已达到最大尺寸":"缸宽   "+TankWidth(g.Level,false)+"  →  "+TankWidth(to,false),191,180,14,sub,false,-1);
+            Txt(max?"已达到最大尺寸":"鱼缸宽度   "+TankWidth(g.Level,false)+"  →  "+TankWidth(to,false),191,180,14,sub,false,-1);
             Pearl(96,230,10);Txt("已有 "+g.Pearls+" 颗珍珠",116,230,15,ink,true,-1);
             if(!max)Txt("需要 "+Garden.Prices[g.Level]+" 颗",429,230,15,coral,true,1);
-            Txt(!g.Full && !max?"住满 "+g.Capacity+" 条小鱼就能搬家，投喂可加速成长":g.Next(),260,268,14,sub,false,0,390);
+            string hint=max?"已达到最大尺寸 · 满缸时可以从鱼册送成鱼旅行":
+                !g.Full?"住满 "+g.Capacity+" 条小鱼就能搬家，投喂可加速成长":
+                g.Pearls<Garden.Prices[g.Level]?"小家住满啦 · 再攒 "+(Garden.Prices[g.Level]-g.Pearls)+" 颗珍珠就能搬家":
+                "小家住满啦 · 现在可以搬家扩容";
+            Txt(hint,260,268,14,sub,false,0,390);
             Btn(max?"b2":"upgrade",max?"去鱼册看看":g.CanUpgrade?"搬进新家":!g.Full?"等小鱼住满":"继续收集珍珠",111,302,298,43,true,max||g.CanUpgrade);
         }
         if(panel==4){

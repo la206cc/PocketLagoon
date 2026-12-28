@@ -269,14 +269,15 @@ public partial class Pool {
     }
     protected override void OnRender(DrawingContext context){
         d=context;hit.Clear();Scene();
-        if(panel==0){Hud();GuideView();}
+        if(panel==10 || panel==11)DrawTankArcade();
+        else if(panel==0){Hud();GuideView();}
         else if(panel==Studio){
             Target("waterArea",8,30,504,329);
             DrawSelection();
             if(testMode)DrawStudio();
         }else if(testMode)DrawPanel();
         else Target("outside",0,0,520,H);
-        if(panel==0 || panel==Studio || testMode)Notices();
+        if(panel==0 || panel==Studio || (testMode && panel!=10 && panel!=11))Notices();
         d=null;
     }
 }

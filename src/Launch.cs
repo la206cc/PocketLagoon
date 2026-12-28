@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Threading;
 using System.Linq;
-[assembly: System.Reflection.AssemblyFileVersion("3.28.3.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.29.0.0")]
 [assembly: System.Reflection.AssemblyTitle("泡泡小缸")]
 
 public partial class Pool {
@@ -193,14 +193,16 @@ public partial class Pool {
                 Assert(p.mini && w.ActualWidth==265,"mini window");
                 p.TestWindowDrag();
                 var small=new Rect(w.Left,w.Top,w.Width,w.Height);
-                p.Action("games");p.Action("play2");p.PopupShot("mini-game");
-                Assert(p.panel==10 && small==new Rect(w.Left,w.Top,w.Width,w.Height),"mini arcade size");
+                p.Action("games");p.Action("play2");w.UpdateLayout();
+                Assert(p.panel==10 && p.shelfWindow==null && small==new Rect(w.Left,w.Top,w.Width,w.Height),"mini arcade plays inside tank");
+                p.Shot("mini-game");
+                Assert(p.Hit(new Point(464,75))=="pause","tank arcade pause target");
                 p.BackKey();p.Action("leave");p.Action("dismiss");w.UpdateLayout();
                 Assert(p.panel==0 && small==new Rect(w.Left,w.Top,w.Width,w.Height),"mini arcade exit");
                 p.Action("mini");p.Action("pin");p.Action("pin");
                 state.Advance(21600);p.Sync();
                 double r=w.Left+w.Width,b=w.Top+w.Width*366/520;
-                p.Action("status");p.Action("openUpgrade");p.Action("upgrade");w.UpdateLayout();
+                p.Action("studio");p.Action("decor");p.Action("openUpgrade");p.Action("upgrade");w.UpdateLayout();
                 Assert(Math.Abs(r-w.Left-w.Width)<2 && Math.Abs(b-w.Top-w.Width*366/520)<2,"anchor");
                 Assert(w.ActualWidth>478 && state.Level==1,"resize upgrade");
                 p.Action("mini");w.UpdateLayout();Assert(w.ActualWidth==296,"mini upgrade");p.Action("mini");

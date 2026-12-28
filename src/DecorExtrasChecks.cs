@@ -148,10 +148,20 @@ public partial class Pool {
         Assert(up.CanUpgrade && upPool.panel==0,"context upgrade ready");
         upPool.Action("status");
         upPool.Shot("status-upgrade");
-        Assert(upPool.Hit(PanelScreen(new Point(257,162)))=="openUpgrade","status upgrade target");
-        upPool.Action("openUpgrade");Assert(upPool.panel==3,"status opens upgrade page");
+        Assert(upPool.Hit(PanelScreen(new Point(257,162)))!="openUpgrade","status keeps upgrade inside decor");
+        upPool.BackKey();
+        upPool.Action("studio");upPool.Action("decor");upPool.Shot("decor-upgrade");
+        Assert(upPool.panel==8 && upPool.Hit(PanelScreen(new Point(145,337)))=="openUpgrade","tank page upgrade entry");
+        upPool.Action("openUpgrade");Assert(upPool.panel==3,"tank page opens upgrade page");
         upPool.Action("upgrade");Assert(up.Level==1 && upPool.panel==0,"context upgrade works");
         upPool.Action("b3");Assert(upPool.panel==0,"retired b3 action");
+
+        var browse=TestPair();var browsePool=new Pool(null,browse,"");
+        browsePool.Action("studio");browsePool.Action("decor");browsePool.Shot("decor-upgrade-browse");
+        Assert(browsePool.Hit(PanelScreen(new Point(145,337)))=="openUpgrade","upgrade requirements stay reachable before full");
+        browsePool.Action("openUpgrade");Assert(browsePool.panel==3,"early upgrade page");
+        browsePool.Shot("upgrade-early");
+        Assert(browsePool.Hit(PanelScreen(new Point(260,323)))!="upgrade","early upgrade button stays disabled");
 
         var nav=TestPair();var navPool=new Pool(null,nav,"");
         navPool.Action("studio");navPool.Shot("decor-toolbar");

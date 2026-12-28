@@ -171,7 +171,7 @@ public partial class Pool {
         Btn("toys","玩具",171,369,44,31);
         Btn("decorFavorites","收藏夹",220,369,58,31);
         Btn("cycleItem","换摆件",283,369,64,31,false,trial==null && g.Ornaments.Any(o=>!o.Stored));
-        Btn("decor","背景与缸体",351,369,84,31);
+        Btn("decor","背景与鱼缸",351,369,84,31);
         Btn("finishDecor","完成",441,369,60,31,true);
         DrawShelf();
     }

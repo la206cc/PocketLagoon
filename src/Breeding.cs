@@ -59,7 +59,7 @@ public partial class Pool {
         Txt("当前隐藏保底   ·   最多再出生 "+births+" 次   /   捡泡泡 "+pearls+" 次",271,280,13,"#8A6338",true,0,342);
 
         Btn("list",g.Full && adults>2?"回鱼册选鱼送行":"返回鱼册",69,311,169,37);
-        if(g.Full && expandable)Btn("openUpgrade","查看扩容",250,311,201,37,true);
+        if(g.Full && expandable)Btn("studio","去装饰鱼缸",250,311,201,37,true);
         else if(g.Full && adults>2)Btn("album","查看图鉴",250,311,201,37,true);
         else if(!g.Full && missing)Btn("shop","挑选同种鱼",250,311,201,37,true);
         else if(!g.Full && poor)Btn("studio","去布置鱼缸",250,311,201,37,true);

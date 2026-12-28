@@ -120,9 +120,10 @@ public partial class Pool {
         int balance=g.Pearls;p.Action("payOffer");
         Assert(g.Full && g.Pearls==balance && g.Fish.Count==3,"birth during purchase never charges");
         p.BackKey();p.BackKey();p.Shot("breed-full");
-        Assert(p.Hit(PanelScreen(new Point(320,330)))=="openUpgrade","full panel upgrade");
+        Assert(p.Hit(PanelScreen(new Point(320,330)))=="studio","full panel points to decor");
         p.Action("list");p.Action("row2");p.Shot("breed-child");
-        p.BackKey();p.Action("breeding");p.Action("openUpgrade");p.Action("upgrade");
+        p.BackKey();p.Action("breeding");p.Action("studio");p.Action("decor");
+        p.Shot("decor-upgrade");p.Action("openUpgrade");p.Action("upgrade");
         Assert(g.Level==1 && p.panel==0,"upgrade route");
         GrowTestSchool(g,7200);p.Sync();p.Action("b2");p.Action("next");p.Shot("breed-pages");
         Assert(p.Hit(PanelScreen(new Point(288,329)))=="breeding","paged book entry");

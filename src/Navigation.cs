@@ -111,7 +111,7 @@ public partial class Pool {
         Assert(p.panel==1,"no decor arcade cycle");
         p.Action("dismiss");p.Action("games");p.Action("play0");p.Tick(.04,false);
         p.Action("pause");double seconds=p.elapsed;p.Tick(.05,false);p.Shot("pause");
-        Assert(p.paused && p.elapsed==seconds && p.Hit(PanelScreen(new Point(330,250)))=="resume","pause freezes game");
+        Assert(p.paused && p.elapsed==seconds && p.Hit(p.GameScreen(new Point(330,250)))=="resume","pause freezes game");
         p.Action("resume");p.Tick(.04,false);Assert(p.elapsed>seconds,"resume");
         p.Finish();p.Action("again");p.Finish();p.BackKey();
         Assert(p.panel==9 && p.path.Count==0,"replay returns to menu");
@@ -127,5 +127,17 @@ public partial class Pool {
         Assert(p.panel==4 && p.selected==pet && p.Hit(PanelScreen(new Point(73,61)))=="back","3d return");
         p.BackKey();Assert(p.panel==2 && p.page==1,"book keeps page");
         p.Action("album");p.Action("dismiss");Assert(p.panel==0 && p.path.Count==0,"dismiss all");
+
+        var arcade=TestPair();var tank=new Pool(null,arcade,"");
+        tank.Action("games");tank.Action("play0");tank.Tick(.1,false);tank.Shot("tank-game");
+        Assert(tank.panel==10 && tank.Hit(new Point(464,75))=="pause" &&
+            tank.Hit(tank.GameScreen(new Point(260,202)))=="arena","game rendered inside tank");
+        tank.BackKey();tank.Shot("tank-pause");
+        Assert(tank.Hit(tank.GameScreen(new Point(330,250)))=="resume" &&
+            tank.Hit(tank.GameScreen(new Point(178,254)))=="leave","tank pause controls");
+        tank.Action("leave");Assert(tank.panel==9 && tank.path.Count==0,"tank exit returns to park");
+        tank.Action("play1");tank.Tick(.05,false);tank.Shot("tank-pads");
+        Assert(tank.Hit(tank.GameScreen(new Point(128,205)))=="pad0","tank pad hit");
+        tank.ClosePanel();
     }
 }

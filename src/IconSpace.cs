@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -132,7 +132,7 @@ public partial class Pool {
     // that position until the player explicitly drags or resizes the tank.
     Point? home;
     void ClipWindow(){
-        if(iconRects==null || layer!=IntPtr.Zero || win==null || panel==Studio)return;
+        if(iconRects==null || layer!=IntPtr.Zero || win==null || panel==Studio || tankGameOpen)return;
         var dpi=VisualTreeHelper.GetDpi(win);
         int x=(int)Math.Round(win.Left*dpi.DpiScaleX),y=(int)Math.Round(win.Top*dpi.DpiScaleY);
         var bounds=new NativeRect{L=x,T=y,R=x+(int)Math.Ceiling(win.Width*dpi.DpiScaleX),B=y+(int)Math.Ceiling(win.Height*dpi.DpiScaleY)};

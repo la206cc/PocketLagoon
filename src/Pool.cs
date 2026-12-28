@@ -42,6 +42,7 @@ public partial class Pool : FrameworkElement {
     Point dragOrigin,pressScreen;
     Point? dragPointer;
     int panel=0, page=0, letter=0;
+    bool tankGameOpen;
     Pet selected;
     TextBox edit;
     Swimmer touched;
@@ -85,6 +86,14 @@ public partial class Pool : FrameworkElement {
     }
     void Resize(bool initial=false){
         if(testMode)return;
+        // Arcade rounds belong to the tank itself: no shelf window, no resize.
+        if(panel==10 || panel==11){
+            if(shelfWindow!=null)CloseShelf();
+            ((Canvas)win.Content).Clip=null;
+            tankGameOpen=true;
+            return;
+        }
+        if(tankGameOpen){tankGameOpen=false;ClipWindow();}
         if(panel!=0){
             if(panel==Studio)((Canvas)win.Content).Clip=null;
             else ClipWindow();
