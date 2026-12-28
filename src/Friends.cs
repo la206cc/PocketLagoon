@@ -91,12 +91,12 @@ public partial class Pool {
         if(cue==1 && dist<48*s.Size && t>caressAt && t-moveTime<.24 && age>.38){
             s.Happy=t+1.1;s.Dance=t+1.1;caressAt=t+2.4;
             Burst(s.X,s.Y-20,0,3);
-            if(g.Play()){s.F.Love+=1;Daily(2);}
+            if(g.Play(s.F))Daily(2);
         }
         return true;
     }
     void Daily(int bit){
-        if(g.Wish(bit)){Say("今日心愿完成！  星星 +3   珍珠 +10",4);Burst(260,195,2,12);}
+        if(g.Wish(bit)){Say("今日心愿完成！  星星 +3   珍珠 +"+g.LastWishPearls,4);Burst(260,195,2,12);}
     }
     static double Tempo(int k){
         switch(k){case 10:return 1.42;case 11:return .73;case 12:return .82;case 13:return .92;case 14:return .86;case 15:return .8;case 16:return .68;case 17:return 1.15;case 18:return 1.2;case 19:return .77;case 20:return .66;case 21:return .84;case 22:return 1.27;case 23:return .71;}

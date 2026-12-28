@@ -106,6 +106,8 @@ public partial class Pool {
         Pop();
         DrawLayer(ref glassLayer,DrawGlass);
         if(panel!=Studio)FloatToys();
+        // Unread state changes while the wallpaper glass bitmap stays cached.
+        if(layer!=IntPtr.Zero && g.HasNews)E(467,45,5,5,"#FF6756",white,1);
     }
     void DrawQuietDecor(){
         ShowDecor(false);
@@ -227,7 +229,7 @@ public partial class Pool {
                 Txt(captions[j],x+10,y,13,ink);
                 Pop();
             }
-            if(id=="b2" && (g.HasMail || g.NewRares!=0))
+            if(id=="b2" && (g.HasNews || g.HasMail || g.NewRares!=0))
                 E(x+12+14*ease,y-11,4,4,"#FF7C64",white,1.4);
             if(id=="memory" && g.HasMail)
                 E(x+12+14*ease,y-11,4,4,"#FF7C64",white,1.4);
@@ -244,7 +246,7 @@ public partial class Pool {
                 case "min":str="最小化";break;
                 case "close":str=g.CloseToTray?"保存并收起到托盘":"保存并退出";break;
                 case "status":str="查看成长进度和陪伴设置";break;
-                case "b2":str="小鱼档案、图鉴与来信";break;
+                case "b2":str="小鱼档案、动态、图鉴与来信";break;
                 case "memory":str="小鱼关系与旅行信笺";break;
                 case "studio":str="用珍珠购买装饰，自由摆放";break;
                 case "games":str="小游戏和今日心愿";break;

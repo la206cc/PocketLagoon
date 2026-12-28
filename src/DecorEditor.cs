@@ -309,7 +309,7 @@ public partial class Pool {
             Picked.Size=Clamp(Math.Round((height/95-1)*100)/20,Ornament.MinSize,Ornament.MaxSize);
         }
         Picked.Move(dest.X,dest.Y,g.Tank,ContentScale);
-        Cursor=Cursors.SizeAll;InvalidateVisual();
+        Cursor=Cursors.SizeAll;
     }
     void EndItemDrag(Point pt){
         MoveItem(pt);movingItem=false;
@@ -333,8 +333,8 @@ public partial class Pool {
         if(Picked.Floor){if(y!=0)EditorAction(y<0?"bigger":"smaller");return true;}
         double step=(Keyboard.Modifiers & ModifierKeys.Shift)!=0?5:1;
         Picked.Move(Picked.X+x*step,Picked.Y+y*step,g.Tank,ContentScale);
-        if(trial==null)saveAt=Math.Min(saveAt,t+.55);
-        InvalidateVisual();return true;
+        if(trial==null)SaveSoon();
+        return true;
     }
     void RefreshShelf(){
         hit.Clear();InvalidateVisual();
@@ -415,9 +415,11 @@ public partial class Pool {
                     g.Ornaments.Insert(next,o);
                 }
                 if(id=="storeItem"){o.Stored=true;ClearSelection();}
-                Save();
+                if(id=="smaller" || id=="bigger")SaveSoon();
+                else Save();
             }
         }
-        RefreshShelf();return true;
+        if(id!="smaller" && id!="bigger")RefreshShelf();
+        return true;
     }
 }

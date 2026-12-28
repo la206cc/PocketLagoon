@@ -154,7 +154,7 @@ public partial class Pool {
     }
 
     static void CheckFishActivities(){
-        var g=TestPair();g.Level=4;g.Pearls=1000;g.Guide=4;g.Advance(28800);
+        var g=TestPair();g.Level=4;g.Pearls=1000;g.Guide=4;GrowTestSchool(g,MatureSchoolSeconds);
         g.BonusAt=g.Clock+1000000;
         foreach(var plant in new[]{
             new Ornament{Kind=0,X=92,Y=250,Size=1},

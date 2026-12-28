@@ -56,8 +56,6 @@ public partial class Pool {
             Cursor=GripCursor(dragCorner);
         }
         o.Move(gripOrigin.X,gripOrigin.Y,g.Tank,ContentScale);
-        InvalidateVisual();
-        if(shelfView!=null)shelfView.InvalidateVisual();
     }
     readonly Point[] corners=new Point[4];
     int dragCorner;

@@ -127,7 +127,7 @@ public partial class Pool {
             if(pressed=="orbit")pool.OrbitDrag((Pointer-pool.start)/panelScale);
             pool.hover=ControlAt(e.GetPosition(this));
             Cursor=pool.hover==""?Cursors.Arrow:Cursors.Hand;
-            InvalidateVisual();
+            // The frame clock draws the latest pointer and orbit once per frame.
         }
         protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e){
             if(pressed==null)return;

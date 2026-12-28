@@ -115,7 +115,7 @@ public partial class Pool {
         menu.Items.Add("更换背景与缸体",null,delegate{TemporaryPanel(8);});
         menu.Items.Add("打开小游戏",null,delegate{TemporaryPanel(9);});
         menu.Items.Add("存档与设置",null,delegate{TemporaryPanel(SettingsPage);});
-        menu.Items.Add("我的小鱼",null,delegate{page=0;TemporaryPanel(2);});
+        var book=menu.Items.Add("我的小鱼",null,delegate{page=0;TemporaryPanel(2);});
         menu.Items.Add("水族小铺",null,delegate{TemporaryPanel(FishShop);});
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("互动壁纸模式 / 重试",null,delegate{Place();});
@@ -130,6 +130,7 @@ public partial class Pool {
         menu.Opening+=delegate{
             NoteActivity();
             status.Text=ModeName();
+            book.Text=g.HasNews?"● 我的小鱼 · 有新动态":"我的小鱼";
             feed.Enabled=g.Fish.Count>0;
             sense.Checked=!g.IgnorePointer;
             space.Text=g.Locked?"找空位（位置已锁定）":"找空位";
@@ -296,7 +297,8 @@ public partial class Pool {
     // Older Windows builds do not expose the per-pixel redirection bitmap
     // alpha. Keep the original colour-key surface there as a compatibility path.
     void AttachLegacySurface(ScreenPoint pos,int width,int height){
-        if(!SetLayeredWindowAttributes(layer,WaterKey,0,3))
+        // Keep the tank opaque. Only the keyed background should disappear.
+        if(!SetLayeredWindowAttributes(layer,WaterKey,255,3))
             throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
         var args=new HwndSourceParameters("PocketLagoon.Desktop");
         args.ParentWindow=layer;

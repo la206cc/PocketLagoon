@@ -32,9 +32,10 @@ public partial class Pool {
         g.Games++;
         gameRewarded=g.GamePrizesToday<Garden.DailyGamePrizes;
         gameRewardStars=gameRewarded?got:0;
-        gameRewardPearls=gameRewarded && score>0?2+2*got:0;
+        gameRewardPearls=gameRewarded && score>0?1+got:0;
         gameRewardCare=gameRewarded?12*got:0;
-        if(gameRewarded){g.GamePrizesToday++;g.Stars+=got;g.Pearls+=gameRewardPearls;}
+        g.PlayTogether();
+        if(gameRewarded){g.GamePrizesToday++;g.Stars+=got;gameRewardPearls=g.Credit(gameRewardPearls);}
         dailyPrize=g.Wish(4);
         if(gameRewardCare>0){
             int before=g.Born,adults=g.Adults;
@@ -115,7 +116,7 @@ public partial class Pool {
         }
         Txt("今日游戏奖励  "+Math.Min(g.GamePrizesToday,Garden.DailyGamePrizes)+" / "+Garden.DailyGamePrizes+" 局",260,263,12,mint,true,0);
         Txt("今日心愿",72,282,16,ink,true,-1);
-        Txt(g.Marks==7?"已收下 3 星和 10 珍珠":"集齐奖励  3 星 + 10 珍珠",444,282,13,coral,true,1);
+        Txt(g.Marks==7?"已收下 3 星和 6 珍珠":"集齐奖励  3 星 + 6 珍珠",444,282,13,coral,true,1);
         string[] tasks={"喂一次鱼","摸摸小鱼","玩完一局"};
         for(int i=0;i<3;i++){
             int x=70+i*128;bool done=(g.Marks&(1<<i))!=0;
@@ -187,10 +188,10 @@ public partial class Pool {
         }
         if(gameRewarded){
             Txt("星星 +"+gameRewardStars+"     珍珠 +"+gameRewardPearls+"     成长 +"+gameRewardCare+" 秒",260,219,16,mint);
-            Txt(dailyPrize?"今日心愿达成，额外获得 3 星和 10 珍珠":got<3?"下一颗星需要 "+levels[game,got]+" 分":"三星达成！去试试其他小游戏吧",260,259,15,sub);
+            Txt(dailyPrize?"今日心愿达成，额外获得 3 星和 "+g.LastWishPearls+" 珍珠":got<3?"下一颗星需要 "+levels[game,got]+" 分":"三星达成！去试试其他小游戏吧",260,259,15,sub);
         }else{
             Txt("今日 3 次奖励已领完，本局只记录成绩",260,219,16,mint);
-            Txt(dailyPrize?"今日心愿达成，额外获得 3 星和 10 珍珠":newRecord?"新纪录已记下，明天再来领取星星与珍珠":"明天再来领取奖励，今天还可以练习破纪录",260,259,15,sub,false,0,388);
+            Txt(dailyPrize?"今日心愿达成，额外获得 3 星和 "+g.LastWishPearls+" 珍珠":newRecord?"新纪录已记下，明天再来领取星星与珍珠":"明天再来领取奖励，今天还可以练习破纪录",260,259,15,sub,false,0,388);
         }
         Btn("games","返回乐园",73,302,172,42);Btn("again","再来一次",270,302,174,42,true);
     }

@@ -90,7 +90,7 @@ public partial class Pool {
         stages.Shot("growth");
         Assert(stages.school[2].Size>2.9*stages.school[0].Size && stages.school[1].Size>1.5*stages.school[0].Size,"growth scale");
         stages.nextThought=0;stages.UpdateHabits();stages.t=1;stages.Shot("thought");
-        Assert(stages.thinking!=null && stages.nextThought>=125,"rare thought");stages.t=3;stages.UpdateHabits();
+        Assert(stages.thinking!=null && stages.nextThought>=45,"rare thought");stages.t=3;stages.UpdateHabits();
         Assert(stages.thinking==null,"short thought");
         var duo=TestPair();var help=new Pool(null,duo,"");
         duo.BonusAt=0;duo.PearlPlaced=true;duo.PearlX=451;duo.PearlY=276;
@@ -99,12 +99,12 @@ public partial class Pool {
         help.Tick(11,false);Assert(duo.PearlPlaced && help.collector==null,"manual collection window");
         help.Tick(1.1,false);Assert(help.collector==help.school[0],"adult volunteers");
         for(int j=0;j<250 && duo.PearlPlaced;j++)help.Tick(.05,false);
-        Assert(!duo.PearlPlaced && duo.Pearls==9 && help.collector==null,"adult fetch");
-        help.Action("gift");Assert(duo.Pearls==9,"only one collection");
+        Assert(!duo.PearlPlaced && duo.Pearls==7 && help.collector==null,"adult fetch");
+        help.Action("gift");Assert(duo.Pearls==7,"only one collection");
         duo.BonusAt=duo.Clock-13;duo.PearlPlaced=true;duo.PearlX=90;duo.PearlY=125;
         help.Tick(.03,false);Assert(help.collector!=null,"approaching pearl");
         help.Action("gift");help.Tick(.05,false);
-        Assert(duo.Pearls==12 && help.collector==null,"manual collection during fetch");
+        Assert(duo.Pearls==8 && help.collector==null,"manual collection during fetch");
         var tank=TestPair();tank.Level=4;tank.Pearls=80;
         var view=new Pool(null,tank,"");view.Action("studio");view.Action("toys");
         for(int k=0;k<6;k++){

@@ -143,7 +143,7 @@ public partial class Pool {
         Assert(legacyFavorite.UseEnvironment(0) && legacyFavorite.Light==3 && legacyFavorite.OwnLight(3) && !legacyFavorite.OwnLight(1),
             "old favorite keeps its saved light without granting other lights");
 
-        var up=TestPair();up.Advance(3000);
+        var up=TestPair();up.Advance(3600);
         var upPool=new Pool(null,up,"");upPool.Sync();
         Assert(up.CanUpgrade && upPool.panel==0,"context upgrade ready");
         upPool.Action("status");

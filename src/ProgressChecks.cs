@@ -6,11 +6,11 @@ using System.Linq;
 public partial class Pool {
     static void TestProgress(){
         var young=TestPair();
-        Assert(Garden.GrowTime(young.Fish[0])==750 && Garden.GrowTime(new Pet{Id=3,Generation=2})==2700,"5x growth");
-        young.Advance(150);Assert(Math.Abs(young.Fish[0].Growth-.62)<1e-9 && young.Adults==0,"growth rate");
-        young.Feed();Assert(Math.Abs(young.Fish[0].Growth-.62-8.0/750)<1e-9,"feeding rate");
-        young.Advance(285);Assert(young.Adults==1,"different growth");
-        young.Advance(120);Assert(young.Full,"breeding still works");
+        Assert(Garden.GrowTime(young.Fish[0])==5000 && Garden.GrowTime(new Pet{Id=3,Generation=2})==18000,"one hour opening");
+        young.Advance(1000);Assert(Math.Abs(young.Fish[0].Growth-.62)<1e-9 && young.Adults==0,"growth rate");
+        young.Feed();Assert(Math.Abs(young.Fish[0].Growth-.62-8.0/5000)<1e-9,"feeding rate");
+        young.Advance(1900);Assert(young.Adults==1,"different growth");
+        young.Advance(692);Assert(young.Full,"breeding still works");
         var fish=TestPair();var q=new Pool(null,fish,"");
         double min=600,max=180;
         for(int n=0;n<300;n++){
@@ -20,7 +20,7 @@ public partial class Pool {
             fish.Clock=fish.BonusAt-.01;int before=fish.Pearls;
             q.Action("gift");Assert(fish.Pearls==before,"no early pearl");
             fish.Clock=fish.BonusAt;q.Action("gift");q.Action("gift");
-            Assert(fish.Pearls==before+3,"claim once");
+            Assert(fish.Pearls==before+1,"claim once");
         }
         Assert(max-min>300,"pearl variation");
         var dir=Path.GetFullPath("check/progress");

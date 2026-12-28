@@ -118,8 +118,8 @@ public partial class Pool {
         p.BackKey();Assert(p.panel==0,"arcade exit");
         p.Detail(g.Fish[0]);p.Action("b2");p.BackKey();
         Assert(p.panel==0,"direct profile to book");
-        for(int i=0;i<2;i++){g.Advance(28800);g.Upgrade();}
-        g.Advance(28800);p.Sync();
+        for(int i=0;i<2;i++){GrowTestSchool(g,28800);g.Upgrade();}
+        GrowTestSchool(g,28800);p.Sync();
         p.Action("b2");p.Action("next");p.Action("row0");var pet=p.selected;
         Assert(pet!=null && p.page==1,"second page");
         p.Action("dress");p.BackKey();Assert(p.panel==4 && p.selected==pet,"wardrobe return");

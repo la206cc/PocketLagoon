@@ -74,12 +74,12 @@ public partial class Pool {
         double reach=44*g.ContentScale,reachY=35*g.ContentScale;
         return (p.X-c.X)*(p.X-c.X)/(reach*reach)+(p.Y-c.Y)*(p.Y-c.Y)/(reachY*reachY)<size*size;
     }
-    void InviteVisitor(Point pearl){
+    void InviteVisitor(Point pearl,int reward){
         visitor=g.PearlVisitor();
-        if(visitor<0){Say("捡到闪亮珍珠  +3",1.8);return;}
+        if(visitor<0){Say(reward>0?"捡到闪亮珍珠  +"+reward:"已收集 · 珍珠已满",1.8);return;}
         visitStart=t;visitOrigin=pearl;visitDir=pearl.X<260?1:-1;
         Burst(pearl.X,pearl.Y,2,14);
-        Say("隐藏访客 · "+Garden.Styles[visitor]+"  珍珠 +3",4);
+        Say("隐藏访客 · "+Garden.Styles[visitor]+"  珍珠 +"+reward,4);
     }
     void DrawVisitor(){
         if(visitor<0)return;
@@ -106,12 +106,12 @@ public partial class Pool {
     double renderedAt=-1;
     readonly RadialGradientBrush waterShadow=new RadialGradientBrush(Col("#53406A7C"),Col("#00406A7C"));
     void DrawSchool(){
-        // Keep the foreground game or inspection view responsive in a full tank.
+        // Layout and input can request multiple paints of one simulation frame.
         Rect view=new Rect(0,SchoolTop,520,322);
         ReefLighting();
         foreach(var s in school)
             d.DrawEllipse(waterShadow,null,new Point(s.X+4,301+(SwimY(s)-178)*.08+s.Depth*.18),48*s.Scale,9*s.Scale);
-        if(panel!=0 && schoolFrame!=null && t-renderedAt<.10 && !testMode){
+        if(schoolFrame!=null && renderedAt==t && !testMode){
             d.DrawImage(schoolFrame,view);return;
         }
         if(tankMesh==null)tankMesh=new FishRenderer(520,322,2,true);

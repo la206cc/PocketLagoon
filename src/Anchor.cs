@@ -129,7 +129,8 @@ public partial class Pool {
         resumeDock=0;
         if(layer==IntPtr.Zero){
             if(win.WindowState!=WindowState.Normal)win.WindowState=WindowState.Normal;
-            ClosePanel();
+            // Rebuild saves once, after the final desktop mode is known.
+            ClosePanel(false);
             if(home.HasValue){win.Left=home.Value.X;win.Top=home.Value.Y;home=null;}
             win.UpdateLayout();
             var a=PointToScreen(new Point(0,0));var b=PointToScreen(new Point(520,366));
@@ -159,6 +160,8 @@ public partial class Pool {
             attachReason=native==null?error.GetType().Name+" "+error.Message:"Win32 "+native.NativeErrorCode;
             Park();return;
         }
+        // Let the foreground window settle after hiding the interactive tank.
+        desktopWarmUntil=t+1;coveredRefreshAt=0;
         loginRetries=0;parked=false;g.Desktop=1;ResetIcons();Save();
         RecordDock("native "+width+" x "+height+" "+attachReason);
         if(win.IsVisible)win.Hide();

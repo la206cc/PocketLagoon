@@ -2,8 +2,8 @@ using System;
 using System.Linq;
 using System.Windows;
 
-// The first "relationship and memories" section. It is intentionally read-only
-// over the existing game state: no new economy, breeding or save mechanics yet.
+// Relationship milestones belong to the individual fish. Letters represent
+// departed fish and must never be assigned to a resident with the same name.
 public partial class Pool {
     const int MemoryPage=22;
     int memoryTab,memoryPage,memoryMailPage,memoryLetter=-1;
@@ -149,10 +149,9 @@ public partial class Pool {
 
         R(206,256,252,68,14,"#FFF8EB/#FFFCF5","#EFE0C8",1.2);
         Txt("回忆碎片",222,271,12.5,"#8A6338",true,-1);
-        bool traveled=g.Mail.Any(m=>m.Name==current.Name);
         MemoryTick(226,296,"初见",true);
         MemoryTick(302,296,current.Adult?"长大":"长大中",current.Adult);
-        MemoryTick(382,296,traveled?"来信":"等来信",traveled);
+        MemoryTick(382,296,current.Children>0?"育儿 "+current.Children:"待育儿",current.Children>0);
         Btn("memoryProfile","看它的档案",206,331,130,28,true);
         Txt("点左侧小鱼切换",458,345,11.5,sub,false,1,128);
     }

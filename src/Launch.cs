@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Threading;
 using System.Linq;
-[assembly: System.Reflection.AssemblyFileVersion("3.26.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.28.3.0")]
 [assembly: System.Reflection.AssemblyTitle("泡泡小缸")]
 
 public partial class Pool {
@@ -104,6 +104,7 @@ public partial class Pool {
         w.ContentRendered+=delegate{
             try{
                 w.UpdateLayout();
+                p.TestWindowDrag();
                 Assert(p.Hit(new Point(176,335))=="games" && p.Hit(new Point(232,335))=="b2" &&
                     p.Hit(new Point(288,335))=="memory" && p.Hit(new Point(344,335))=="studio" &&
                     p.Hit(new Point(146,335))!="b0","tool rail without feed and toys");
@@ -178,7 +179,11 @@ public partial class Pool {
                 w.Top=beforeStudio.Top;w.UpdateLayout();
                 Assert(Math.Abs(w.Left-beforeStudio.Left)<2 && Math.Abs(w.Top-beforeStudio.Top)<2 && w.Width==beforeStudio.Width,"restore tank after editing");
                 p.Action("b0");Assert(state.Pearls==8,"feed shortcut");
-                p.Action("b2");p.Action("row0");p.PopupShot("name-card");p.Action("inspect");p.PopupShot("inspect-card");
+                p.Action("b2");p.Action("breeding");p.PopupShot("breed-window");
+                p.Tick(1.0/60,false);p.InvalidateVisual();w.UpdateLayout();
+                Assert(p.renderedAt==p.t,"school moves on the next frame with a panel open");
+                Assert(p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(150,196))))=="parent1","breeding window card");
+                p.BackKey();p.Action("row0");p.PopupShot("name-card");p.Action("inspect");p.PopupShot("inspect-card");
                 Assert(p.edit==null && p.panel==13 && p.shelfView.ControlAt(p.shelfView.ToLocal(new Point(206,147)))=="orbit","3D panel "+p.panel);
                 p.Action("detail");p.edit.Text="锦宝";p.Action("dress");p.BackKey();
                 Assert(p.panel==4 && p.edit.Text=="锦宝","preserve name draft");
@@ -186,13 +191,14 @@ public partial class Pool {
                 Assert(state.Fish[0].Name=="锦宝","rename");p.Action("dismiss");
                 p.Action("mini");w.UpdateLayout();
                 Assert(p.mini && w.ActualWidth==265,"mini window");
+                p.TestWindowDrag();
                 var small=new Rect(w.Left,w.Top,w.Width,w.Height);
                 p.Action("games");p.Action("play2");p.PopupShot("mini-game");
                 Assert(p.panel==10 && small==new Rect(w.Left,w.Top,w.Width,w.Height),"mini arcade size");
                 p.BackKey();p.Action("leave");p.Action("dismiss");w.UpdateLayout();
                 Assert(p.panel==0 && small==new Rect(w.Left,w.Top,w.Width,w.Height),"mini arcade exit");
                 p.Action("mini");p.Action("pin");p.Action("pin");
-                state.Advance(3500);p.Sync();
+                state.Advance(21600);p.Sync();
                 double r=w.Left+w.Width,b=w.Top+w.Width*366/520;
                 p.Action("status");p.Action("openUpgrade");p.Action("upgrade");w.UpdateLayout();
                 Assert(Math.Abs(r-w.Left-w.Width)<2 && Math.Abs(b-w.Top-w.Width*366/520)<2,"anchor");
@@ -247,15 +253,15 @@ public partial class Pool {
             for(int i=0;i<900;i++)p.Tick(.04,false);
             p.Shot("live");p.Open(1);p.Shot("info");
             for(int i=0;i<6;i++){g.Advance(Garden.FeedCooldown+1);g.Feed();}
-            for(int i=0;i<400 && !g.Full;i++)g.Advance(5);
+            for(int i=0;i<720 && !g.Full;i++)g.Advance(5);
             g.Advance(315);p.Sync();p.Open(2);p.Shot("book");
             Assert(g.Full && g.Born==3,"first baby");
-            g.Advance(2900);Assert(g.Fish.Count==3 && g.CanUpgrade,"full");
+            g.Advance(18000);Assert(g.Fish.Count==3 && g.CanUpgrade,"full");
             p.Open(3);p.Shot("upgrade");
             p.Detail(g.Fish[1]);p.Shot("details");p.Open(5);p.Shot("send");
-            Assert(g.Send(g.Fish[1]) && !g.Send(g.Fish[0]),"keep two");
-            g.Advance(900);
-            while(g.Level<Garden.Prices.Length){Assert(g.Upgrade(),"next");g.Advance(28800);Assert(g.Full && g.Fish.Count==g.Capacity,"bounded");}
+            Assert(g.Send(g.Fish[2]) && !g.Send(g.Fish[0]),"keep two");
+            GrowTestSchool(g,1200);
+            while(g.Level<Garden.Prices.Length){Assert(g.Upgrade(),"next");GrowTestSchool(g,28800);Assert(g.Full && g.Fish.Count==g.Capacity,"bounded");}
             Assert(!g.Upgrade() && g.RareCount>=2 && g.Fish.All(f=>g.Available(f.Kind)),"full collection");
             p.Sync();p.ClosePanel();
             for(int i=0;i<475;i++)p.Tick(.04,false);
@@ -266,6 +272,7 @@ public partial class Pool {
             Assert(loaded.Fish.Count==16 && loaded.Born==17 && loaded.Mini && loaded.Sent==1,"reload");
             File.WriteAllText(file,"bad");
             Assert(Garden.Load(file,out str).Fish.Count==16 && str.Contains("备份"),"backup");
+            CheckBreeding();CheckEcology();
             CheckHabits();TestProgress();CheckDecor();CheckDecorExtras();CheckReef();CheckActivities();TestModels();TestSurprises();TestRoutes();MoreTests();CheckGuide();CheckMemories();CheckScale();CheckPacing();CheckSwimSpread();CheckFeeding();CheckLightingRigs();File.WriteAllText("check/test.txt","PASS");
         }catch(Exception ex){File.WriteAllText("check/test.txt",ex.ToString());Environment.Exit(1);}
     }

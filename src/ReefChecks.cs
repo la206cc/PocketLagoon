@@ -84,9 +84,9 @@ public partial class Pool {
         Assert(g.Pearls==4 && g.Residents==0,"reject overbudget");
         p.Action("join0");p.Action("payOffer");p.Action("join0");p.Action("join0");
         Assert(g.InReef(0) && g.Pearls==0 && Garden.ReadSnapshot(file).OwnPartner(0),"partner purchase and reuse");
-        g.Advance(90);p.Action("fishTab");p.Action("buyFish1");p.Action("payOffer");
+        g.Advance(600);p.Action("fishTab");p.Action("buyFish0");p.Action("payOffer");
         Assert(g.Fish.Count==2 && p.school.Count==2 && g.Pearls==0,"buy second fish");
-        p.ClosePanel();g.Advance(1000);p.Sync();Assert(g.Full && !g.BuyFish(0),"breeding and capacity");
+        p.ClosePanel();g.Advance(3600);p.Sync();Assert(g.Full && !g.BuyFish(0),"breeding and capacity");
         p.Action("studio");p.Action("themeShelf");p.Action("sample25");p.Action("placeItem");
         p.Action("group6");p.Action("sample30");p.Action("cancelItem");
         Assert(g.Ornaments.Single().Kind==25,"cancel sand");
@@ -134,10 +134,12 @@ public partial class Pool {
         using(var file=File.Create("check/themes.png"))png.Save(file);
     }
     static void CheckReefDepth(){
-        var g=TestPair();g.Clean=true;
+        // Only the probe and the resident should compete for the sampled
+        // pixel. A second free swimmer can cover it and even breed mid-test.
+        var g=Garden.Start();g.Guide=4;g.Clean=true;
+        Assert(g.BuyFish(0),"depth probe fish");
         var p=new Pool(null,g,"");
         var fish=p.school[0];
-        p.school[1].X=315;p.school[1].Y=180;
         g.BonusAt=g.Clock+100000;
         for(int k=0;k<reefNames.Length;k++){
             g.Residents=1<<k;

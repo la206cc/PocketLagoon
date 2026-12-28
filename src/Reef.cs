@@ -5,7 +5,7 @@ using System.Windows.Media;
 public partial class Garden {
     // Persistent bits, independent of the fish collection and tank capacity.
     public int Residents,OwnedResidents;
-    public static readonly int[] PartnerPrices={4,3,5,6,8,10};
+    public static readonly int[] PartnerPrices={4,3,5,8,10,14};
     public bool OwnPartner(int k){return (OwnedResidents&(1<<k))!=0;}
     public bool BuyPartner(int k){
         if(k<0 || k>=PartnerPrices.Length || OwnPartner(k) || Pearls<PartnerPrices[k])return false;
@@ -139,10 +139,6 @@ public partial class Pool {
         Btn("fishTab","小鱼",192,45,58,31,fish);
         Btn("palTab","伙伴",254,45,58,31,!fish);
         Pearl(335,61,9);Txt(g.Pearls.ToString(),378,61,15,ink,true,0,57);
-        if(!fish){
-            if(reefGallery==null)reefGallery=new FishRenderer(392,222,2);
-            reefGallery.Clear();
-        }
         for(int i=0;i<6;i++){
             int x=66+i%3*132,y=96+i/3*112;
             int k=fish?stockOrder[stockPage*6+i]:i;
@@ -155,21 +151,30 @@ public partial class Pool {
                 if(locked)Op(.45);
                 DrawFish(k,x+68,y+30,.49,1,1,0,false,false);
                 if(locked)Pop();
-            }else{
-                double size=k==3?.68:k==2?.85:k==1?.87:.76;
-                reefGallery.Animal(k,x-4,y-68,0,size,facings[k],k==1?-.39:k==5?-.26:-.06,0,Phase(k),0);
             }
             Txt(fish?Garden.Styles[k]:reefNames[k],x+62,y+62,14,ink);
             int price=fish?Garden.FishPrices[k]:Garden.PartnerPrices[k];
             string label=owned?(on?"休息":"加入"):locked?Garden.Need[k]+" 星解锁":fish && g.Full?"已满缸":price+" 珍珠";
             Btn((fish?"buyFish":"join")+k,label,x+15,y+74,94,25,!on,!locked && (!fish || !g.Full));
         }
-        if(!fish)d.DrawImage(reefGallery.Frame(),new Rect(66,96,392,222));
+        if(!fish){
+            if(reefGallery==null)reefGallery=new FishRenderer(392,222,2);
+            reefGallery.Clear();
+            // Use the tank's parallel renderer, with translucent jellyfish last.
+            for(int k=reefNames.Length-1;k>=0;k--){
+                double size=k==3?.68:k==2?.85:k==1?.87:.76;
+                reefGallery.QueueAnimal(k,62+k%3*132,28+k/3*112,0,size,facings[k],k==1?-.39:k==5?-.26:-.06,0,Phase(k),0);
+            }
+            d.DrawImage(reefGallery.Frame(),new Rect(66,96,392,222));
+        }
         if(offer>=0){
             int price=fish?Garden.FishPrices[offer]:Garden.PartnerPrices[offer];
-            Txt((fish?Garden.Styles:reefNames)[offer]+" · "+price+" 珍珠",69,337,14,ink,true,-1);
+            if(fish && !g.Full){
+                Txt(Garden.Styles[offer]+" · "+price+" 珍珠",69,328,13,ink,true,-1,158);
+                Txt(g.Fish.Count+1==g.Capacity?"买后满缸，繁育暂停":"成长 "+(int)(g.PurchaseGrowth*100)+"% · 同种才繁育",69,346,12,g.Fish.Count+1==g.Capacity?coral:sub,false,-1,158);
+            }else Txt(fish?"已满缸，无法购买":reefNames[offer]+" · "+price+" 珍珠",69,337,14,ink,true,-1);
             Btn("cancelOffer","取消",233,322,70,30);
-            Btn("payOffer",g.Pearls<price?"还差 "+(price-g.Pearls)+" 珍珠":"购买并入缸",311,322,142,30,true,g.Pearls>=price && (!fish || !g.Full));
+            Btn("payOffer",fish && g.Full?"已满缸":g.Pearls<price?"还差 "+(price-g.Pearls)+" 珍珠":"购买并入缸",311,322,142,30,true,g.Pearls>=price && (!fish || !g.Full));
         }else if(fish){
             Btn("stockPrev","上一页",67,322,81,30,false,stockPage>0);
             Txt(g.Fish.Count+"/"+g.Capacity+" 条   ·   第 "+(stockPage+1)+" 页",260,337,14,sub);

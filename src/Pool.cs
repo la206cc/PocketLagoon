@@ -39,7 +39,8 @@ public partial class Pool : FrameworkElement {
     Point tap, mouse=new Point(-300,-300), start;
     bool dragging, dragOK, pending, testMode, integrationTest;
     string toast="", hover="", downKey="";
-    Point oldWin;
+    Point dragOrigin,pressScreen;
+    Point? dragPointer;
     int panel=0, page=0, letter=0;
     Pet selected;
     TextBox edit;
@@ -63,6 +64,7 @@ public partial class Pool : FrameworkElement {
             MouseMove+=MoveMouse;
             MouseLeftButtonDown+=Down;
             MouseLeftButtonUp+=Up;
+            LostMouseCapture+=delegate{if(pending)pending=dragging=movingItem=shellMoving=false;};
             MouseWheel+=delegate(object sender,MouseWheelEventArgs e){
                 if(panel==Studio && Picked!=null && !movingItem){
                     EditorAction(e.Delta>0?"bigger":"smaller");e.Handled=true;
@@ -117,6 +119,7 @@ public partial class Pool : FrameworkElement {
         ((Canvas)win.Content).Height=Height=H;
         if(!initial && win.IsVisible && layer==IntPtr.Zero)KeepWindowClear();
     }
+    void SaveSoon(){saveAt=Math.Min(saveAt,t+.4);}
     bool Save(){
         if(testMode && string.IsNullOrEmpty(file))return false;
         try {
@@ -193,18 +196,29 @@ public partial class Pool : FrameworkElement {
         if(born!=g.Born){
             Sync();var s=school.Last();
             Burst(s.X,s.Y,0,12);
+            string amount="  珍珠 +"+g.News.First(n=>!n.Departure).Reward;
             if(s.F.Kind>=Garden.Common){
-                Burst(s.X,s.Y,2,15);Say("隐藏款诞生 · "+Garden.Styles[s.F.Kind]+"  +4 珍珠",5);
-            }else Say("小鱼「"+s.F.Name+"」出生啦！  珍珠 +4",4.5);
+                Burst(s.X,s.Y,2,15);Say("隐藏款诞生 · "+Garden.Styles[s.F.Kind]+amount,5);
+            }else Say("小鱼「"+s.F.Name+"」出生啦！"+amount,4.5);
             Save();
         } else if(adults<g.Adults) {
-            Say(g.Adults==2?"长大啦！两条小鱼开始孕育宝宝了":"有小鱼长大啦，去鱼册看看吧",4);
+            Say(g.Full?"小鱼长大啦！满缸时暂停繁育":"小鱼长大啦 · "+g.Next(),4);
             foreach(var v in school.Where(s=>s.F.Adult))Burst(v.X,v.Y,2,4);
         }
     }
     void Tick(double dt,bool idle){
         int born=g.Born,adults=g.Adults;
+        int sent=g.Sent;
         g.Advance(Math.Min(dt,28800));t+=dt;
+        // Time can advance while a profile, send confirmation or letter is open.
+        if(sent!=g.Sent){
+            Sync();page=Math.Min(page,Math.Max(0,(g.Fish.Count-1)/4));
+            if(panel==7)letter+=g.Sent-sent;
+            if(memoryLetter>=0)memoryLetter+=g.Sent-sent;
+            if(selected!=null && !g.Fish.Contains(selected))Open(2);
+            if(touched!=null && !school.Contains(touched))touched=null;
+            Say("有小鱼出海啦 · 去鱼册看动态",4);Save();
+        }
         CheckGrowth(born,adults);
         born=g.Born;adults=g.Adults;
         if(t>=saveAt){g.Day();Save();saveAt=t+30;}
@@ -327,10 +341,36 @@ public partial class Pool : FrameworkElement {
     void Hover(){
         string k=Hit(mouse);
         if(k!=hover){hoverAt=t;hover=k;}
-        Cursor=k=="drag"||k==""||k=="outside"||k=="guideCard"?Cursors.Arrow:Cursors.Hand;
-        if(k=="greet1")Cursor=Cursors.SizeAll;
-        if(k=="sizeHandle")Cursor=GripCursor(NearestCorner(mouse));
-        if(k=="waterArea")Cursor=InSelection(mouse) || ItemAt(mouse)!=null?Cursors.SizeAll:Cursors.Arrow;
+        Cursor next;
+        if(k=="greet1")next=Cursors.SizeAll;
+        else if(k=="sizeHandle")next=GripCursor(NearestCorner(mouse));
+        else if(k=="waterArea")next=InSelection(mouse) || ItemAt(mouse)!=null?Cursors.SizeAll:Cursors.Arrow;
+        else next=k=="drag"||k==""||k=="outside"||k=="guideCard"?Cursors.Arrow:Cursors.Hand;
+        if(Cursor!=next)Cursor=next;
+    }
+    // Captured MouseMove can fire again when the window itself moves. Use a
+    // fixed screen-space anchor and move both axes in one native operation.
+    void BeginWindowDrag(Point pt){
+        dragPointer=null;
+        dragOrigin=PointToScreen(new Point());
+        pressScreen=PointToScreen(pt);
+    }
+    void QueueWindowDrag(Point pointer){
+        if(!dragging && (pointer-pressScreen).Length<=4*VisualTreeHelper.GetDpi(win).DpiScaleX)return;
+        dragging=true;
+        dragPointer=pointer;
+    }
+    void FlushWindowDrag(){
+        if(!dragPointer.HasValue)return;
+        var target=dragOrigin+(dragPointer.Value-pressScreen);
+        dragPointer=null;
+        if(!dragging)return;
+        int x=(int)Math.Round(target.X),y=(int)Math.Round(target.Y);
+        var handle=new System.Windows.Interop.WindowInteropHelper(win).Handle;
+        NativeRect current;
+        if(!GetWindowRect(handle,out current) || (current.L==x && current.T==y))return;
+        // SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE
+        if(SetWindowPos(handle,IntPtr.Zero,x,y,0,0,0x15))ClipWindow();
     }
     void MoveMouse(object sender,MouseEventArgs e){
         Point next=e.GetPosition(this);
@@ -339,18 +379,14 @@ public partial class Pool : FrameworkElement {
         if(pending && downKey=="greet1" && e.LeftButton==MouseButtonState.Pressed){DragShell(mouse);return;}
         if(pending && movingItem && e.LeftButton==MouseButtonState.Pressed){MoveItem(mouse);return;}
         if(pending && dragOK && e.LeftButton==MouseButtonState.Pressed){
-            Vector v=(mouse-start)*zoom+new Vector(win.Left-oldWin.X,win.Top-oldWin.Y);
-            if(v.Length>4)dragging=true;
-            if(dragging){
-                win.Left=oldWin.X+v.X;win.Top=oldWin.Y+v.Y;ClipWindow();
-                Cursor=Cursors.SizeAll;return;
-            }
+            ScreenPoint pt;
+            if(GetCursorPos(out pt))QueueWindowDrag(new Point(pt.X,pt.Y));
+            if(dragging){Cursor=Cursors.SizeAll;return;}
         }
         Hover();
     }
     void Down(object sender,MouseButtonEventArgs e){
         mouse=start=e.GetPosition(this);
-        oldWin=new Point(win.Left,win.Top);
         pending=true;dragging=false;
         downKey=Hit(mouse);shellMoving=false;
         if(downKey=="greet1"){shellStart=ReefPosition(1);touched=null;dragOK=false;CaptureMouse();return;}
@@ -365,10 +401,12 @@ public partial class Pool : FrameworkElement {
         }
         touched=downKey=="fish"?FishAt(mouse):null;
         dragOK=!g.Locked && panel==0&&(downKey=="drag" || downKey=="water" || downKey=="fish" || downKey=="visitor" || downKey.StartsWith("greet") || downKey=="");
+        if(dragOK)BeginWindowDrag(start);
         CaptureMouse();
     }
     void Up(object sender,MouseButtonEventArgs e){
         if(!pending)return;
+        FlushWindowDrag();
         pending=false;ReleaseMouseCapture();
         mouse=e.GetPosition(this);
         if(downKey=="greet1" && shellMoving){DragShell(mouse);shellMoving=false;SettleReef();Save();Hover();return;}
@@ -404,16 +442,25 @@ public partial class Pool : FrameworkElement {
     void CloseEdit(){
         if(edit!=null){((Canvas)edit.Parent).Children.Remove(edit);edit=null;}
     }
-    void ClosePanel(){
+    void ClosePanel(bool save=true){
         NoteActivity();
         SettleReef();
-        CloseEdit();panel=0;ResetRoute();hit.Clear();Resize();InvalidateVisual();Save();
+        CloseEdit();panel=0;ResetRoute();hit.Clear();Resize();InvalidateVisual();
+        if(save)Save();
         if(resumeDock!=0)FinishTemporaryPanel();
     }
     void Action(string k){
         if(k=="" || NavigationAction(k))return;
         if(GuideAction(k))return;
         if(MemoryAction(k))return;
+        if(panel==BreedingPage && k.StartsWith("parent")){
+            int id;
+            if(int.TryParse(k.Substring(6),out id)){
+                var parent=g.Fish.Find(f=>f.Id==id);
+                if(parent!=null)Detail(parent);
+            }
+            return;
+        }
         if(ToyAction(k) || ReefAction(k))return;
         if(EditorAction(k))return;
         int born=g.Born,adults=g.Adults;
@@ -440,7 +487,7 @@ public partial class Pool : FrameworkElement {
                 Say(new[]{"到家啦，今天也辛苦了",scenes[g.Habitat]+"集合啦，一起打个招呼吧","偷偷藏了一点阳光，送给你"}[rand.Next(3)]);break;
             case "gift":
                 if(g.Clock<g.BonusAt)return;
-                collector=null;pearlWait=0;Point pearl=Gift;g.Pearls+=3;g.SchedulePearl();Burst(pearl.X,pearl.Y,2);InviteVisitor(pearl);break;
+                collector=null;pearlWait=0;Point pearl=Gift;int picked=g.Credit(Garden.BubbleReward);g.SchedulePearl();Burst(pearl.X,pearl.Y,2);InviteVisitor(pearl,picked);break;
             case "water":
                 tap=mouse;tapEnd=t+2.6;lastCue=0;Burst(tap.X,tap.Y,1,7);break;
             case "visitor":
@@ -452,16 +499,23 @@ public partial class Pool : FrameworkElement {
             case "fish":
                 var s=touched??FishAt(start)??FishAt(mouse);if(s==null)return;
                 s.Happy=t+1.6;s.Dance=t+1.1;Burst(s.X,s.Y-16);
-                bool bonus=g.PetFish(s.F);
-                Say(s.F.Name+new[]{"蹭了蹭你的手指","朝你摇了摇尾巴","送你一颗小爱心","在和你打招呼"}[rand.Next(4)]+(bonus?"  +1 珍珠":""),2.1);
+                bool boosted=g.PetFish(s.F);
+                string reward=boosted && g.LastPlayPearls>0?"  +"+g.LastPlayPearls+" 珍珠":boosted?"  加速 "+Garden.PlayCare+" 秒":"  亲密 +1";
+                Say(s.F.Name+new[]{"蹭了蹭你的手指","朝你摇了摇尾巴","送你一颗小爱心","在和你打招呼"}[rand.Next(4)]+reward,2.1);
                 Daily(2);
                 break;
             case "b0":
                 if(g.Fish.Count==0){if(layer==IntPtr.Zero)Open(FishShop);return;}
                 if(!g.Feed()){Say("还在嚼呢，"+Garden.Duration(g.FeedAt-g.Clock)+" 后再喂吧",1.8);break;}
                 foreach(var a in school){a.Ate=false;a.SnackAt=t+Rnd(.02,Temper(a.F)==1?1.18:.68);}
-                feedEnd=t+4;Say(g.LastFeedPearls>0?"开饭啦！  珍珠 +"+g.LastFeedPearls:"开饭啦！今天的投喂珍珠已领完",2.6);Daily(1);break;
+                nextThought=t+4.5;
+                feedEnd=t+4;Say(g.LastFeedPearls>0?"开饭啦！  珍珠 +"+g.LastFeedPearls:g.Pearls>=Garden.PearlLimit?"开饭啦！珍珠已满":"开饭啦！今天的投喂珍珠已领完",2.6);Daily(1);break;
             case "b2":if(panel!=4)page=0;Open(2);break;
+            case "news":newsPage=0;Open(NewsPage);break;
+            case "newsOlder":if((newsPage+1)*4<g.News.Count)newsPage++;break;
+            case "newsNewer":newsPage=Math.Max(0,newsPage-1);break;
+            case "newsRead":if(panel==NewsPage)foreach(var n in g.News)n.Read=true;break;
+            case "breeding":Open(BreedingPage);break;
             case "openUpgrade":Open(3);break;
 
             case "prev":page=Math.Max(0,page-1);break;
@@ -481,7 +535,7 @@ public partial class Pool : FrameworkElement {
             case "send":if(g.CanSend(selected))Open(5);else Say(selected.Adult?"家里要留下两条成鱼哦":"等我长大才能去旅行哦");break;
             case "cancel":Detail(selected);break;
             case "confirm":
-                if(g.Send(selected)){Sync();if(path.Contains(2))Open(2);else ClosePanel();Say("旅行出发！收到 8 颗珍珠，花色已保留");}break;
+                if(g.Send(selected)){Sync();if(path.Contains(2))Open(2);else ClosePanel();Say("旅行出发！花色已保留 · 珍珠 +"+g.News[0].Reward);}break;
             case "upgrade":
                 if(g.Upgrade()){home=null;ClosePanel();Burst(260,211,2,26);Say("搬进「"+Garden.Homes[g.Level]+"」啦！");}
                 else Say(g.Next());break;
@@ -489,7 +543,8 @@ public partial class Pool : FrameworkElement {
                 if(k.StartsWith("row")){int n=page*4+int.Parse(k.Substring(3));if(n<g.Fish.Count)Detail(g.Fish[n]);}break;
         }
         CheckGrowth(born,adults);
-        if(k!="water" && k!="drag") Save();
+        if(k=="fish")SaveSoon();
+        else if(k!="water" && k!="drag")Save();
     }
     void Detail(Pet f){
         if(selected!=f)nameDraft=null;

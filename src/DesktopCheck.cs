@@ -8,6 +8,36 @@ using System.Windows.Media;
 using System.Windows.Threading;
 
 public partial class Pool {
+    void TestWindowDrag(){
+        win.UpdateLayout();
+        var original=new Point(win.Left,win.Top);
+        var grab=new Point(235,175);
+        try{
+            BeginWindowDrag(grab);
+            QueueWindowDrag(pressScreen+new Vector(1,1));FlushWindowDrag();
+            Assert(!dragging,"small movement stays a click");
+            foreach(var screen in System.Windows.Forms.Screen.AllScreens){
+                var area=screen.WorkingArea;
+                var center=new Point(area.Left+area.Width/2,area.Top+area.Height/2);
+                QueueWindowDrag(center);FlushWindowDrag();
+                win.UpdateLayout();
+                Assert((PointToScreen(grab)-center).Length<2,"cross-monitor drag "+screen.DeviceName);
+                dragging=false;
+                BeginWindowDrag(grab);
+                var target=pressScreen+new Vector(101,17);
+                for(int i=0;i<30;i++)QueueWindowDrag(target+new Vector(29-i,0));
+                Assert(PointToScreen(grab)==pressScreen,"defer native move until frame");
+                FlushWindowDrag();
+                win.UpdateLayout();
+                Assert((PointToScreen(grab)-target).Length<2,"stationary pointer during drag "+screen.DeviceName);
+                var dpi=VisualTreeHelper.GetDpi(win);
+                var saved=new Point(win.Left*dpi.DpiScaleX,win.Top*dpi.DpiScaleY);
+                Assert((saved-PointToScreen(new Point())).Length<2,"drag updates save position");
+            }
+        }finally{
+            dragging=false;win.Left=original.X;win.Top=original.Y;win.UpdateLayout();
+        }
+    }
     static void DesktopTest(){
         Directory.CreateDirectory("check");
         var app=new Application();
@@ -39,6 +69,8 @@ public partial class Pool {
                         File.AppendAllText(path,"NATIVE UNAVAILABLE; parked safely\n");timer.Stop();w.Close();return;
                     }
                     Assert(p.BelowIcons(),"verify desktop z-order");
+                    Assert(!p.CoversTank(GetParent(p.icons)) && !p.CoversTank(p.iconList) &&
+                        !p.CoversTank(p.shell),"desktop focus keeps wallpaper animating");
                     File.AppendAllText(path,"NATIVE VERIFIED\n");
                     first=p.anchor;
                 }
@@ -73,7 +105,7 @@ public partial class Pool {
                 }
                 if(step==3){
                     p.ValidateLayer(path);
-                    state.Advance(900);p.Sync();p.DockUpgrade();
+                    state.Advance(3600);p.Sync();p.DockUpgrade();
                     Assert(state.Level==1 && p.anchor.R-p.anchor.L>first.R-first.L,"upgrade");
                     Assert(Math.Abs(first.R-p.anchor.R)<3 && Math.Abs(first.B-p.anchor.B)<3,"upgrade anchor");
                 }

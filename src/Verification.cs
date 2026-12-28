@@ -7,10 +7,13 @@ using System.Windows.Media.Imaging;
 using System.Linq;
 
 public partial class Pool {
+    // Simulated time for visual fixtures with 16 fully grown fish. This is
+    // not the runtime offline allowance, which remains eight hours.
+    const int MatureSchoolSeconds=18*3600;
     // Existing breeding and UI tests exercise a stocked tank.
     static Garden TestPair(){
         var g=Garden.Start();
-        Assert(g.BuyFish(0) && g.BuyFish(1),"purchase test pair");
+        Assert(g.BuyFish(0) && g.BuyFish(0),"purchase test pair");
         g.Pearls=6;
         g.Guide=4;g.GuideVersion=1;
         return g;
@@ -21,7 +24,7 @@ public partial class Pool {
         Assert(g.RareCount==0 && !g.Available(18),"no star bypass");
         p.Action("look18");Assert(p.panel==6,"rare locked");
         p.ClosePanel();
-        g.Advance(1000);Assert(g.Full,"full tank");
+        g.Advance(3600);Assert(g.Full,"full tank");
         p.Sync();int pop=g.Fish.Count;
         g.ShellMisses=Garden.VisitorPity-1;g.BonusAt=0;p.Action("gift");p.t+=4.2;
         Assert(p.visitor>=18 && g.Available(p.visitor) && g.Fish.Count==pop,"visitor no slot");
@@ -46,11 +49,11 @@ public partial class Pool {
         Assert(loaded.ShellMisses==5 && loaded.RareCount==6 && loaded.Fish[0].Look==23 && loaded.SurpriseSeed==g.SurpriseSeed,"rare persistence");
         for(int n=0;n<40;n++){
             var h=TestPair();h.SurpriseSeed=n*160001;
-            h.Level=4;h.Advance(28800);
+            h.Level=4;GrowTestSchool(h,MatureSchoolSeconds);
             Assert(h.Fish.Skip(2).Take(4).Any(x=>x.Kind>=Garden.Common) && h.RareCount>=2,"birth streak");
-            Assert(h.Fish.Select(f=>f.Kind).Distinct().Count()==16,"no first duplicates");
+            Assert(h.Fish.Skip(1).Select(f=>f.Kind).Distinct().Count()==15,"all births distinct after same-kind founders");
         }
-        var a=TestPair();a.Level=4;a.Advance(28800);
+        var a=TestPair();a.Level=4;GrowTestSchool(a,MatureSchoolSeconds);
         var q=new Pool(null,a,"");
         for(int cue=1;cue<=2;cue++){
             for(int j=0;j<20;j++){
@@ -58,7 +61,7 @@ public partial class Pool {
                 Assert(q.school.Any(x=>x.Mood==1 || x.Mood==3) && q.school.Any(x=>x.Mood==0 || x.Mood==2),"individual responses");
             }
         }
-        var v=TestPair();v.Level=2;v.Advance(28800);v.Fish.RemoveRange(6,2);
+        var v=TestPair();v.Level=2;GrowTestSchool(v,28800);v.Fish.RemoveRange(6,2);
         var hq=new Pool(null,v,"");hq.g.Clean=true;
         for(int i=0;i<6;i++){
             var fish=hq.school[i];fish.F.Costume=18+i;fish.Size=.95;
@@ -227,7 +230,12 @@ public partial class Pool {
                 surface.Measure(new Size(461,305));surface.Arrange(new Rect(0,0,461,305));surface.UpdateLayout();
                 Assert(GetParent(layer)==host && GetWindow(layer,3)==icons,"child and z order");
                 Assert(GetWindow(layer,2)==backdrop && BelowIcons(),"above wallpaper");
-                Assert(surface.ActualWidth>0 && surfaceFrames>0 && layerBitmap!=null,"scene root");
+                // Legacy Windows renders through an HwndSource child. Only
+                // redirection-bitmap composition owns a RenderTargetBitmap.
+                bool attached=wall!=null
+                    ? wall.RootVisual==surface && GetParent(wall.Handle)==layer
+                    : layerBitmap!=null && layerBits!=IntPtr.Zero;
+                Assert(surface.ActualWidth>0 && surfaceFrames>0 && attached,"scene root");
                 SetWindowPos(layer,IntPtr.Zero,0,0,0,0,0x13);
                 Assert(!BelowIcons() && RepairLayer() && BelowIcons(),"repair fish over icons");
                 SetWindowPos(layer,backdrop,0,0,0,0,0x13);
@@ -286,7 +294,7 @@ public partial class Pool {
         g.Stars=45;p.Action("decor");p.Action("tank3");p.Action("buyLook");p.Action("sea4");p.Action("buyLook");p.ClosePanel();p.Shot("ship");
         p.Action("b2");p.Action("row0");p.Action("dress");p.Action("look17");
         Assert(g.Fish[0].Look==17 && g.Fish[0].Kind==0,"new look");
-        p.ClosePanel();g.Habitat=2;g.Level=2;g.Advance(28800);p.Sync();
+        p.ClosePanel();g.Habitat=2;g.Level=2;GrowTestSchool(g,28800);p.Sync();
         p.Shot("night");p.Open(6);p.Shot("collection");p.ClosePanel();
         string file=Path.GetFullPath("check/save2.xml");g.Save(file);string msg;
         var restored=Garden.Load(file,out msg);

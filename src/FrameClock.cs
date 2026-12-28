@@ -18,17 +18,22 @@ public partial class Pool {
     // Throttle painting whenever the foreground app's client area covers the
     // entire tank, not just when that window is maximized. Keep the simulation,
     // saves, icon scans and wake checks live.
-    double coveredRefreshAt;
+    double coveredRefreshAt,desktopWarmUntil;
     bool frameCovered;
-    bool DesktopFrameDue(){
-        var top=GetForegroundWindow();
+    bool CoversTank(IntPtr top){
+        // On a split desktop, clicking empty space activates the WorkerW
+        // containing DefView. It is neither Progman nor the wallpaper host.
+        if(top==IntPtr.Zero || top==shell || top==backdrop || top==icons || top==iconList ||
+           top==GetShellWindow() || (icons!=IntPtr.Zero && top==GetParent(icons)))return false;
         NativeRect client;
         var origin=new ScreenPoint{X=anchor.L,Y=anchor.T};
-        if(top==IntPtr.Zero || !IsWindowVisible(top) ||
-            top==shell || top==GetShellWindow() || (GetWindowLong(top,-20)&0x80020)!=0 ||
-            !GetClientRect(top,out client) || !ScreenToClient(top,ref origin) ||
-            origin.X<0 || origin.Y<0 || origin.X+anchor.R-anchor.L>client.R ||
-            origin.Y+anchor.B-anchor.T>client.B){
+        return IsWindowVisible(top) && (GetWindowLong(top,-20)&0x80020)==0 &&
+            GetClientRect(top,out client) && ScreenToClient(top,ref origin) &&
+            origin.X>=0 && origin.Y>=0 && origin.X+anchor.R-anchor.L<=client.R &&
+            origin.Y+anchor.B-anchor.T<=client.B;
+    }
+    bool DesktopFrameDue(){
+        if(t<desktopWarmUntil || !CoversTank(GetForegroundWindow())){
             coveredRefreshAt=0;
             return true;
         }
@@ -41,7 +46,8 @@ public partial class Pool {
         var watch=Stopwatch.StartNew();
         double prev=0,next=.03;
         bool stopped=false;
-        var fallback=new DispatcherTimer(DispatcherPriority.Background);
+        // Give the single pending frame a turn even under continuous pointer input.
+        var fallback=new DispatcherTimer(DispatcherPriority.Input);
         var clock=CreateWaitableTimerEx(IntPtr.Zero,null,2,0x100002);
         EventWaitHandle signal=null;
         RegisteredWaitHandle registration=null;
@@ -57,6 +63,7 @@ public partial class Pool {
             double now=watch.Elapsed.TotalSeconds;
             double dt=now-prev;prev=now;
             bool idle=parked || (layer==IntPtr.Zero && win.WindowState==WindowState.Minimized);
+            FlushWindowDrag();
             Tick(dt,idle);
             if(shelfView!=null && !idle)shelfView.InvalidateVisual();
             frameCovered=false;
@@ -67,7 +74,8 @@ public partial class Pool {
             }else if(!idle)InvalidateVisual();
             // Budget from the start of the frame, not from the end of painting.
             // Drop missed deadlines instead of queuing catch-up frames.
-            bool background=panel==0 && (g.Quiet || mini || layer!=IntPtr.Zero);
+            bool interacting=nearby || pending || t<feedEnd || t<tapEnd || pearlWait>0 || duckWait>0;
+            bool background=panel==0 && (g.Quiet || (!interacting && (mini || layer!=IntPtr.Zero)));
             // While completely covered, keep simulation timers and saves live
             // at a lower tick rate; the next visible frame is at most 100ms away.
             double period=idle?.9:frameCovered?.1:background?1.0/30:1.0/60;
@@ -79,7 +87,7 @@ public partial class Pool {
             signal=new EventWaitHandle(false,EventResetMode.AutoReset);
             signal.SafeWaitHandle=clock;
             registration=ThreadPool.RegisterWaitForSingleObject(signal,delegate{
-                Dispatcher.BeginInvoke(DispatcherPriority.Background,frame);
+                Dispatcher.BeginInvoke(DispatcherPriority.Input,frame);
             },null,Timeout.Infinite,false);
         }
         win.Closed+=delegate{

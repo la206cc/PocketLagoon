@@ -9,8 +9,12 @@ public class Pet {
     public int Costume=-1;
     public int Look {get{return Costume<0?Kind:Costume;}}
     public string Name;
-    public double Growth, Love;
+    // Birth-time snapshots survive renaming and departure. Never infer kinship by name.
+    public string ParentA, ParentB;
+    public int Children;
+    public double Growth, Love, LastMeal, LastContact, CheerUntil, AdultSeconds;
     public bool Adult { get {return Growth>=1;} }
+    public double Remaining { get {return Math.Max(0,1-Growth)*Garden.GrowTime(this);} }
 }
 public class Letter {
     public int Kind, Place;
@@ -19,9 +23,10 @@ public class Letter {
     public bool Read;
 }
 public partial class Garden {
+    public int FamilyVersion;
     public List<Letter> Mail=new List<Letter>();
     public bool HasMail {get{return Mail.Any(x=>!x.Read && x.Due<=Clock);}}
-    public static readonly int[] Caps={3,5,8,12,16}, Prices={18,55,120,240};
+    public static readonly int[] Caps={3,5,8,12,16}, Prices={16,50,120,220};
     // 3.22: care is deliberately slower. Feeding and petting are mostly about
     // growth, affection and the moment; only the first few each day pay pearls.
     public const double FeedCooldown=40, FeedCare=8, PlayCooldown=40, PlayCare=3;
@@ -64,13 +69,13 @@ public partial class Garden {
         }
         return chosen;
     }
-    int BabyKind(Pet[] parents){
-        int limit=RareCount==0?4:7;
-        if(++BirthMisses>=limit || Roll()<.12+.025*(BirthMisses-1)){
+    public int BirthLimit { get { return RareCount==0?4:7; } }
+    int BabyKind(Pet first,Pet second){
+        if(++BirthMisses>=BirthLimit || Roll()<.12+.025*(BirthMisses-1)){
             BirthMisses=0;return DrawRare();
         }
         foreach(int species in Order)if((Seen&(1<<species))==0)return species;
-        return (parents[0].Kind*3+parents[1].Kind+Born*7)%Common;
+        return (first.Kind*3+second.Kind+Born*7)%Common;
     }
     public int PearlVisitor(){
         if(++ShellMisses<VisitorPity && Roll()>=VisitorChance)return -1;
@@ -88,7 +93,7 @@ public partial class Garden {
         Day();
         if((Marks&bit)!=0)return false;
         Marks|=bit;
-        if(Marks==7){Stars+=3;Pearls+=10;return true;}
+        if(Marks==7){Stars+=3;LastWishPearls=Credit(WishReward);return true;}
         return false;
     }
     static readonly string[] Names={"橘子","泡泡","莓莓","布丁","小芽","芋圆","锦锦","桃酥","星星","奶盖","可可","小满","糯米","团子","豆包","圆圆","啵啵","阿福","卷卷","小葵"};
@@ -113,77 +118,59 @@ public partial class Garden {
     public double ContentScale { get { return Level==Caps.Length-1?MaxTankContentScale:1; } }
     public bool Full { get {return Fish.Count>=Capacity;} }
     public int Adults { get {return Fish.Count(x=>x.Adult);} }
-    public double PairTime {get {return Born==2?75:Math.Min(900,180+(Born-3)*35.0);} }
-    public static double GrowTime(Pet p){return 5*(p.Id<=2?150:420+Math.Min(p.Generation,5)*60);}
+    // Preserve the growth/breeding split of the old 465 + 75 second opening.
+    // Only these durations scale. Clock, cooldowns, rewards and mail use real seconds.
+    const double LifeTimeScale=3600.0/540;
+    const int CurrentFamilyVersion=3;
+    public double PairTime {get {return LifeTimeScale*(Born==2?75:Math.Min(900,180+(Born-3)*35.0));} }
+    public static double GrowTime(Pet p){return LifeTimeScale*(p.Id<=2?750:2100+Math.Min(p.Generation,5)*300);}
     public static Garden Start(){
-        var g=new Garden{MarketStart=true,ToyShelf=true,SandLayer=true,Guide=0,GuideVersion=1};g.SchedulePearl();
+        var g=new Garden{MarketStart=true,ToyShelf=true,SandLayer=true,Guide=0,GuideVersion=1,FamilyVersion=CurrentFamilyVersion};g.SchedulePearl();
         return g;
     }
     public bool MarketStart;
-    public static readonly int[] FishPrices={2,2,4,5,5,6,7,7,8,8,3,4,6,8,10,10,12,12};
+    public double PurchaseGrowth { get { return Born==0?.42:.38; } }
+    public static readonly int[] FishPrices={2,2,4,5,6,8,10,12,14,16,3,4,6,8,10,12,14,16};
     public bool BuyFish(int kind){
         if(kind<0 || kind>=Common || !Available(kind) || Full || Pearls<FishPrices[kind])return false;
         Pearls-=FishPrices[kind];
-        Add(kind,1,Born==0?.42:.38);
+        Add(kind,1,PurchaseGrowth);
         return true;
     }
-    void Add(int kind,int gen,double growth) {
+    Pet Add(int kind,int gen,double growth) {
         string name=Names[Born%Names.Length];
         if(Fish.Any(p=>p.Name==name)) name+=(Born+1).ToString();
-        Fish.Add(new Pet{Id=++Born,Kind=kind,Generation=gen,Name=name,Growth=growth});
+        var fish=new Pet{Id=++Born,Kind=kind,Generation=gen,Name=name,Growth=growth,LastMeal=Clock,LastContact=Clock};
+        Fish.Add(fish);
         if(kind>=Common && !Available(kind))NewRares|=1<<kind;
         Seen|=1<<kind;
-    }
-    public void Advance(double seconds){
-        if(seconds<=0)return;
-        Clock+=seconds;
-        Stash+=seconds;
-        int coins=(int)(Stash/45);
-        Stash-=45*coins;
-        Pearls=Math.Min(99999,Pearls+coins);
-        // Small steps allow a pair to mature and several generations to hatch offline.
-        while(seconds>0.00001){
-            double dt=Math.Min(seconds,10);
-            Care(dt);
-            seconds-=dt;
-        }
-    }
-    public void Care(double seconds) {
-        bool ready=!Full && Adults>=2;
-        foreach(var f in Fish) f.Growth=Math.Min(1,f.Growth+seconds/GrowTime(f));
-        if(!ready)return;
-        Pair+=seconds;
-        if(Pair>=PairTime) {
-            Pair=0;
-            var parents=Fish.Where(f=>f.Adult).OrderByDescending(f=>f.Love).ThenByDescending(f=>f.Id).Take(2).ToArray();
-            int kind=BabyKind(parents);
-            Add(kind,1+parents.Max(f=>f.Generation),0);
-            Pearls+=4;
-        }
+        return fish;
     }
     public bool Feed(){
         Day();
+        LastFeedPearls=0;
         if(Fish.Count==0 || Clock<FeedAt)return false;
         FeedAt=Clock+FeedCooldown;
-        LastFeedPearls=0;
-        if(FeedPearlsToday<DailyFeedPearls){Pearls+=FeedPearl;FeedPearlsToday++;LastFeedPearls=FeedPearl;}
-        foreach(var f in Fish)f.Love+=1;
+        if(FeedPearlsToday<DailyFeedPearls){FeedPearlsToday++;LastFeedPearls=Credit(FeedPearl);}
+        foreach(var f in Fish){f.Love+=1;f.LastMeal=Clock;f.CheerUntil=Clock+CheerTime;}
         Care(FeedCare);
         return true;
     }
-    public bool Play(){
+    public bool Play(Pet target=null){return TryPlay(target,1);}
+    bool TryPlay(Pet target,int love){
         Day();
-        if(Clock<PlayAt)return false;
-        PlayAt=Clock+PlayCooldown;
         LastPlayPearls=0;
-        if(PlayPearlsToday<DailyPlayPearls){Pearls+=PlayPearl;PlayPearlsToday++;LastPlayPearls=PlayPearl;}
+        if(Fish.Count==0 || Clock<PlayAt || (target!=null && !Fish.Contains(target)))return false;
+        PlayAt=Clock+PlayCooldown;
+        if(PlayPearlsToday<DailyPlayPearls){PlayPearlsToday++;LastPlayPearls=Credit(PlayPearl);}
+        // Credit all affection before a boost can trigger parent selection.
+        if(target!=null){target.Love+=love;Comfort(target);}
         Care(PlayCare);return true;
     }
     public bool PetFish(Pet f) {
         if(f==null || !Fish.Contains(f))return false;
-        f.Love+=1;
-        if(!Play())return false;
-        f.Love+=2;return true;
+        f.Love+=1;Comfort(f);
+        return TryPlay(f,2);
     }
     public bool CanUpgrade { get {return Level<Prices.Length && Full && Pearls>=Prices[Level];} }
     public bool Upgrade(){
@@ -195,22 +182,27 @@ public partial class Garden {
     public bool CanSend(Pet p){return p!=null && Fish.Contains(p) && p.Adult && Adults>2;}
     public bool Send(Pet p){
         if(!CanSend(p))return false;
-        Mail.Insert(0,new Letter{Name=p.Name,Kind=p.Look,Place=Sent%6,Due=Clock+600});
-        Fish.Remove(p);Sent++;Pearls+=8;return true;
+        Depart(p,false);return true;
     }
     public string Next(){
         if(Fish.Count==0)return "去水族小铺挑选第一条小鱼";
-        if(Fish.Count==1)return "再养一条小鱼，长大后就有机会繁殖";
+        if(Fish.Count==1)return "再养一条同种鱼，给宝宝留一个空位";
         if(Full) {
-            if(Level==Prices.Length)return "大海来信  ·  在鱼册送成鱼去旅行，腾出新位置";
+            if(Level==Prices.Length)return Adults>2?"满缸暂停繁育 · 可从档案送成鱼旅行":"满缸暂停繁育 · 有 3 条成鱼后可送行";
             if(CanUpgrade)return "小家住满啦，去换个大鱼缸吧";
             return "小家住满啦  ·  再攒 "+(Prices[Level]-Pearls)+" 颗珍珠就能换缸";
         }
-        if(Adults<2)return "养大两条小鱼，就会迎来鱼宝宝";
-        return "鱼宝宝诞生还需 "+Duration(PairTime-Pair)+"  ·  投喂可以加速";
+        Pet first,second;
+        Candidates(out first,out second);
+        if(second==null)return "缺少同类 · 去小铺再买一条同种鱼";
+        if(EnvironmentScore<Level)return "环境不足 · 去装饰里增加布置种类";
+        if(!second.Adult)return "约 "+Duration(second.Remaining)+" 后有同种成鱼";
+        double speed=PairRate(first,second);
+        return speed>0?"约 "+Duration((PairTime-Pair)/speed)+" 后宝宝出生":"心情低落 · 请喂食或陪伴小鱼";
     }
     public static string Duration(double sec){
-        int n=(int)Math.Ceiling(Math.Max(0,sec));
+        int n=(int)Math.Ceiling(Math.Max(0,sec-TimeTolerance));
+        if(n>=3600)return n/3600+" 小时"+(n%3600==0?"":" "+n%3600/60+" 分"+(n%60==0?"":" "+n%60+" 秒"));
         return n<60?n+" 秒":n/60+" 分 "+(n%60)+" 秒";
     }
     static XmlSerializer xml=new XmlSerializer(typeof(Garden));
@@ -236,6 +228,10 @@ public partial class Garden {
                 g.Fish.Any(f=>f==null || f.Kind<0 || f.Kind>=Styles.Length || !(f.Growth>=0 && f.Growth<=1)) ||
                 !(g.Clock>=0 && g.Clock<double.MaxValue) || g.Saved<0 || g.Saved>DateTime.MaxValue.Ticks)return null;
             if(g.Best==null || g.Best.Length!=4)g.Best=new int[4];
+            // Growth is already fractional. Pair stores elapsed seconds, even
+            // while a full tank is paused, so migrate it once before offline care.
+            if(g.FamilyVersion<2)g.Pair*=LifeTimeScale;
+            g.RestoreEcology();
             if(g.GuideVersion==0){g.Guide=4;g.GuideVersion=1;}
             if(g.Guide<0 || g.Guide>4)g.Guide=4;
             if(g.Tank<0 || g.Tank>3)g.Tank=0;
@@ -248,11 +244,15 @@ public partial class Garden {
             for(int i=0;i<g.Fish.Count;i++){
                 var f=g.Fish[i];
                 if(f.Id<=0)f.Id=i+1;
+                if(f.Generation<1)f.Generation=1;
+                if(f.Children<0)f.Children=0;
+                if(!(f.Love>=0 && f.Love<double.MaxValue))f.Love=0;
                 g.Born=Math.Max(g.Born,f.Id);
                 if(String.IsNullOrEmpty(f.Name))f.Name=Styles[f.Kind];
                 g.Seen|=1<<f.Kind;
                 if(f.Costume<0 || f.Costume>=Styles.Length)f.Costume=-1;
             }
+            if(!(g.Pair>=0 && g.Pair<=g.PairTime))g.Pair=0;
             // Migrate a pending short timer once. An already visible pearl stays put.
             if((!g.RandomPearl && g.BonusAt>g.Clock) || !(g.BonusAt<=g.Clock+600))g.SchedulePearl();
             g.RandomPearl=true;
@@ -269,10 +269,11 @@ public partial class Garden {
                 if(g==null)continue;
                 g.Day();
                 double away=Math.Min(28800,Math.Max(0,(DateTime.UtcNow.Ticks-g.Saved)/10000000.0));
-                int before=g.Pearls,n=g.Born;
+                int before=g.Pearls,n=g.Born,sent=g.Sent;
                 int rareBefore=g.RareCount;g.Advance(away);
                 if(away>=45)msg="欢迎回来！珍珠 +"+(g.Pearls-before)+(g.Born>n?"，新宝宝 +"+(g.Born-n):"");
                 if(g.RareCount>rareBefore)msg="离线时诞生了隐藏款「"+Styles[g.Fish.Last(f=>f.Kind>=Common).Kind]+"」";
+                if(g.Sent>sent)msg+=" · 出海 "+(g.Sent-sent)+" 条";
                 if(file!=path)msg="已从上一次备份恢复小鱼";
                 return g;
             }catch(Exception){}

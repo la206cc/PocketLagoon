@@ -77,7 +77,7 @@ public partial class Pool {
         Assert(Math.Abs(ItemFrame(rock,g.ContentScale).Width-ItemFrame(rock,1).Width*Garden.MaxTankContentScale)<1e-9,"decor at 70 percent");
         Assert(Math.Abs(ItemBox(sand,g.ContentScale).Bottom-361)<.01,"sand stays on the floor");
         Assert(p.Hit(p.FloatAt(0))=="splash0","toy remains clickable after scaling");
-        g.Advance(28800);p.Sync();p.SettleReef();p.Shot("full-scaled-70");
+        GrowTestSchool(g,MatureSchoolSeconds);p.Sync();p.SettleReef();p.Shot("full-scaled-70");
         Assert(g.Full && g.Fish.Count==16,"full tank at 70 percent");
 
         var s=Garden.Start();s.Level=3;s.Guide=4;
@@ -99,7 +99,7 @@ public partial class Pool {
         Assert(h.PlayPearlsToday==5 && h.LastPlayPearls==0 && h.PlayAt>h.Clock,"only five pet rewards a day");
     }
     static void CheckSwimSpread(){
-        var g=TestPair();g.Level=4;g.Advance(28800);
+        var g=TestPair();g.Level=4;GrowTestSchool(g,MatureSchoolSeconds);
         Assert(g.Full && g.Fish.Count==16,"spread tank fixture");
         g.BonusAt=g.Clock+100000;
         var p=new Pool(null,g,"");
@@ -130,7 +130,7 @@ public partial class Pool {
         p.Shot("spread-16");
     }
     static void CheckFeeding(){
-        var g=TestPair();g.Level=4;g.Advance(28800);g.BonusAt=g.Clock+100000;
+        var g=TestPair();g.Level=4;GrowTestSchool(g,MatureSchoolSeconds);g.BonusAt=g.Clock+100000;
         var p=new Pool(null,g,"");
         p.Action("b0");
         for(int i=0;i<90;i++)p.Tick(.05,false);
@@ -152,7 +152,7 @@ public partial class Pool {
             if(k==0)modelBase=(int[])modelPixels.Clone();
             else Assert(!modelPixels.SequenceEqual(modelBase),"3D model shading differs "+k);
         }
-        var g=TestPair();g.Level=4;g.OwnedResidents=g.Residents=63;g.Pearls=600;g.Advance(28800);g.Clean=true;
+        var g=TestPair();g.Level=4;g.OwnedResidents=g.Residents=63;g.Pearls=600;GrowTestSchool(g,MatureSchoolSeconds);g.Clean=true;
         g.PlaceDecor(new Ornament{Kind=0,X=76,Y=254,Size=1});
         g.PlaceDecor(new Ornament{Kind=24,X=432,Y=278,Size=1});
         var p=new Pool(null,g,"");

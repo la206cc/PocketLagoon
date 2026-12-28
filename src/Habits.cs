@@ -17,7 +17,7 @@ public partial class Pool {
     string thought;
     readonly string[] thoughts={"好开心","歇一会","吃饱啦","一起玩","好奇呀","长大啦","去探险","找珍珠"};
     void ResetHabits(){
-        collector=thinking=null;nextThought=t+Rnd(65,125);thought=null;
+        collector=thinking=null;nextThought=t+Rnd(12,28);thought=null;
         hoverToy=-1;Array.Clear(playingUntil,0,playingUntil.Length);
         Array.Clear(greetUntil,0,greetUntil.Length);
     }
@@ -40,19 +40,31 @@ public partial class Pool {
                     var helper=collector;helper.Happy=t+1.5;helper.Mouth=t+.45;
                     helper.Until=t;helper.RestUntil=0;
                     Action("gift");
-                    if(visitor<0)Say(helper.F.Name+" 帮你捡到了珍珠  +3",1.9);
+                    if(visitor<0 && g.Pearls<Garden.PearlLimit)Say(helper.F.Name+" 帮你捡到了珍珠  +1",1.9);
                 }
             }
         }
         if(thinking!=null && (t>=thoughtAt+2.8 || !school.Contains(thinking) || panel!=0))thinking=null;
         if(t<nextThought || panel!=0 || school.Count==0 || t<toastEnd || pending || g.Quiet || hover=="fish")return;
-        // A single tank-wide timer keeps a crowded aquarium as quiet as an empty one.
-        var pick=school[rand.Next(school.Count)];
+        // Prefer fish asking for care. Rotate among them so one hungry fish
+        // cannot crowd out all the other residents' requests.
+        int offset=rand.Next(school.Count);
+        var pick=school[offset];
+        for(int i=0;i<school.Count;i++){
+            var candidate=school[(offset+i)%school.Count];
+            if(g.MoodOf(candidate.F)>=Feeling.Low){pick=candidate;break;}
+        }
+        Feeling mood=g.MoodOf(pick.F);
         int kind=pick==collector?7:t<pick.Happy?0:t<pick.RestUntil?1:
             pick.Ate && t<feedEnd+10?2:t<pick.Interest && pick.Mood!=0?3:
             pick.Drive>1.18?6:pick.F.Adult && pick.F.Generation>1 && rand.Next(4)==0?5:4;
         if(thoughts[kind]==thought)kind=kind==4?6:4;
-        thinking=pick;thoughtAt=t;thought=thoughts[kind];nextThought=t+Rnd(125,245);
+        thinking=pick;thoughtAt=t;
+        thought=mood==Feeling.Neglected?"饿了，陪陪我":mood==Feeling.Hungry?"肚子饿啦":
+            mood==Feeling.Lonely?"想你陪我":mood==Feeling.Low?
+            (pick.F.LastMeal<=pick.F.LastContact?"想吃点东西":"想你啦"):
+            mood==Feeling.Cheerful?(pick.F.LastMeal>=pick.F.LastContact?"吃饱啦":"好开心"):thoughts[kind];
+        nextThought=t+(mood>=Feeling.Low?Rnd(24,44):Rnd(45,85));
     }
     void DrawThought(){
         if(thinking==null || panel!=0 || g.Quiet || hover=="fish" || t<toastEnd)return;
@@ -65,12 +77,20 @@ public partial class Pool {
         Op(Math.Min(age*4,(2.8-age)*2.5));T(x,y);double s=mini?1.19:1;S(s,s);
         double side=y<SwimY(thinking)?1:-1;
         E(-6,side*16,2.4,2.4,"#DAFFFFFF");E(-1,side*13,3,3,"#DAFFFFFF");
-        R(-39,-12,78,25,12.5,"#DDFFFFFF","#EBFFFFFF",1);
-        if(thought==thoughts[1])Txt("z", -25,0,16,"#8371C9");
+        bool sad=g.MoodOf(thinking.F)>=Feeling.Low;
+        double half=Math.Max(39,thought.Length*6.8+19);
+        R(-half,-12,half*2,25,12.5,sad?"#FFF1DF":"#EDFFFFFF","#EBFFFFFF",1);
+        if(sad){
+            double cx=-half+14;
+            E(cx,0,8,8,"#FFCE87");
+            E(cx-3,-2,1,1,"#905135");E(cx+3,-2,1,1,"#905135");
+            L(cx-3,4,cx,2,"#905135",1.4);L(cx,2,cx+3,4,"#905135",1.4);
+        }
+        else if(thought==thoughts[1])Txt("z", -25,0,16,"#8371C9");
         else if(thought==thoughts[0] || thought==thoughts[3])Heart(-24,0,7);
         else if(thought==thoughts[7])Pearl(-24,0,6);
         else Spark(-24,0,8,"#FFAF33");
-        Txt(thought,8,0,13,"#37647B");Pop(3);
+        Txt(thought,9,0,13,sad?"#8D492D":"#37647B");Pop(3);
     }
     void WallpaperMark(){
         // Part of the existing click-through image, never a separate window.
