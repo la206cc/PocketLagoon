@@ -24,8 +24,9 @@ public partial class Pool {
         Assert(sample.panel==6 && sample.toastEnd<=sample.t && sample.Hit(locked)!="look19","no locked rare hint");
         sample.g.Seen|=1L<<19;sample.Shot("album-unlocked");
         Assert(sample.Hit(locked)=="look19","unlocked rare opens preview");
-        sample.Action("list");sample.Action("row0");sample.Action("dress");sample.Action("toggleRare");
-        sample.Action("look18");Assert(sample.selected.Costume==-1 && sample.toastEnd<=sample.t,"locked costume is silent");
+        sample.Action("list");sample.Action("row0");
+        Assert(sample.panel==4,"profile opens from book");
+        sample.Action("dress");Assert(sample.panel==4,"wardrobe action removed");
         var g=TestPair();g.SurpriseSeed=1;g.BirthMisses=3;
         g.Advance(3600);
         var child=g.Fish[2];
@@ -58,12 +59,12 @@ public partial class Pool {
         p.Action("repeatPair");
         Assert(p.panel==BreedingPage && p.choosingParents && p.chosenA==1 && p.chosenB==3 && g.ParentOne==0,"repeat pairing requires confirmation");
         p.Action("mateApply");Assert(g.ParentTwo==3,"repeat pair committed");
-        g.Fish[0].Name="改名";g.Fish[0].Costume=19;
+        g.Fish[0].Name="改名";
         Assert(g.SelectParents(1,3) && g.Send(child) && g.ParentOne==0,"departed parent clears pair");
 
         g.Save(file);copy=Garden.ReadSnapshot(file);
         var history=copy.RecordedPair(rare.Kind);
-        Assert(history.NameA=="橘子" && history.KindA==0 && history.GenB==2 && !copy.CanRepeat(history),"original species and names survive travel and costume");
+        Assert(history.NameA=="橘子" && history.KindA==0 && history.GenB==2 && !copy.CanRepeat(history),"original species and names survive travel");
         Assert(copy.RecordedPair(child.Kind)!=null && !copy.Fish.Any(f=>f.Id==child.Id),"departed child stays in album");
         var h=TestPair(1);h.SurpriseSeed=99;h.Level=4;EquipTestHabitat(h);
         h.Fish[0].Growth=h.Fish[1].Growth=1;
@@ -90,8 +91,8 @@ public partial class Pool {
         q.Action("albumPrev");q.Shot("generation-hints");
         foreach(int k in Garden.EitherPair)h.Seen|=1L<<k;
         q.Shot("generation-album");
-        q.Action("list");q.Action("row0");q.Action("dress");q.Action("toggleRare");q.Action("albumNext");q.Action("look28");
-        Assert(h.Fish[0].Look==28 && h.Fish[0].Kind==0,"offspring costume");
+        q.Action("list");q.Action("row0");q.Action("dress");q.Action("look28");q.Action("original");
+        Assert(q.panel==4 && q.selected!=null && h.Fish[0].Kind==0 && q.selected.Kind==0,"no wardrobe or costume changes");
         Assert(voices.Length==Garden.Styles.Length && voices.Distinct().Count()==voices.Length,"individual lines for all fish");
         h.Clock+=Garden.HungryAfter+1;
         for(int n=0;n<30;n++)Assert(q.FishLine(h.Fish[0],"饿啦")=="饿啦","care messages take priority");

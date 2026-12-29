@@ -17,7 +17,7 @@ public partial class Pool {
             Txt(SingleStockKind>=0?"＋  挑选繁育伙伴":"＋  挑一条小鱼",x+93,194,14,mint);
             return;
         }
-        DrawFish(fish.Look,x+40,193,.43,1,t*4,0,false,false);
+        DrawFish(fish.Kind,x+40,193,.43,1,t*4,0,false,false);
         Txt("›",x+176,194,17,mint);
         Txt(fish.Name,x+71,182,14,ink,true,-1,68);
         Txt(fish.Generation+"代",x+167,182,12,mint,true,1,30);
@@ -100,7 +100,7 @@ public partial class Pool {
         E(260,194,13,13,white);
         if(missing)Txt("＋",260,194,15,mint);else Heart(260,194,8);
         string environment=g.Level==0?"本缸无需布置":"布置 "+score+" 类";
-        string tip=g.Full?g.Next():SingleStockKind>=0?"同种、跨种都能配对。换装不会改变鱼种。":
+        string tip=g.Full?g.Next():SingleStockKind>=0?"同种、跨种都能配对，宝宝都是稀有小鱼。":
             missing?"先挑两条喜欢的小鱼，长大后自动配对":
             poor?"底沙、草或珊瑚、其他摆件、水面玩具各计一类":
             upset?"饿了就投喂，孤单时摸摸它或玩完一局小游戏":

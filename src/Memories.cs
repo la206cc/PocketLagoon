@@ -132,7 +132,7 @@ public partial class Pool {
             double y=98+i*44;
             R(58,y,140,38,12,on?"#D5F6EF":hover==id?"#E6F8F5":"#F3FAF9",on?mint:white,on?1.6:1.1);
             Target(id,58,y,140,38);
-            DrawFish(f.Look,82,y+19,.235,1,t*4,0,false,false);
+            DrawFish(f.Kind,82,y+19,.235,1,t*4,0,false,false);
             Txt(f.Name,99,y+12,13.5,ink,true,-1,92);
             string stage;int cur,next;double prog;BondInfo(f.Love,out stage,out cur,out next,out prog);
             Txt(stage+" · "+(f.Adult?"成鱼":"成长中"),99,y+27,10.5,on?mint:sub,false,-1,92);
@@ -145,7 +145,7 @@ public partial class Pool {
 
         R(206,94,252,154,16,"#F5FDFB/#EDF9F7","#D5EFEA",1.2);
         E(246,143,34,34,"#D6F4F9/#B7EAE8",white,2);
-        DrawFish(current.Look,246,143,.52,1,t*4,0,false,false);
+        DrawFish(current.Kind,246,143,.52,1,t*4,0,false,false);
         Txt(current.Name,294,114,18,ink,true,-1,142);
         Txt((Garden.IsRare(current.Kind)?"稀有 · ":"")+Garden.Styles[current.Kind]+" · 第 "+current.Generation+" 代",294,136,11.5,sub,false,-1,142);
         string bond;int now,goal;double ratio;BondInfo(current.Love,out bond,out now,out goal,out ratio);

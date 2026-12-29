@@ -36,20 +36,20 @@ public partial class Pool {
 
     static void CheckEcology(){
         var mixed=Garden.Start();mixed.Guide=4;
-        mixed.BuyFish(0);mixed.BuyFish(1);mixed.Fish[1].Costume=0;
+        mixed.BuyFish(0);mixed.BuyFish(1);
         mixed.BirthMisses=3;mixed.Advance(3300);
         Pet a,b;mixed.Candidates(out a,out b);
-        Assert(mixed.Born==2 && mixed.Pair>0 && b!=null && a.Kind!=b.Kind,"mixed pair despite same costume");
+        Assert(mixed.Born==2 && mixed.Pair>0 && b!=null && a.Kind!=b.Kind,"mixed pair uses both species");
         var preview=new Pool(null,mixed,"");preview.Action("b2");preview.Action("breeding");preview.Shot("eco-mixed");
         mixed.Advance(1200);
         Assert(Garden.RequiresCross(mixed.Fish[2].Kind) && mixed.NewRares!=0,"mixed pair unlocks rare");
-        var same=TestPair();same.BirthMisses=3;same.Fish[1].Costume=1;same.Advance(4500);
+        var same=TestPair();same.BirthMisses=3;same.Advance(4500);
         Assert(Garden.IsRare(same.Fish[2].Kind) && !Garden.RequiresCross(same.Fish[2].Kind) && same.BirthMisses==3 && same.NewRares!=0,"same parents cannot trigger or spend pity");
         same.Fish[2].Growth=1;same.Fish[0].Love=same.Fish[1].Love=50;
         same.Candidates(out a,out b);
         Assert(a.Kind!=b.Kind,"mixed pair preferred among ready adults");
 
-        var home=TestPair();home.Level=1;home.Fish[0].Costume=3;home.Advance(3600);
+        var home=TestPair();home.Level=1;home.Advance(3600);
         Assert(home.Pair==0 && home.Born==2,"missing habitat pauses breeding");
         var ui=new Pool(null,home,"");ui.Action("b2");ui.Action("breeding");ui.Shot("eco-habitat");
         Assert(ui.Hit(PanelScreen(new Point(350,330)))=="studio","habitat action");
@@ -60,7 +60,7 @@ public partial class Pool {
         home.Advance(450);
         Assert(Math.Abs(home.Pair-495)<1e-7 && home.Born==2,"habitat speed");
         home.Advance(5);
-        Assert(home.Born==3 && home.HasNews && !home.News[0].Departure && home.News[0].Reward==3,"matching originals can breed despite costume");
+        Assert(home.Born==3 && home.HasNews && !home.News[0].Departure && home.News[0].Reward==3,"matching originals can breed");
 
         var sad=TestPair();sad.Level=1;sad.Advance(5400);
         Assert(sad.MoodOf(sad.Fish[0])==Feeling.Low,"low after 90 minutes");

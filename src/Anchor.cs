@@ -39,6 +39,7 @@ public partial class Pool {
         }
     }
     string attachReason="";
+    bool failAttachForTest;
     NativeRect anchor;
     static bool SameDesktopProcess(IntPtr a,IntPtr b){
         uint x,y;GetWindowThreadProcessId(a,out x);GetWindowThreadProcessId(b,out y);return x!=0 && x==y;
@@ -133,25 +134,16 @@ public partial class Pool {
         loginRetries--;
         Rebuild();
     }
-    void Place(){
-        resumeDock=0;
-        if(layer==IntPtr.Zero){
-            if(win.WindowState!=WindowState.Normal)win.WindowState=WindowState.Normal;
-            // Rebuild saves once, after the final desktop mode is known.
-            ClosePanel(false);
-            if(home.HasValue){win.Left=home.Value.X;win.Top=home.Value.Y;home=null;}
-            win.UpdateLayout();
-            var a=PointToScreen(new Point(0,0));var b=PointToScreen(new Point(520,366));
-            anchor=new NativeRect{L=(int)Math.Round(a.X),T=(int)Math.Round(a.Y),R=(int)Math.Round(b.X),B=(int)Math.Round(b.Y)};
-        }
-        Rebuild();
-    }
-    void Rebuild(){
+    // Try to create and verify the desktop surface without changing the
+    // interactive window's mode yet. A transient Explorer failure must not
+    // close the panel or hide an already visible tank.
+    bool TryAttachDesktop(){
         int width=anchor.R-anchor.L,height=anchor.B-anchor.T;
         DropSurface();toastEnd=0;
         ((System.Windows.Controls.Canvas)win.Content).Clip=null;
         var pos=new ScreenPoint{X=anchor.L,Y=anchor.T};
         attachReason="";
+        if(failAttachForTest){attachReason="simulated desktop failure";return false;}
         try{
             if(!LocateDesktop())throw new InvalidOperationException("desktop host unavailable");
             var local=pos;
@@ -162,16 +154,57 @@ public partial class Pool {
                Math.Abs(actual.R-anchor.R)>3 || Math.Abs(actual.B-anchor.B)>3 || !BelowIcons())
                 throw new InvalidOperationException("desktop position or order");
             attachReason=sharedHost?"DefView > aquarium > WorkerW":"icon host > wallpaper host with aquarium";
+            return true;
         }catch(Exception ex){
             var error=ex.GetBaseException();
             var native=error as System.ComponentModel.Win32Exception;
             attachReason=native==null?error.GetType().Name+" "+error.Message:"Win32 "+native.NativeErrorCode;
-            Park();return;
+            DropSurface();
+            return false;
         }
+    }
+    void CommitDesktopAttachment(int width,int height){
         // Let the foreground window settle after hiding the interactive tank.
         desktopWarmUntil=t+1;
         loginRetries=0;parked=false;g.Desktop=1;ResetIcons();Save();
         RecordDock("native "+width+" x "+height+" "+attachReason);
+    }
+    bool Place(bool keepWindowOnFailure=false){
+        resumeDock=0;
+        if(layer==IntPtr.Zero){
+            if(win.WindowState!=WindowState.Normal)win.WindowState=WindowState.Normal;
+            if(home.HasValue){win.Left=home.Value.X;win.Top=home.Value.Y;home=null;}
+            win.UpdateLayout();
+            var a=PointToScreen(new Point(0,0));var b=PointToScreen(new Point(520,366));
+            anchor=new NativeRect{L=(int)Math.Round(a.X),T=(int)Math.Round(a.Y),R=(int)Math.Round(b.X),B=(int)Math.Round(b.Y)};
+        }
+        int width=anchor.R-anchor.L,height=anchor.B-anchor.T;
+        if(!TryAttachDesktop()){
+            if(!keepWindowOnFailure){Park();return false;}
+            parked=false;loginRetries=0;
+            bool wasDocked=g.Desktop!=0;
+            g.Desktop=0;
+            // The player asked to switch from a visible interactive window.
+            // Keep that exact place usable instead of parking it in the tray.
+            if(g.Clean && panel==0)CleanView(false);
+            KeepWindowClear();
+            Say("暂时无法进入互动壁纸模式，窗口已保留，请稍后重试",4);
+            RecordDock("not attached: "+attachReason);
+            UpdateTray();InvalidateVisual();
+            if(wasDocked)Save();
+            return false;
+        }
+        CommitDesktopAttachment(width,height);
+        // The desktop surface is verified. Only now may the settings panel and
+        // interactive window be removed from view.
+        ClosePanel(false);
+        if(win.IsVisible)win.Hide();
+        return true;
+    }
+    void Rebuild(){
+        int width=anchor.R-anchor.L,height=anchor.B-anchor.T;
+        if(!TryAttachDesktop()){Park();return;}
+        CommitDesktopAttachment(width,height);
         if(win.IsVisible)win.Hide();
     }
     void Park(){

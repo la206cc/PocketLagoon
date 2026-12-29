@@ -111,7 +111,7 @@ public partial class Pool {
     }
 
     void ChooseFishBout(Swimmer s){
-        var p=ProfileOf(s.F.Look);
+        var p=ProfileOf(s.F.Kind);
         int previous=s.Bout;
         s.LastBout=previous;s.PlantStop=false;s.RestAfter=0;
         double explore=p.Explore;
@@ -132,7 +132,7 @@ public partial class Pool {
         else s.Drive=mode==2?Rnd(.95,1.22):Rnd(.70,1.25);
         PickFishBoutTarget(s,mode,p);
         double travel=Distance(s.X,s.Y,new Point(s.Tx,s.Ty));
-        double speed=38*Tempo(s.F.Look)*Math.Max(.68,s.Drive)*1.15;
+        double speed=38*Tempo(s.F.Kind)*Math.Max(.68,s.Drive)*1.15;
         double timeout;
         if(mode==3)timeout=Clamp(travel/34,1.5,5.5)+Rnd(.8,1.9);
         else timeout=Clamp(travel/speed,2.4,11.5)+Rnd(1.1,2.9);

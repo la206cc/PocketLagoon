@@ -87,7 +87,7 @@ public partial class Pool {
             E(cx-3,-2,1,1,"#905135");E(cx+3,-2,1,1,"#905135");
             L(cx-3,4,cx,2,"#905135",1.4);L(cx,2,cx+3,4,"#905135",1.4);
         }
-        else DrawFish(thinking.F.Look,-half+16,0,.205,1,1,0,false,false);
+        else DrawFish(thinking.F.Kind,-half+16,0,.205,1,1,0,false,false);
         Txt(thought,9,0,13,sad?"#8D492D":"#37647B");Pop(3);
     }
     void WallpaperMark(){

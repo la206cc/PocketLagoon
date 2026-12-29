@@ -82,7 +82,7 @@ public partial class Pool {
         Assert(saved.ReefPosition(1)==new Point(362,219),"shell location on rejoin");
         for(int i=0;i<4;i++){g.Tank=i;g.PlaceShell(-100,900);Assert(Geo(tanks[i]).FillContains(p.ReefPosition(1)),"shell clamp");}
         var small=TestPair();small.BuyFish(0);small.Clean=true;
-        for(int i=0;i<3;i++){small.Fish[i].Growth=i*.5;small.Fish[i].Costume=0;}
+        for(int i=0;i<3;i++)small.Fish[i].Growth=i*.5;
         var stages=new Pool(null,small,"");
         for(int i=0;i<3;i++){
             var s=stages.school[i];s.X=100+i*139;s.Y=186;s.Depth=0;s.Turn=1.3;s.Phase=1;

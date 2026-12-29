@@ -120,7 +120,6 @@ public partial class Pool {
         toastEnd=0;hit.Clear();InvalidateVisual();
     }
     void Album(){
-        bool change=selected!=null;
         Btn("baseTab","初代",211,45,92,31,albumTab==0);
         Btn("toggleRare","稀有",312,45,96,31,hiddenPage);
         if(g.NewRares!=0)Badge(403,49);
@@ -128,10 +127,10 @@ public partial class Pool {
         int pages=(kinds.Length+5)/6;
         for(int i=0;i<6 && albumPage*6+i<kinds.Length;i++){
             int k=kinds[albumPage*6+i];
-            bool known=g.Available(k),wearing=change && selected.Look==k;
+            bool known=g.Available(k);
             int x=68+i%3*131,y=96+i/3*98;
             string id="look"+k;
-            R(x,y,122,91,15,!known?"#EAF1F7":hover==id?"#D6F8EE":hiddenPage?"#FFF2D7":"#DEF7F2",wearing?mint:white,1.6);
+            R(x,y,122,91,15,!known?"#EAF1F7":hover==id?"#D6F8EE":hiddenPage?"#FFF2D7":"#DEF7F2",white,1.6);
             if(!known){
                 DrawFish(k,x+66,y+45,hiddenPage?.62:.55,1,1,0,false,false,true);
                 continue;
@@ -153,7 +152,7 @@ public partial class Pool {
                 if(unread>=0)Badge(unread/6<albumPage?212:312,311);
             }
         }
-        Btn(change?"original":"list",change?"换回原样":"返回鱼册",331,307,119,35,true);
+        Btn("list","返回鱼册",331,307,119,35,true);
     }
     bool ExtraAction(string k){
         if(k=="memory"){
@@ -172,19 +171,14 @@ public partial class Pool {
             if(next>=0 && next*6<AlbumKinds.Length)ShowCollection(albumTab,AlbumKinds[next*6]);
             return true;
         }
-        if(k=="dress"){
-            int look=selected.Look;
-            ShowCollection(Garden.IsRare(look)?1:0,look);Open(6);return true;
-        }
-        if(k=="original"){selected.Costume=-1;Detail(selected);return true;}
         if(k=="games"){g.Day();Open(9);return true;}
         if(k=="again"){StartGame(game);return true;}
         if(k.StartsWith("play")){StartGame(int.Parse(k.Substring(4)));return true;}
         if(k.StartsWith("look")){
+            if(panel!=6)return true;
             int j=int.Parse(k.Substring(4));
             if(!g.Available(j))return true;
-            if(selected==null){previewKind=j;orbit=.83;tilt=.075;spin=true;Open(13);}
-            else{selected.Costume=j;Detail(selected);}
+            previewKind=j;orbit=.83;tilt=.075;spin=true;Open(13);
             return true;
         }
         return false;

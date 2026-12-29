@@ -47,11 +47,13 @@ public partial class Pool {
             Assert(g.RareCount==i+1,"mixed births prioritize undiscovered rare fish");
         }
         p.Action("b2");p.Action("album");p.Shot("hidden");
-        p.ClosePanel();p.Action("b2");p.Action("row0");p.Action("dress");p.Action("toggleRare");p.Action("look23");
-        Assert(g.Fish[0].Kind==0 && g.Fish[0].Look==23,"rare costume");
+        p.ClosePanel();p.Action("b2");p.Action("row0");p.Shot("profile-no-wardrobe");
+        Assert(p.Hit(PanelScreen(new Point(352,61)))!="dress","wardrobe removed");
+        p.Action("dress");Assert(p.panel==4 && g.Fish[0].Kind==0,"wardrobe cannot alter species");
+        p.ClosePanel();
         string path=Path.GetFullPath("check/rare.xml");string note;
         g.ShellMisses=5;g.Save(path);var loaded=Garden.Load(path,out note);
-        Assert(loaded.ShellMisses==5 && loaded.RareCount==6 && loaded.Fish[0].Look==23 && loaded.SurpriseSeed==g.SurpriseSeed,"rare persistence");
+        Assert(loaded.ShellMisses==5 && loaded.RareCount==6 && loaded.SurpriseSeed==g.SurpriseSeed,"rare persistence");
         for(int n=0;n<40;n++){
             var h=TestPair(1);h.SurpriseSeed=n*160001;
             h.Level=4;GrowTestSchool(h,MatureSchoolSeconds);
@@ -69,7 +71,7 @@ public partial class Pool {
         var v=TestPair();v.Level=2;GrowTestSchool(v,28800);v.Fish.RemoveRange(6,2);
         var hq=new Pool(null,v,"");hq.g.Clean=true;
         for(int i=0;i<6;i++){
-            var fish=hq.school[i];fish.F.Costume=18+i;fish.Size=.95;
+            var fish=hq.school[i];fish.F.Kind=18+i;fish.Size=.95;
             fish.X=113+i%3*146;fish.Y=134+116*(i/3);fish.Turn=i%3==2?-.94:.94;
             fish.Phase=1;fish.Depth=10;fish.Roll=i==5?-.4:.04;
         }
@@ -283,7 +285,6 @@ public partial class Pool {
         }
         p.Action("decor");p.Action("sea2");Assert(g.Habitat==0,"locked");
         g.Pearls=120;p.Action("sea1");p.Action("buyLook");p.Action("tank1");p.Action("buyLook");p.Shot("world");p.ClosePanel();
-        g.Fish[0].Costume=13;g.Fish[1].Costume=11;
         p.Shot("sakura");p.Daily(1);p.Daily(2);
         for(int i=0;i<4;i++){
             p.StartGame(i);
@@ -308,22 +309,25 @@ public partial class Pool {
         Assert(g.Games==4 && g.Stars==12 && g.Marks==7 && !g.Wish(2),"daily reward once and daily game cap");
         p.Action("games");p.Action("decor");p.Action("tank2");p.Action("buyLook");p.Action("sea3");p.Action("buyLook");p.ClosePanel();p.Shot("lotus");
         g.Stars=45;p.Action("decor");p.Action("tank3");p.Action("buyLook");p.Action("sea4");p.Action("buyLook");p.ClosePanel();p.Shot("ship");
-        p.Action("b2");p.Action("row0");p.Action("dress");p.Action("look17");
-        Assert(g.Fish[0].Look==17 && g.Fish[0].Kind==0,"new look");
+        p.Action("b2");p.Action("row0");p.Shot("profile-native");
+        Assert(p.Hit(PanelScreen(new Point(352,61)))!="dress","no wardrobe entry in profile");
+        p.Action("dress");p.Action("original");p.Action("look17");
+        Assert(g.Fish[0].Kind==0 && p.panel==4,"profile stays native");
         p.ClosePanel();g.Habitat=2;g.Level=2;GrowTestSchool(g,28800);p.Sync();
         p.Shot("night");p.Open(6);p.Shot("collection");p.ClosePanel();
         string file=Path.GetFullPath("check/save2.xml");g.Save(file);string msg;
         var restored=Garden.Load(file,out msg);
-        Assert(restored.Habitat==2 && restored.Tank==3 && restored.Stars==45 && restored.Best.SequenceEqual(g.Best) && restored.Locked && restored.Fish[0].Look==17,"v2 persistence");
+        Assert(restored.Habitat==2 && restored.Tank==3 && restored.Stars==45 && restored.Best.SequenceEqual(g.Best) && restored.Locked && restored.Fish[0].Kind==0,"v2 persistence");
         var legacy=Path.GetFullPath("check/legacy.xml");
-        File.WriteAllText(legacy,"<Garden><Fish><Pet><Id>1</Id><Kind>0</Kind><Name>A</Name></Pet><Pet><Id>2</Id><Kind>1</Kind><Name>B</Name></Pet></Fish><Born>2</Born><Pearls>46</Pearls><Saved>"+DateTime.UtcNow.Ticks+"</Saved></Garden>");
+        File.WriteAllText(legacy,"<Garden><Fish><Pet><Id>1</Id><Kind>0</Kind><Name>A</Name><Costume>17</Costume></Pet><Pet><Id>2</Id><Kind>1</Kind><Name>B</Name></Pet></Fish><Born>2</Born><Pearls>46</Pearls><Saved>"+DateTime.UtcNow.Ticks+"</Saved></Garden>");
         var migrated=Garden.Load(legacy,out msg);
-        Assert(migrated.Fish[1].Look==1 && migrated.Pearls==46 && migrated.Best.Length==4,"legacy");
+        Assert(migrated.Fish[0].Kind==0 && migrated.Fish[1].Kind==1 && migrated.Pearls==46 && migrated.Best.Length==4,"legacy costume ignored");
+        migrated.Save(legacy);
+        Assert(!File.ReadAllText(legacy).Contains("Costume"),"removed costume is not saved again");
         Assert(migrated.OwnToy(0) && migrated.Floats.Single()==0,"keep legacy duck");
         for(int i=0;i<p.school.Count;i++){
             var s=p.school[i];s.X=new[]{130,251,370,185,294,95,390,261}[i];
             s.Y=new[]{121,95,137,191,176,209,227,233}[i];
-            s.F.Costume=new[]{17,14,13,10,11,12,15,16}[i];
             s.Turn=i%2==0?1:-1;s.Size=.67;
         }
         p.fx.Clear();g.BonusAt=g.Clock+30;

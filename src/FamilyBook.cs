@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-// Birth-time snapshots, never resolved by nickname or costume.
+// Birth-time snapshots, never resolved by nickname.
 public class BirthRecord {
     public int Kind,Generation,IdA,IdB,KindA=-1,KindB=-1,GenA,GenB;
     public string NameA,NameB;

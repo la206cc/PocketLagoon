@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 public partial class Pool {
     void SwimPose(Swimmer s,double dt,bool greet,bool chase){
-        int k=s.F.Look;
+        int k=s.F.Kind;
         double show=k>=32?ShowAge(s):-1;
         bool front=!chase && show>=0 && (k==32 || k==33 || k==35 || k==39);
         double dest=front?76:greet?64:chase?40:s.DepthGoal;
@@ -63,7 +63,7 @@ public partial class Pool {
         s.Roll+=(roll-s.Roll)*(1-Math.Exp(-dt*6.7));
     }
     double SwimY(Swimmer s){
-        return s.Y+(s.F.Look==50?0:Sin(s.Phase*.47+s.F.Id)*2.75)+(s.F.Look>=40?s.Scale*Lift3(s.F.Look,ShowAge(s)):0)-(t<s.Dance?17*Sin((s.Dance-t)*Math.PI/1.1):0);
+        return s.Y+(s.F.Kind==50?0:Sin(s.Phase*.47+s.F.Id)*2.75)+(s.F.Kind>=40?s.Scale*Lift3(s.F.Kind,ShowAge(s)):0)-(t<s.Dance?17*Sin((s.Dance-t)*Math.PI/1.1):0);
     }
     int visitor=-1;
     double visitStart,visitHappy,visitDir;
@@ -138,13 +138,13 @@ public partial class Pool {
         for(int i=0;i<school.Count;i++){
             var s=school[i];
             tankMesh.PickId=(sbyte)(i+1);
-            double y=SwimY(s),size=s.Scale*(s.F.Look==48?2.5:1);
+            double y=SwimY(s),size=s.Scale*(s.F.Kind==48?2.5:1);
             double lid=t<s.BlinkEnd?Sin(Math.PI*(t-s.BlinkStart)/(s.BlinkEnd-s.BlinkStart)):0;
-            if(s.F.Look==27 && s.Figure>.65 && t>=s.Happy)lid=1;
-            if(s.F.Look==34 && ShowAge(s)>=0 && t>=feedEnd)lid=1;
-            if(s.F.Look==39 && ShowAge(s)>=0 && ShowAge(s)<.18)lid=Sin(ShowAge(s)*Math.PI/.18);
-            tankMesh.QueueFish(s.F.Look,s.X,y-SchoolTop,s.Depth,size,s.Turn+(.026+.075*s.Stroke)*Sin(s.Phase),s.Pitch,s.Roll,
-                s.Phase,t<s.Happy,t<s.Mouth,s.Stroke,s.Bank,lid,s.F.Look==49?TwinTurn(ShowAge(s)):s.Expression);
+            if(s.F.Kind==27 && s.Figure>.65 && t>=s.Happy)lid=1;
+            if(s.F.Kind==34 && ShowAge(s)>=0 && t>=feedEnd)lid=1;
+            if(s.F.Kind==39 && ShowAge(s)>=0 && ShowAge(s)<.18)lid=Sin(ShowAge(s)*Math.PI/.18);
+            tankMesh.QueueFish(s.F.Kind,s.X,y-SchoolTop,s.Depth,size,s.Turn+(.026+.075*s.Stroke)*Sin(s.Phase),s.Pitch,s.Roll,
+                s.Phase,t<s.Happy,t<s.Mouth,s.Stroke,s.Bank,lid,s.F.Kind==49?TwinTurn(ShowAge(s)):s.Expression);
         }
         DrawVisitor();
         DrawReef(); // Translucent bell samples the already depth-tested school.
@@ -152,7 +152,7 @@ public partial class Pool {
         d.DrawImage(schoolFrame,view);
         foreach(var s in school){
             DrawRipples(s);DrawSecondShow(s);
-            if(!Garden.IsRare(s.F.Look))continue;
+            if(!Garden.IsRare(s.F.Kind))continue;
             double u=(t*.36+s.F.Id*.618)%1;
             if(u<.36)Spark(s.X-28*s.Scale*Sin(s.Turn),SwimY(s)-(25+35*u)*s.Scale,6*Sin(u*Math.PI/.36)*s.Scale,"#FFFAAD");
         }
@@ -201,7 +201,7 @@ public partial class Pool {
     void InspectFish(){
         if(inspector==null)inspector=new FishRenderer(394,214,2);
         inspector.SetLighting(LightingRigs.For(g.Light));
-        int k=selected==null?previewKind:selected.Look;
+        int k=selected==null?previewKind:selected.Kind;
         Rect box=new Rect(63,91,394,214);
         d.PushClip(new RectangleGeometry(box,19,19));
         d.DrawImage(WaterScene(g.Habitat,g.Light),new Rect(63,78,394,246));

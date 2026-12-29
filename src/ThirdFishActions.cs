@@ -3,7 +3,7 @@ using System.Windows;
 
 public partial class Pool {
     void WaveGoodbye(){
-        foreach(var fish in school)if(fish.F.Look==51)BeginShow(fish);
+        foreach(var fish in school)if(fish.F.Kind==51)BeginShow(fish);
     }
     // Keep the same two customers in line even as their distance to the shrimp changes.
     Swimmer firstCustomer,nextCustomer;
@@ -30,7 +30,7 @@ public partial class Pool {
         x=station.X+(station.X<260?gap:-gap);y=station.Y-12;pace=80;
     }
     bool ThirdCue(Swimmer s,bool close){
-        int k=s.F.Look;
+        int k=s.F.Kind;
         if(k==40)return close && t-moveTime>.78;
         if(k==41)return NightWater;
         if(k==43 || k==48)return close;
@@ -76,13 +76,13 @@ public partial class Pool {
     }
     void ThirdMotion(Swimmer s,double age,ref double x,ref double y,ref double pace){
         if(!s.Marked){s.Marked=true;s.MarkX=s.X;s.MarkY=s.Y;}
-        int k=s.F.Look;
+        int k=s.F.Kind;
         switch(k){
             case 40:y=120;pace=age<.37?55:3;break;
             case 41:
                 x=s.MarkX<260?431:89;y=265;pace=70;
                 foreach(var other in school){
-                    if(other==s || t>=other.RestUntil && !(other.F.Look==34 && ShowAge(other)>=0))continue;
+                    if(other==s || t>=other.RestUntil && !(other.F.Kind==34 && ShowAge(other)>=0))continue;
                     if(Distance(s.X,s.Y,new Point(other.X,other.Y))<100){x=s.X;y=s.Y;pace=0;s.Expression=0;break;}
                 }
                 break;

@@ -156,7 +156,7 @@ public partial class Pool {
         Assert(p.Hit(PanelScreen(new Point(348,60)))=="pickPreview","select from shop preview");
         p.Action("pickPreview");p.Shot("guide-confirm");
         Assert(p.panel==FishShop && p.offer==15 && p.stockPage==2 && g.Pearls==90,"preview locates item without spending");
-        p.Action("payOffer");g.Fish[0].Costume=1;
+        p.Action("payOffer");
         int balance=g.Pearls;
         g.GuideTasks=Garden.GuideCore;
         p.Action("guideMatch");p.Shot("guide-cross-kind");
@@ -227,8 +227,8 @@ public partial class Pool {
 
         var g=Garden.Start();g.Guide=4;g.BuyFish(0);g.BuyFish(1);g.Pearls=6;
         g.Fish[0].Growth=1;g.Fish[0].Love=9;g.Fish[1].Love=4;
-        g.Mail.Add(new Letter{Name=g.Fish[0].Name,Kind=g.Fish[0].Look,Place=2,Due=g.Clock-10,Read=false});
-        g.Mail.Add(new Letter{Name=g.Fish[1].Name,Kind=g.Fish[1].Look,Place=0,Due=g.Clock+600,Read=false});
+        g.Mail.Add(new Letter{Name=g.Fish[0].Name,Kind=g.Fish[0].Kind,Place=2,Due=g.Clock-10,Read=false});
+        g.Mail.Add(new Letter{Name=g.Fish[1].Name,Kind=g.Fish[1].Kind,Place=0,Due=g.Clock+600,Read=false});
         p=new Pool(null,g,"");
         p.Action("memory");Assert(p.panel==MemoryPage,"memory opens with fish");
         Assert(p.memoryTab==1 && g.HasMail,"badge goes straight to unread cards without opening");
@@ -237,6 +237,9 @@ public partial class Pool {
         p.Action("memoryFish1");Assert(p.memoryFish==g.Fish[1],"memory selects fish");
         p.Shot("memory-relations-2");
         p.Action("memoryProfile");Assert(p.panel==4 && p.selected==g.Fish[1],"memory opens profile");
+        p.Shot("memory-profile");
+        Assert(p.Hit(PanelScreen(new Point(352,61)))!="dress","no wardrobe button in memory profile");
+        p.Action("dress");Assert(p.panel==4 && p.selected==g.Fish[1],"removed wardrobe action is ignored");
         p.BackKey();Assert(p.panel==MemoryPage && p.memoryFish==g.Fish[1],"memory keeps selection after profile");
         p.Action("memoryFish1");p.Action("memoryFishNext");
         p.Action("memoryTab1");p.Shot("memory-letters");
@@ -249,6 +252,14 @@ public partial class Pool {
         Assert(p.memoryMailPage==0,"single letter page stays put");
         p.Action("memoryTab0");Assert(p.memoryTab==0 && p.memoryLetter==-1,"memory tabs reset detail");
         p.BackKey();Assert(p.panel==0,"memory closes");
+
+        p=new Pool(null,g,"");
+        p.Action("memory");p.Action("memoryTab0");p.Action("memoryFish1");p.Action("memoryProfile");
+        p.Action("b2");p.Action("row0");
+        p.Shot("book-profile");
+        Assert(p.panel==4,"fish book opens profile");
+        Assert(p.Hit(PanelScreen(new Point(352,61)))!="dress","no wardrobe button in fish book profile");
+        p.Action("original");Assert(p.panel==4 && p.selected==g.Fish[0],"removed restore action is ignored");
     }
     static void CheckScale(){
         var g=TestPair();g.Level=4;g.Pearls=500;

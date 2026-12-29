@@ -141,7 +141,7 @@ public partial class Pool {
     double cleanUntil;
     int offer=-1,stockPage,partnerPage;
     bool choosingMate;
-    // Compare the original species, including when the resident wears a costume.
+    // Compare the species of the only fish in the tank.
     int SingleStockKind {
         get{return g.Fish.Count==1?g.Fish[0].Kind:-1;}
     }

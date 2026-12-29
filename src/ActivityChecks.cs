@@ -178,10 +178,10 @@ public partial class Pool {
         }
         Assert(plantRest,"some fish rest beside real plants");
         Assert(explored.Sum()>=2,"multiple fish make distant excursions");
-        // Every look can choose targets only inside its own water layer.
-        var probe=p.school[0];int saved=probe.F.Costume;
+        // Every species can choose targets only inside its own water layer.
+        var probe=p.school[0];int saved=probe.F.Kind;
         for(int look=0;look<Garden.Styles.Length;look++){
-            probe.F.Costume=look;
+            probe.F.Kind=look;
             var profile=ProfileOf(look);
             for(int n=0;n<80;n++){
                 probe.X=p.Rnd(90,430);probe.Y=p.Rnd(profile.MinY,profile.MaxY);
@@ -192,7 +192,7 @@ public partial class Pool {
                     "fish target layer "+Garden.Styles[look]);
             }
         }
-        probe.F.Costume=saved;
+        probe.F.Kind=saved;
         File.AppendAllText(Path.GetFullPath("check/activities.txt"),
             "\nfish plant-rest samples="+restSamples+" explore samples="+exploreSamples+
             " fish-exploring="+explored.Sum());

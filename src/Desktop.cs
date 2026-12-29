@@ -118,7 +118,7 @@ public partial class Pool {
         var book=menu.Items.Add("我的小鱼",null,delegate{page=0;TemporaryPanel(2);});
         menu.Items.Add("水族小铺",null,delegate{TemporaryPanel(FishShop);});
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("互动壁纸模式 / 重试",null,delegate{Place();});
+        menu.Items.Add("互动壁纸模式 / 重试",null,delegate{Place(win.IsVisible && !parked);});
         var space=menu.Items.Add("找空位",null,delegate{FindClearSpot();});
         var sense=new Forms.ToolStripMenuItem("鼠标靠近互动");
         sense.Click+=delegate{g.IgnorePointer=!g.IgnorePointer;Save();};
@@ -363,7 +363,11 @@ public partial class Pool {
         if(g.Guide==0){NoteActivity();return false;}
         double elapsed=t-lastActivity;
         if(elapsed>=WallpaperAfterMinutes*60){
-            Place();return true;
+            if(Place(true))return true;
+            // Explorer may be restarted or busy. Keep the interactive window and
+            // wait for a fresh idle period instead of hiding or retrying every frame.
+            lastActivity=t;
+            return false;
         }
         if(!g.Clean && elapsed>=HideAfterMinutes*60){
             // Keep the original inactivity deadline and the current window position.
@@ -380,7 +384,7 @@ public partial class Pool {
             case "desktop":Open(12);break;
             case "lock":g.Locked=!g.Locked;Save();break;
             case "hideui":CleanView(true);break;
-            case "below":Place();break;
+            case "below":Place(true);break;
 
             default:return false;
         }

@@ -204,6 +204,30 @@ public partial class Pool {
                         p.KeepWindowClear();
                         Assert(canvas.Clip!=null || p.home.HasValue,"window avoids icon");
                     }
+                    p.Action("min");
+                    Assert(w.WindowState==WindowState.Minimized && w.IsVisible,"minimize keeps the tank available");
+                    p.Restore();w.UpdateLayout();
+                    Assert(w.WindowState==WindowState.Normal && w.IsVisible && p.layer==IntPtr.Zero &&
+                        state.Desktop==0,"minimize restore stays interactive");
+                    File.AppendAllText(path,"minimize and tray restore verified\n");
+                    p.Open(12);w.UpdateLayout();p.shelfWindow.UpdateLayout();
+                    Assert(p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(260,114))))=="below","wallpaper button target");
+                    p.failAttachForTest=true;p.Action("below");w.UpdateLayout();
+                    Assert(p.layer==IntPtr.Zero && w.IsVisible && p.panel==12 && p.shelfWindow!=null &&
+                        !p.parked && state.Desktop==0 && p.toast.Contains("窗口已保留"),
+                        "failed wallpaper switch does not collapse the visible window");
+                    File.AppendAllText(path,"failed wallpaper switch stays interactive\n");
+                    p.failAttachForTest=false;p.Action("below");w.UpdateLayout();
+                    Assert(p.layer!=IntPtr.Zero && p.BelowIcons() && p.panel==0 && p.shelfWindow==null &&
+                        !p.parked && state.Desktop==1 && !w.IsVisible,"wallpaper switch after clearing failure");
+                    p.Restore();w.UpdateLayout();
+                    Assert(p.layer==IntPtr.Zero && w.IsVisible && state.Desktop==0,"restore after mode switch test");
+                    p.lastActivity=p.t-601;state.Clean=true;p.failAttachForTest=true;
+                    Assert(!p.UpdateIdleMode(),"failed idle wallpaper switch");
+                    Assert(p.layer==IntPtr.Zero && w.IsVisible && !p.parked && !state.Clean &&
+                        p.lastActivity==p.t,"idle wallpaper failure keeps controls and window");
+                    p.failAttachForTest=false;
+                    File.AppendAllText(path,"idle wallpaper failure keeps window\n");
                     File.AppendAllText(path,"PASS\n");timer.Stop();w.Close();return;
                 }
                 step++;

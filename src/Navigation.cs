@@ -150,7 +150,6 @@ public partial class Pool {
         GrowTestSchool(g,28800);p.Sync();
         p.Action("b2");p.Action("next");p.Action("row0");var pet=p.selected;
         Assert(pet!=null && p.page==1,"second page");
-        p.Action("dress");p.BackKey();Assert(p.panel==4 && p.selected==pet,"wardrobe return");
         p.Action("inspect");p.Action("outside");p.Shot("profile");
         Assert(p.panel==4 && p.selected==pet && p.Hit(PanelScreen(new Point(73,61)))=="back","3d return");
         p.BackKey();Assert(p.panel==2 && p.page==1,"book keeps page");

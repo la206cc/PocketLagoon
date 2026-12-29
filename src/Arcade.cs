@@ -242,11 +242,11 @@ public partial class Pool {
             E(gateX,gateY,16,37,null,"#FFFABA",7);E(gateX,gateY,17,38,null,"#FFB744",3);
             Spark(gateX,gateY-36,9,white);
             L(140,115,140,288,"#55FFFFFF",2);
-            DrawFish(g.Fish.Count>0?g.Fish[0].Look:0,140,hero,.56,1,elapsed*7,0,elapsed-lastHit<.5&&mark==1,false);
+            DrawFish(g.Fish.Count>0?g.Fish[0].Kind:0,140,hero,.56,1,elapsed*7,0,elapsed-lastHit<.5&&mark==1,false);
         }else{
             if(!paused)GameTarget("strike",65,92,390,220);
-            DrawFish(g.Fish.Count>0?g.Fish[0].Look:0,178,160,.72,1,elapsed*5,0,false,false);
-            DrawFish(g.Fish.Count>1?g.Fish[1].Look:1,342,160,.72,-1,elapsed*5,0,false,false);
+            DrawFish(g.Fish.Count>0?g.Fish[0].Kind:0,178,160,.72,1,elapsed*5,0,false,false);
+            DrawFish(g.Fish.Count>1?g.Fish[1].Kind:1,342,160,.72,-1,elapsed*5,0,false,false);
             Heart(260,157,20+Sin(elapsed*3.2)*3);
             R(92,215,336,31,15,"#99557A99",white,1.5);
             R(center-BeatHalf,216,BeatHalf*2,29,12,"#36E59F",white,1.5);

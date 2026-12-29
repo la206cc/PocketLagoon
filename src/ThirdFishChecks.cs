@@ -141,11 +141,11 @@ public partial class Pool {
         Assert(p.firstCustomer!=null && p.nextCustomer!=null && p.firstCustomer!=p.nextCustomer,"shrimp queue");
         p.Shot("third-full");
         p.WaveGoodbye();
-        Assert(p.ShowAge(p.school.First(s=>s.F.Look==51))>=0,"send-off");
-        var nessie=p.school.Single(s=>s.F.Look==40);
+        Assert(p.ShowAge(p.school.First(s=>s.F.Kind==51))>=0,"send-off");
+        var nessie=p.school.Single(s=>s.F.Kind==40);
         p.moveTime=p.t-.1;Assert(!p.ThirdCue(nessie,true),"moving pointer hides Nessie");
         p.moveTime=p.t-1;Assert(p.ThirdCue(nessie,true),"still pointer reveals Nessie");
-        var guard=p.school.Single(s=>s.F.Look==41);
+        var guard=p.school.Single(s=>s.F.Kind==41);
         p.g.Light=1;Assert(p.ThirdCue(guard,false),"night patrol");
         nessie.RestUntil=p.t+4;nessie.X=guard.X;nessie.Y=guard.Y;
         double x=0,y=0,speed=70;p.ThirdMotion(guard,.4,ref x,ref y,ref speed);

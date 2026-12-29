@@ -53,7 +53,7 @@ public partial class Garden {
         if(News.Count>NewsLimit)News.RemoveAt(NewsLimit);
     }
     void Depart(Pet fish,bool automatic){
-        Mail.Insert(0,new Letter{Name=fish.Name,Kind=fish.Look,Place=Sent%6,Due=Clock+600});
+        Mail.Insert(0,new Letter{Name=fish.Name,Kind=fish.Kind,Place=Sent%6,Due=Clock+600});
         if(fish.Id==ParentOne || fish.Id==ParentTwo)ClearParents();
         Fish.Remove(fish);Sent++;
         if(automatic)NextDeparture=Clock+DepartureGap;
@@ -101,7 +101,7 @@ public partial class Garden {
         return 1+.1*score+a+b;
     }
     // A ready pair outranks an unhappy pair, which outranks a future pair.
-    // Prefer mixed original species among equally ready pairs. Ignore costumes.
+    // Prefer mixed original species among equally ready pairs.
     public void Candidates(out Pet first,out Pet second){
         first=second=null;
         if(ChosenParents(out first,out second))return;

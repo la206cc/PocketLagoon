@@ -31,20 +31,20 @@ public partial class Pool {
     double previewEnd;
     void BeginShow(Swimmer s){
         s.ShowUntil=t+ShowTime;
-        s.ShowLook=s.F.Look;
+        s.ShowLook=s.F.Kind;
         s.Marked=false;
     }
     double ShowAge(Swimmer s){
-        return s.ShowLook==s.F.Look && s.ShowUntil>t?Math.Max(0,1-(s.ShowUntil-t)/ShowTime):-1;
+        return s.ShowLook==s.F.Kind && s.ShowUntil>t?Math.Max(0,1-(s.ShowUntil-t)/ShowTime):-1;
     }
     void PetShow(Swimmer s){
-        int k=s.F.Look;
+        int k=s.F.Kind;
         if(k<32 || k==33 || (s.ShowLook==k && s.ShowUntil>t))return;
         BeginShow(s);
         if(k==38 && !s.F.TearGift){s.F.TearGift=true;SaveSoon();}
     }
     void SecondMotion(Swimmer s,bool busy,double dt,ref double x,ref double y,ref double speed){
-        int k=s.F.Look;
+        int k=s.F.Kind;
         if(k<32)return;
         bool calm=!busy && t>=feedEnd && panel==0;
         bool close=nearby && !g.IgnorePointer && Distance(s.X,s.Y,finger)<115;
@@ -164,7 +164,7 @@ public partial class Pool {
         Pop(2);
     }
     void DrawSecondShow(Swimmer s){
-        int k=s.F.Look;
+        int k=s.F.Kind;
         if(k<32)return;
         bool stamp=k==32 && s.Marked;
         ShowEffect(k,ShowAge(s),stamp?s.MarkX:s.X,stamp?s.MarkY:SwimY(s),s.Scale,s.Turn,s.Pitch,s.Expression);

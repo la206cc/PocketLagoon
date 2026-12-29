@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Threading;
 using System.Linq;
-[assembly: System.Reflection.AssemblyFileVersion("3.41.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.42.2.0")]
 [assembly: System.Reflection.AssemblyTitle("泡泡小缸")]
 
 public partial class Pool {
@@ -197,7 +197,7 @@ public partial class Pool {
                 Assert(p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(150,196))))=="parent1","breeding window card");
                 p.BackKey();p.Action("row0");p.PopupShot("name-card");p.Action("inspect");p.PopupShot("inspect-card");
                 Assert(p.edit==null && p.panel==13 && p.shelfView.ControlAt(p.shelfView.ToLocal(new Point(206,147)))=="orbit","3D panel "+p.panel);
-                p.Action("detail");p.edit.Text="锦宝";p.Action("dress");p.BackKey();
+                p.Action("detail");p.edit.Text="锦宝";p.Action("inspect");p.BackKey();
                 Assert(p.panel==4 && p.edit.Text=="锦宝","preserve name draft");
                 p.Action("rename");Assert(p.panel==4,"stay on profile");
                 Assert(state.Fish[0].Name=="锦宝","rename");p.Action("dismiss");
@@ -246,6 +246,13 @@ public partial class Pool {
                 Assert(p.g.Ornaments.Single().Floor && p.g.Pearls==2,"first sand purchase");
                 p.Action("records");p.Action("readSlot2");p.Action("commitProgress");w.UpdateLayout();
                 Assert(p.g.Level==1 && w.ActualWidth==534 && p.g.Fish.Any(f=>f.Name=="锦宝"),"window load size");
+                p.Open(12);w.UpdateLayout();p.shelfWindow.UpdateLayout();
+                Assert(p.shelfView.ControlAt(p.shelfView.ToLocal(PanelScreen(new Point(260,114))))=="below","desktop mode button");
+                p.failAttachForTest=true;p.Action("below");w.UpdateLayout();
+                Assert(p.layer==IntPtr.Zero && p.panel==12 && p.shelfWindow!=null &&
+                    w.IsVisible && !p.parked && p.g.Desktop==0 && p.toast.Contains("窗口已保留"),
+                    "failed wallpaper switch keeps the interactive window and panel");
+                p.failAttachForTest=false;p.BackKey();
                 File.WriteAllText("check/window.txt","PASS");
             }catch(Exception ex){File.WriteAllText("check/window.txt",ex.ToString());}
             w.Close();

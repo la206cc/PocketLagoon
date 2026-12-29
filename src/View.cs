@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Collections.Generic;
 
 public partial class Pool {
@@ -75,6 +76,19 @@ public partial class Pool {
             E(p.X,p.Y,4,4,"*#FFEF98/#FF9754/#CE6030",white,1.1);
             E(p.X+7,p.Y-7,2.5,2.5,"#FFAF3F","#FFF6D3");
         }
+        // Solid pixels of the foreground plane occlude the complete animal
+        // layer, including partly transparent pixels of swaying corals/plants.
+        // Masking the layer (instead of relying on the ornament's own alpha)
+        // keeps a translucent foreground pixel blended with water, never with
+        // a fish that is behind it. The mask uses the same alpha>30 hit rule.
+        BitmapSource frontMask=FrontOcclusionMask();
+        bool masked=frontMask!=null;
+        if(masked){
+            if(frontMaskBrush==null)frontMaskBrush=new ImageBrush{
+                Stretch=Stretch.Fill,ViewportUnits=BrushMappingMode.Absolute,Viewport=new Rect(0,0,520,366)};
+            frontMaskBrush.ImageSource=frontMask;
+            d.PushOpacityMask(frontMaskBrush);
+        }
         DrawSchool();
         // Thoughts, bubbles, hearts and sparkles belong to the animals, so
         // they sit under the foreground plane as well. Otherwise a foreground
@@ -90,6 +104,7 @@ public partial class Pool {
             if(f.Type==1) Bubble(f.X,f.Y,f.Size,f.Life*3);
             if(f.Type==2) Spark(f.X,f.Y,f.Size,"#FFF6A1",f.Life*3);
         }
+        if(masked)Pop();
         ShowDecor(true);
         DrawLightingWrap();
         if(g.Clock>=g.BonusAt && panel!=Studio){

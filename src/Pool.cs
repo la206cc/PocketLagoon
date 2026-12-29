@@ -169,7 +169,7 @@ public partial class Pool : FrameworkElement {
         }
     }
     static void FishYLimits(Pet f,out double minY,out double maxY){
-        var p=ProfileOf(f.Look);
+        var p=ProfileOf(f.Kind);
         minY=p.MinY;maxY=p.MaxY;
     }
     // A home spot is a soft territory, not a cage: it keeps new fish from all
@@ -273,14 +273,14 @@ public partial class Pool : FrameworkElement {
             if(t>=s.BlinkAt){s.BlinkStart=t;s.BlinkEnd=t+Rnd(.17,.27);s.BlinkAt=t+Rnd(3.2,9.4);}
             s.Size+=(Size(s.F)-s.Size)*dt*3;
             bool food=t<feedEnd && !s.Ate && t>=s.SnackAt;
-            double pace=38*Tempo(s.F.Look)*s.Drive, tx=s.Tx,ty=s.Ty;
+            double pace=38*Tempo(s.F.Kind)*s.Drive, tx=s.Tx,ty=s.Ty;
             s.Figure=0;
             bool greeting=false,chasing=false;
             if(food){
                 Point p=Pellet(i);
                 tx=p.X;ty=p.Y;pace=149+24*s.Drive;
                 if(Distance(s.X,s.Y,p)<38*s.Size+5){
-                    if(s.F.Look==42)BeginShow(s);
+                    if(s.F.Kind==42)BeginShow(s);
                     s.Ate=true;s.Mouth=t+.56;s.Happy=t+1.2;Burst(s.X,s.Y-18,0,2);
                 }
             }else if(s==collector){
@@ -304,7 +304,7 @@ public partial class Pool : FrameworkElement {
                     s.Tx=s.X;s.Ty=s.Y;tx=s.Tx;ty=s.Ty;pace=6;
                 }else if(t>s.Until || arrived){
                     ChooseFishBout(s);
-                    pace=38*Tempo(s.F.Look)*s.Drive*(s.Bout==2?1.07:1);
+                    pace=38*Tempo(s.F.Kind)*s.Drive*(s.Bout==2?1.07:1);
                     tx=s.Tx;ty=s.Ty;
                 }
             }
@@ -346,7 +346,7 @@ public partial class Pool : FrameworkElement {
             s.Vx+=(vx-s.Vx)*dt*3.1;s.Vy+=(vy-s.Vy)*dt*2.8;
             s.X=Clamp(s.X+s.Vx*dt,32+54*s.Size,488-54*s.Size);
             s.Y=Clamp(s.Y+s.Vy*dt,88+12*s.Size,290-10*s.Size);
-            if(s.F.Look==48){
+            if(s.F.Kind==48){
                 double margin=140*s.Scale;
                 s.X=Clamp(s.X,32+margin,488-margin);
                 s.Y=Clamp(s.Y,78+margin*.5,313-margin*.5);
@@ -471,7 +471,7 @@ public partial class Pool : FrameworkElement {
     void KeyPress(object sender,KeyEventArgs e){
         NoteActivity();
         if(panel==Studio && !movingItem && StudioKey(e.Key)){e.Handled=true;return;}
-        if(e.Key==Key.Escape){e.Handled=true;if(e.IsRepeat)return;if(panel!=0)BackKey();else if(g.Clean)CleanView(false);else Place();return;}
+        if(e.Key==Key.Escape){e.Handled=true;if(e.IsRepeat)return;if(panel!=0)BackKey();else if(g.Clean)CleanView(false);else Place(true);return;}
         if(edit==null && Keyboard.Modifiers==ModifierKeys.Control && !e.IsRepeat){
             if(e.Key==Key.S){e.Handled=true;QuickSave();return;}
             if(e.Key==Key.O && panel==0){e.Handled=true;Action("records");return;}
@@ -558,7 +558,7 @@ public partial class Pool : FrameworkElement {
             case "b0":
                 if(g.Fish.Count==0){if(layer==IntPtr.Zero)Open(FishShop);return;}
                 if(!g.Feed()){Say("还在嚼呢，"+Garden.Duration(g.FeedAt-g.Clock)+" 后再喂吧",1.8);return;}
-                foreach(var a in school){a.Ate=false;a.SnackAt=t+(a.F.Look==26?1.22:Rnd(.02,Temper(a.F)==1?1.18:.68));}
+                foreach(var a in school){a.Ate=false;a.SnackAt=t+(a.F.Kind==26?1.22:Rnd(.02,Temper(a.F)==1?1.18:.68));}
                 nextThought=t+4.5;
                 feedEnd=t+4;Say(g.LastFeedPearls>0?"开饭啦！  珍珠 +"+g.LastFeedPearls:g.Pearls>=Garden.PearlLimit?"开饭啦！珍珠已满":"开饭啦！今天的投喂珍珠已领完",2.6);Daily(1);break;
             case "b2":if(panel!=4)page=0;Open(2);break;

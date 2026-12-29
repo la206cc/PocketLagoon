@@ -21,7 +21,7 @@ public partial class Pool {
     }
     // A short, staggered idle routine. Feeding, greeting and collection take precedence.
     void FamilyMotion(Swimmer s,ref double x,ref double y,ref double speed){
-        int k=s.F.Look;
+        int k=s.F.Kind;
         if(k<24 || k>=32 || t<s.Happy || t<s.Dance || t<feedEnd)return;
         double age=(t+s.F.Id*6.23)%23;
         if(age>6)return;
@@ -55,7 +55,7 @@ public partial class Pool {
         }
     }
     void DrawRipples(Swimmer s){
-        if(s.F.Look!=31 || s.Ripple<=0)return;
+        if(s.F.Kind!=31 || s.Ripple<=0)return;
         for(int i=0;i<2;i++){
             double u=(t-s.Ripple-i*.24)/.88;
             if(u<0 || u>=1)continue;

@@ -26,7 +26,7 @@ public partial class Pool {
         if(!Save()){g.Guide=0;return;}
         guideFolded=false;
         if(desktop && !testMode && layer==IntPtr.Zero){
-            Place();
+            Place(true);
             if(layer!=IntPtr.Zero && tray!=null && !integrationTest)
                 tray.ShowBalloonTip(4500,"泡泡小缸","双击 Windows 右下角托盘里的小鱼图标，可随时恢复互动窗口。",System.Windows.Forms.ToolTipIcon.Info);
         }

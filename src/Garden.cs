@@ -6,8 +6,6 @@ using System.Xml.Serialization;
 
 public class Pet {
     public int Id, Kind, Generation;
-    public int Costume=-1;
-    public int Look {get{return Costume<0?Kind:Costume;}}
     public string Name;
     // Birth-time snapshots survive renaming and departure. Never infer kinship by name.
     public string ParentA, ParentB;
@@ -246,7 +244,6 @@ public partial class Garden {
                 g.Born=Math.Max(g.Born,f.Id);
                 if(String.IsNullOrEmpty(f.Name))f.Name=Styles[f.Kind];
                 g.Seen|=1L<<f.Kind;
-                if(f.Costume<0 || f.Costume>=Styles.Length)f.Costume=-1;
             }
             g.RestoreParents();g.RestoreRecords();
             if(!(g.Pair>=0 && g.Pair<=g.PairTime))g.Pair=0;

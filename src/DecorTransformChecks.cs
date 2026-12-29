@@ -121,8 +121,48 @@ public partial class Pool {
         p.ClosePanel();
         g.Tank=1;p.Shot("decor-round");
     }
+    static byte[] ForegroundShot(Pool p,string name){
+        // Exercise the cached water and glass desktop-layer path.
+        p.layerBitmap=new RenderTargetBitmap(702,494,96,96,PixelFormats.Pbgra32);
+        p.layerW=702;p.layerH=494;
+        p.waterLayer=p.glassLayer=null;
+        p.Shot(name);
+        using(var stream=File.OpenRead(Path.GetFullPath("check/"+name+".png"))){
+            var frame=BitmapFrame.Create(stream,BitmapCreateOptions.None,BitmapCacheOption.OnLoad);
+            var pixels=new byte[1040*732*4];
+            frame.CopyPixels(pixels,1040*4,0);
+            return pixels;
+        }
+    }
+    static int DecorAlphaAt(Ornament o,double flow,double content,double x,double y){
+        if(o.Floor)return 0;
+        var image=ornaments[o.Kind];var mask=ItemMask(o.Kind);
+        var frame=ItemFrame(o,content);
+        double c=Cos(o.Radians),s=Sin(o.Radians),dx=x-o.X,dy=y-o.Y;
+        double lx=dx*c+dy*s,ly=dy*c-dx*s,h=frame.Height,w=frame.Width;
+        double v=ly/h+.5;
+        double u=((o.Flipped?-lx:lx)-Math.Tan(flow*4.8*Math.PI/180)*(ly-h*.5))/w+.5;
+        if(u<0 || u>=1 || v<0 || v>=1)return 0;
+        return mask[(int)(v*image.PixelHeight)*image.PixelWidth+(int)(u*image.PixelWidth)];
+    }
+    // A pixel inside a translucent leaf/branch that the click plane already
+    // treats as solid. This is the case the old alpha blend let fish show through.
+    static Point FindSemiSolid(Ornament o,double flow,double content){
+        var box=ItemBox(o,content);
+        for(int y=(int)Math.Ceiling(box.Top);y<box.Bottom;y++)
+        for(int x=(int)Math.Ceiling(box.Left);x<box.Right;x++){
+            var q=new Point(x+.5,y+.5);
+            int a=DecorAlphaAt(o,flow,content,q.X,q.Y);
+            if(a<80 || a>220)continue;
+            bool solid=true;
+            for(int dy=-2;dy<=2 && solid;dy++)for(int dx=-2;dx<=2;dx++)
+                if(DecorAlphaAt(o,flow,content,q.X+dx,q.Y+dy)<31){solid=false;break;}
+            if(solid)return q;
+        }
+        throw new Exception("semi-transparent solid pixel not found");
+    }
     static void ForegroundCoversAnimals(){
-        var g=TestPair();g.Clean=true;g.Pearls=300;g.Residents=g.OwnedResidents=63;
+        var g=TestPair();g.Clean=true;g.Pearls=300;g.Residents=g.OwnedResidents=63;g.BonusAt=g.Clock+100000;
         var rock=new Ornament{Kind=11,X=260,Y=226,Size=6};
         Assert(g.PlaceDecor(rock),"cover rock purchase");
         var p=new Pool(null,g,"");
@@ -157,17 +197,10 @@ public partial class Pool {
         Assert(dense(spot) && dense(fxSpot),"cover and effect spots are fully opaque");
         Point[] away={new Point(80,120),new Point(100,170),new Point(92,285),new Point(78,270),
             new Point(96,190),new Point(84,150),new Point(112,135)};
-        Action<bool> pose=delegate(bool hidden){
-            rock.Foreground=hidden;
+        Action<bool,bool> pose=delegate(bool front,bool present){
+            rock.Foreground=front;
             p.fx.Clear();
-            if(hidden){
-                p.visitor=-1;
-                for(int n=0;n<p.school.Count;n++){
-                    p.school[n].X=away[n].X;p.school[n].Y=away[n].Y;p.school[n].Vx=p.school[n].Vy=0;
-                }
-                for(int k=0;k<6;k++){p.critters[k].X=away[k].X;p.critters[k].Y=away[k].Y;p.critters[k].Z=0;p.critters[k].State=0;}
-                g.PlaceShell(away[2].X,away[2].Y);
-            }else{
+            if(present){
                 for(int n=0;n<p.school.Count;n++){
                     p.school[n].X=spot.X;p.school[n].Y=spot.Y;p.school[n].Vx=p.school[n].Vy=0;
                     p.school[n].Depth=22+n*6;
@@ -179,24 +212,21 @@ public partial class Pool {
                 g.PlaceShell(spot.X,spot.Y);
                 p.visitor=16;p.visitOrigin=aimOrigin;p.visitDir=1;p.visitStart=p.t-visitAge;
                 p.fx.Add(new Mote{X=fxSpot.X,Y=fxSpot.Y,Life=1,Max=1,Size=14,Type=2});
+            }else{
+                p.visitor=-1;
+                for(int n=0;n<p.school.Count;n++){
+                    p.school[n].X=away[n].X;p.school[n].Y=away[n].Y;p.school[n].Vx=p.school[n].Vy=0;
+                }
+                for(int k=0;k<6;k++){p.critters[k].X=away[k].X;p.critters[k].Y=away[k].Y;p.critters[k].Z=0;p.critters[k].State=0;}
+                g.PlaceShell(away[2].X,away[2].Y);
             }
         };
-        Func<string,byte[]> shot=delegate(string name){
-            // Exercise the cached water and glass desktop-layer path.
-            p.layerBitmap=new RenderTargetBitmap(702,494,96,96,PixelFormats.Pbgra32);
-            p.layerW=702;p.layerH=494;
-            p.waterLayer=p.glassLayer=null;
-            p.Shot(name);
-            using(var stream=File.OpenRead(Path.GetFullPath("check/"+name+".png"))){
-                var frame=BitmapFrame.Create(stream,BitmapCreateOptions.None,BitmapCacheOption.OnLoad);
-                var pixels=new byte[1040*732*4];
-                frame.CopyPixels(pixels,1040*4,0);
-                return pixels;
-            }
-        };
-        pose(true);byte[] covered=shot("foreground-cover");
-        pose(false);byte[] behind=shot("foreground-behind");
-        rock.Foreground=true;byte[] hiddenShot=shot("foreground-hidden");
+        Func<string,byte[]> shot=delegate(string name){return ForegroundShot(p,name);};
+        // The baseline must have the foreground ornament but no animals: the
+        // previous version compared two frames that both still contained them.
+        pose(true,false);byte[] covered=shot("foreground-cover");
+        pose(false,true);byte[] behind=shot("foreground-behind");
+        pose(true,true);byte[] hiddenShot=shot("foreground-hidden");
         int at=((int)Math.Round(spot.Y*2)*1040+(int)Math.Round(spot.X*2))*4;
         Func<byte[],int,int> difference=delegate(byte[] b,int off){
             return Math.Max(Math.Abs(b[off]-covered[off]),Math.Max(Math.Abs(b[off+1]-covered[off+1]),Math.Abs(b[off+2]-covered[off+2])));
@@ -209,5 +239,34 @@ public partial class Pool {
         Assert(bodyBehind>12 && bodyHidden<10,"foreground body occlusion: behind="+bodyBehind+" hidden="+bodyHidden);
         Assert(fxBehind>50 && fxHidden<20,"foreground effect occlusion: behind="+fxBehind+" hidden="+fxHidden);
         Assert(p.Hit(spot)=="water" && p.FishAt(spot)==null,"foreground blocks hits through its solid pixels");
+
+        // Semi-transparent foreground pixels are still solid for clicks. They
+        // must hide the fish completely, blending their own translucency with
+        // the water rather than with the fish behind them.
+        var g2=TestPair();g2.Clean=true;g2.Pearls=300;g2.Clock=0;g2.BonusAt=100000;
+        var coral=new Ornament{Kind=7,X=260,Y=226,Size=2,Foreground=true};
+        Assert(g2.PlaceDecor(coral),"semi-transparent foreground purchase");
+        var p2=new Pool(null,g2,"");p2.t=2;
+        var semi=FindSemiSolid(coral,p2.Flow(coral),p2.ContentScale);
+        int semiAlpha=DecorAlphaAt(coral,p2.Flow(coral),p2.ContentScale,semi.X,semi.Y);
+        Assert(semiAlpha>=80 && semiAlpha<=220,"sample lies in a translucent solid pixel");
+        var fish=p2.school[0];
+        fish.Size=1.1;fish.X=semi.X;fish.Y=semi.Y-(Sin(fish.Phase*.47+fish.F.Id)*2.75);
+        fish.Vx=fish.Vy=fish.Vz=0;fish.Depth=10;fish.Turn=1.2;fish.Pitch=fish.Roll=0;
+        p2.school[1].X=-500;p2.school[1].Y=-500;
+        p2.thinking=null;p2.visitor=-1;p2.fx.Clear();
+        coral.Foreground=false;byte[] semiBehind=ForegroundShot(p2,"foreground-semi-behind");
+        coral.Foreground=true;byte[] semiFront=ForegroundShot(p2,"foreground-semi-front");
+        fish.X=-500;fish.Y=-500;byte[] semiBase=ForegroundShot(p2,"foreground-semi-base");
+        int semiAt=((int)Math.Round(semi.Y*2)*1040+(int)Math.Round(semi.X*2))*4;
+        Func<byte[],int,int> semiDifference=delegate(byte[] b,int off){
+            return Math.Max(Math.Abs(b[off]-semiBase[off]),Math.Max(Math.Abs(b[off+1]-semiBase[off+1]),Math.Abs(b[off+2]-semiBase[off+2])));
+        };
+        int fishBehindSemi=semiDifference(semiBehind,semiAt),fishHiddenSemi=semiDifference(semiFront,semiAt);
+        File.AppendAllText(Path.GetFullPath("check/foreground.txt"),
+            "\nsemi alpha="+semiAlpha+" behind="+fishBehindSemi+" hidden="+fishHiddenSemi);
+        Assert(fishBehindSemi>12 && fishHiddenSemi<10,
+            "translucent solid foreground blocks fish: alpha="+semiAlpha+" behind="+fishBehindSemi+" hidden="+fishHiddenSemi);
+        Assert(p2.Hit(semi)=="water" && p2.FishAt(semi)==null,"render and hit use the same solid threshold");
     }
 }
