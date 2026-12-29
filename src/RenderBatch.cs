@@ -75,6 +75,9 @@ internal sealed partial class FishRenderer {
     void Merge(FishRenderer src){
         Triangles+=src.Triangles;src.Triangles=0;
         outlinePending|=src.outlinePending;
+        for(int i=0;i<bands.Length;i++){
+            bands[i].Union(src.bands[i]);src.bands[i]=new Band();
+        }
         for(int i=0;i<src.used;i++){
             int j=src.touched[i];
             float depth=src.depths[j];src.depths[j]=0;

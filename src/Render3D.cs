@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -8,18 +9,25 @@ internal sealed partial class FishRenderer {
     const double PI=Math.PI;
     static double Sin(double x){return Math.Sin(x);}
     static double Cos(double x){return Math.Cos(x);}
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     static double Sat(double x){return x<0?0:x>1?1:x;}
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     static double Smooth(double a,double b,double x){double f=Sat((x-a)/(b-a));return f*f*(3-2*f);}
     struct V {
         public double x,y,z;
         public V(double x,double y,double z){this.x=x;this.y=y;this.z=z;}
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static V operator +(V a,V b){return new V(a.x+b.x,a.y+b.y,a.z+b.z);}
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static V operator -(V a,V b){return new V(a.x-b.x,a.y-b.y,a.z-b.z);}
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static V operator *(V a,double b){return new V(a.x*b,a.y*b,a.z*b);}
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public V Unit(){return this*(1.0/Math.Sqrt(x*x+y*y+z*z+1e-18));}
         public V Cross(V b){return new V(y*b.z-z*b.y,z*b.x-x*b.z,x*b.y-y*b.x);}
     }
     static V RGB(int c){return new V(c>>16&255,c>>8&255,c&255);}
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     static V Mix(V a,V b,double k){return a+(b-a)*k;}
     static V white=RGB(0xffffff);
     struct P {
@@ -59,6 +67,8 @@ internal sealed partial class FishRenderer {
     FishRenderer(int width,int height,double resolution,bool picking,bool worker) {
         density=resolution;
         w=width;h=height;
+        bands=new Band[(h+BandHeight-1)/BandHeight];
+        if(!worker)published=new Band[bands.Length];
         pixels=new int[w*h];depths=new float[w*h];
         if(picking)owners=new sbyte[w*h];
         if(worker)touched=new int[32768];
@@ -78,19 +88,58 @@ internal sealed partial class FishRenderer {
         hazeTint=new V(rig.HazeR,rig.HazeG,rig.HazeB);hazeDepth=rig.HazeDepth;
         tintR=rig.TintR;tintG=rig.TintG;tintB=rig.TintB;
     }
+    // Keep the exact horizontal extent of live pixels in each strip. Workers
+    // merge their own extents along with their depth buffers.
+    const int BandHeight=32;
+    struct Band {
+        public int left,right;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void Include(int x){
+            if(right==0 || x<left)left=x;
+            if(x>=right)right=x+1;
+        }
+        public void Union(Band other){
+            if(other.right==0)return;
+            if(right==0 || other.left<left)left=other.left;
+            if(other.right>right)right=other.right;
+        }
+    }
+    readonly Band[] bands,published;
     public void Clear(){
-        Array.Clear(pixels,0,pixels.Length);
-        Array.Clear(depths,0,depths.Length);
-        if(owners!=null)Array.Clear(owners,0,owners.Length);
+        for(int i=0;i<bands.Length;i++){
+            Band b=bands[i];if(b.right==0)continue;
+            int end=Math.Min(h,(i+1)*BandHeight),length=b.right-b.left;
+            for(int y=i*BandHeight;y<end;y++){
+                int start=y*w+b.left;
+                Array.Clear(pixels,start,length);
+                Array.Clear(depths,start,length);
+                if(owners!=null)Array.Clear(owners,start,length);
+            }
+            bands[i]=new Band();
+        }
         PickId=0;batchSize=0;
         Triangles=0;outlinePending=false;
     }
     public BitmapSource Frame(){
         FlushBatch();
-        if(outlinePending)InkEdges();
-        picture.WritePixels(new Int32Rect(0,0,w,h),outlinePending?paintedFrame:pixels,w*4,0);
+        if(outlinePending && paintedFrame==null)paintedFrame=new int[pixels.Length];
+        // Upload both old and new coverage, so moving or removed fish leave
+        // transparent pixels behind. A single outer lock batches WPF updates.
+        picture.Lock();
+        try{
+            for(int i=0;i<bands.Length;i++){
+                Band b=bands[i];b.Union(published[i]);
+                if(b.right==0)continue;
+                int y=i*BandHeight,end=Math.Min(y+BandHeight,h);
+                if(outlinePending)InkEdges(b,y,end);
+                var rect=new Int32Rect(b.left,y,b.right-b.left,end-y);
+                picture.WritePixels(rect,outlinePending?paintedFrame:pixels,w*4,b.left,y);
+                published[i]=bands[i];
+            }
+        }finally{picture.Unlock();}
         return picture;
     }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     V Rotate(V a){
         return new V(forward.x*a.x+up.x*a.y+side.x*a.z,
             forward.y*a.x+up.y*a.y+side.y*a.z,forward.z*a.x+up.z*a.y+side.z*a.z);
@@ -108,12 +157,13 @@ internal sealed partial class FishRenderer {
     // It never extends past the mesh or touches the desktop background.
     bool outlinePending;
     int[] paintedFrame;
-    void InkEdges(){
-        if(paintedFrame==null)paintedFrame=new int[pixels.Length];
-        Array.Copy(pixels,paintedFrame,pixels.Length);
-        for(int y=1;y<h-1;y++){
-            int end=(y+1)*w-1;
-            for(int j=y*w+1;j<end;j++){
+    void InkEdges(Band band,int top,int bottom){
+        for(int y=top;y<bottom;y++){
+            int start=y*w+band.left;
+            Array.Copy(pixels,start,paintedFrame,start,band.right-band.left);
+            if(y==0 || y==h-1)continue;
+            int end=y*w+Math.Min(w-1,band.right);
+            for(int j=y*w+Math.Max(1,band.left);j<end;j++){
                 int color=pixels[j];if((uint)color<0xff000000u)continue;
                 float z=depths[j]-19;
                 if(depths[j-1]>z && depths[j+1]>z && depths[j-w]>z && depths[j+w]>z)continue;
@@ -144,29 +194,35 @@ internal sealed partial class FishRenderer {
         double warm=(finish==2?.19:.125)*sun*highlightAmount;
         return Mix(paint,fishHighlight,warm);
     }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    static double Cap(double v){return v>255?255:v;}
     void Vertex(int i,V pt,V normal,V baseColor,int finish){
         if(!reefAnimal && pt.x<8)Flex(ref pt,ref normal);
         V pos=Rotate(pt),n=Rotate(normal);
         double perspective=1/(1-pos.z*.00122),f=perspective*mul;
         V ink=PaintFish(n,baseColor,finish);
-        ink.x=Math.Min(255,ink.x*tintR);
-        ink.y=Math.Min(255,ink.y*tintG);
-        ink.z=Math.Min(255,ink.z*tintB);
+        ink.x=Cap(ink.x*tintR);
+        ink.y=Cap(ink.y*tintG);
+        ink.z=Cap(ink.z*tintB);
         P painted;
         painted.x=(float)(ox+pos.x*f);painted.y=(float)(oy-pos.y*f);painted.z=(float)(oz+pos.z*mul/density);
-        painted.r=(float)Math.Min(255,ink.x+(hazeTint.x-ink.x)*ambient);
-        painted.g=(float)Math.Min(255,ink.y+(hazeTint.y-ink.y)*ambient);
-        painted.b=(float)Math.Min(255,ink.z+(hazeTint.z-ink.z)*ambient);
+        painted.r=(float)Cap(ink.x+(hazeTint.x-ink.x)*ambient);
+        painted.g=(float)Cap(ink.y+(hazeTint.y-ink.y)*ambient);
+        painted.b=(float)Cap(ink.z+(hazeTint.z-ink.z)*ambient);
         vert[i]=painted;
     }
     // Screen-space barycentric interpolation, with a shared Z buffer between fish.
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     void Triangle(int i,int j,int k,int winding) {
-        P a=vert[i],b=vert[j],c=vert[k];
+        Raster(ref vert[i],ref vert[j],ref vert[k],winding);
+    }
+    void Raster(ref P a,ref P b,ref P c,int winding){
         float x1=b.x-a.x,x2=c.x-a.x,y1=b.y-a.y,y2=c.y-a.y;
         float area=x1*y2-y1*x2;
         if(area*winding>0 || Math.Abs(area)<.0001f)return;
-        int x0=(int)Math.Min(a.x,Math.Min(b.x,c.x)),y0=(int)Math.Min(a.y,Math.Min(b.y,c.y));
-        int xmax=(int)Math.Max(a.x,Math.Max(b.x,c.x)),ymax=(int)Math.Max(a.y,Math.Max(b.y,c.y));
+        int ax=(int)a.x,bx=(int)b.x,cx=(int)c.x,ay=(int)a.y,by=(int)b.y,cy=(int)c.y;
+        int x0=Math.Min(ax,Math.Min(bx,cx)),y0=Math.Min(ay,Math.Min(by,cy));
+        int xmax=Math.Max(ax,Math.Max(bx,cx)),ymax=Math.Max(ay,Math.Max(by,cy));
         if(xmax>=w)xmax=w-1;if(ymax>=h)ymax=h-1;
         if(x0<0)x0=0;if(y0<0)y0=0;
         if(xmax<x0 || ymax<y0)return;
@@ -180,9 +236,12 @@ internal sealed partial class FishRenderer {
                 if(u<-.0002f || v<-.0002f || u+v>1.0002f)continue;
                 float z=a.z+dz1*u+dz2*v;
                 if(z<depths[index])continue;
-                if(touched!=null && depths[index]==0){
-                    if(used==touched.Length)Array.Resize(ref touched,used*2);
-                    touched[used++]=index;
+                if(depths[index]==0){
+                    bands[y/BandHeight].Include(x);
+                    if(touched!=null){
+                        if(used==touched.Length)Array.Resize(ref touched,used*2);
+                        touched[used++]=index;
+                    }
                 }
                 depths[index]=z;
                 if(owners!=null)owners[index]=PickId;
@@ -192,20 +251,12 @@ internal sealed partial class FishRenderer {
             }
         }
     }
-    bool Facing(int i,int j,int k,int winding){
-        P a=vert[i],b=vert[j],c=vert[k];
-        float area=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
-        return area*winding<=0 && Math.Abs(area)>=.0001f;
-    }
     void Grid(int rows,int columns,int winding=0,int offset=0){
         int step=columns+1;
         for(int row=0;row<rows;row++)for(int col=0;col<columns;col++){
             int j=row*step+col+offset;
-            // Both triangles of a quad face the same way almost everywhere.
-            // Check the first once, then only test the second when needed.
-            if(Facing(j,j+1,j+step,winding)){
-                Triangle(j,j+1,j+step,winding);Triangle(j+step,j+1,j+step+1,winding);
-            }else if(Facing(j+step,j+1,j+step+1,winding))Triangle(j+step,j+1,j+step+1,winding);
+            // Triangle already rejects backfaces and degenerate geometry.
+            Triangle(j,j+1,j+step,winding);Triangle(j+step,j+1,j+step+1,winding);
         }
     }
     // Unit spheres are shared across all rigid parts. Each vertex has a real normal.

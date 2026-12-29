@@ -14,22 +14,23 @@ public partial class Pool {
     static extern SafeWaitHandle CreateWaitableTimerEx(IntPtr attributes,string name,uint flags,uint access);
     [DllImport("kernel32.dll")]
     static extern bool SetWaitableTimer(SafeWaitHandle timer,ref long due,int period,IntPtr callback,IntPtr arg,bool resume);
-    [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr hwnd,uint flags);
     [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr hwnd,out NativeRect rect);
     // Keep the same art and full resolution. Only the cadence changes while the
     // tank is not being looked at or used; interaction immediately restores it.
-    const double IdleAfter=3.0,DeepIdleAfter=30.0;
-    const double IdleFrameRate=15.0,DeepIdleFrameRate=8.0,CoveredTick=1.0/4.0;
+    const double IdleAfter=3.0,CoveredTick=1.0/4.0;
     double desktopWarmUntil,lastVisualActivity;
     bool frameCovered;
     static double FramePeriodFor(bool idle,bool covered,bool foreground,bool slowActive,double idleFor){
         if(idle)return 1.0;
         if(covered)return CoveredTick;
-        if(!foreground){
-            if(idleFor>=DeepIdleAfter)return 1.0/DeepIdleFrameRate;
-            if(idleFor>=IdleAfter)return 1.0/IdleFrameRate;
-        }
-        return slowActive?1.0/30:1.0/60;
+        return slowActive || (!foreground && idleFor>=IdleAfter)?1.0/30:1.0/60;
+    }
+    // A maximized window on a second monitor need not have focus. Check
+    // what actually sits over the tank, then require full client coverage.
+    static IntPtr WindowOver(NativeRect bounds){
+        var center=new ScreenPoint{X=(bounds.L+bounds.R)/2,Y=(bounds.T+bounds.B)/2};
+        return GetAncestor(WindowFromPoint(center),2); // GA_ROOT
     }
     bool CoversBounds(IntPtr top,NativeRect bounds){
         // On a split desktop, clicking empty space activates the WorkerW
@@ -51,21 +52,55 @@ public partial class Pool {
     bool MainFrameCovered(){
         if(win==null || layer!=IntPtr.Zero || parked || !win.IsVisible ||
            win.WindowState!=WindowState.Normal || panel!=0 || shelfWindow!=null)return false;
-        var top=GetForegroundWindow();
         var hwnd=new WindowInteropHelper(win).Handle;
+        NativeRect bounds;
+        if(!GetWindowRect(hwnd,out bounds))return false;
+        var top=WindowOver(bounds);
         if(top==IntPtr.Zero || top==hwnd)return false;
         if(win.Topmost && (GetWindowLong(top,-20)&0x8)==0)return false;
-        NativeRect bounds;
-        return GetWindowRect(hwnd,out bounds) && CoversBounds(top,bounds);
+        return CoversBounds(top,bounds);
     }
     bool DesktopFrameDue(){
-        if(t<desktopWarmUntil || !CoversTank(GetForegroundWindow()))return true;
+        if(t<desktopWarmUntil || !CoversTank(WindowOver(anchor)))return true;
         frameCovered=true;
         // Do not repaint a frame nobody can see. The next visible frame is
         // scheduled as soon as this check detects that the cover is gone.
         return false;
     }
+    [DllImport("user32.dll")] static extern IntPtr RegisterPowerSettingNotification(IntPtr hwnd,ref Guid id,uint flags);
+    [DllImport("user32.dll")] static extern bool UnregisterPowerSettingNotification(IntPtr handle);
+    [DllImport("wtsapi32.dll")] static extern bool WTSRegisterSessionNotification(IntPtr hwnd,uint flags);
+    [DllImport("wtsapi32.dll")] static extern bool WTSUnRegisterSessionNotification(IntPtr hwnd);
+    static readonly Guid SessionDisplayStatus=new Guid("2B84C20E-AD23-4DDF-93DB-05FFBD7EFCA5");
+    bool displayOff,sessionLocked;
+    void WatchDisplay(){
+        win.SourceInitialized+=delegate{
+            var hwnd=new WindowInteropHelper(win).Handle;
+            HwndSource.FromHwnd(hwnd).AddHook(DisplayMessage);
+            var setting=SessionDisplayStatus;
+            var power=RegisterPowerSettingNotification(hwnd,ref setting,0);
+            bool session=WTSRegisterSessionNotification(hwnd,0);
+            win.Closed+=delegate{
+                if(power!=IntPtr.Zero)UnregisterPowerSettingNotification(power);
+                if(session)WTSUnRegisterSessionNotification(hwnd);
+            };
+        };
+    }
+    IntPtr DisplayMessage(IntPtr hwnd,int message,IntPtr code,IntPtr data,ref bool handled){
+        if(message==0x02B1){ // WM_WTSSESSION_CHANGE
+            if(code==(IntPtr)7)sessionLocked=true;
+            if(code==(IntPtr)8)sessionLocked=false;
+        }
+        // POWERBROADCAST_SETTING contains the GUID, byte count and a DWORD.
+        if(message==0x0218 && code==(IntPtr)0x8013 && data!=IntPtr.Zero &&
+           (Guid)Marshal.PtrToStructure(data,typeof(Guid))==SessionDisplayStatus &&
+           Marshal.ReadInt32(data,16)>=4)displayOff=Marshal.ReadInt32(data,20)==0;
+        return IntPtr.Zero;
+    }
     void StartFrames(){
+        WatchDisplay();
+        var process=Process.GetCurrentProcess();
+        bool reduced=false,managePriority=true;
         var watch=Stopwatch.StartNew();
         double prev=0,next=.03;
         bool stopped=false;
@@ -85,12 +120,13 @@ public partial class Pool {
             if(stopped)return;
             double now=watch.Elapsed.TotalSeconds;
             double dt=now-prev;prev=now;
-            bool idle=parked || (layer==IntPtr.Zero && win.WindowState==WindowState.Minimized);
+            bool idle=displayOff || sessionLocked || parked ||
+                (layer==IntPtr.Zero && win.WindowState==WindowState.Minimized);
             FlushWindowDrag();
             Tick(dt,idle);
             if(shelfView!=null && !idle)shelfView.InvalidateVisual();
             frameCovered=false;
-            if(layer!=IntPtr.Zero && surface!=null){
+            if(!idle && layer!=IntPtr.Zero && surface!=null){
                 if(DesktopFrameDue()){
                     if(wall!=null)surface.InvalidateVisual();else PaintDesktopFrame();
                 }
@@ -107,10 +143,20 @@ public partial class Pool {
                 pearlWait>0 || duckWait>0 || hovering;
             if(foreground || interacting)lastVisualActivity=t;
             bool background=panel==0 && !interacting && (mini || layer!=IntPtr.Zero);
-            // Covered or parked windows keep simulation, saves and icon scans
-            // live without doing any painting. Idle visible frames are paced
-            // down progressively; touching or hovering over the tank resumes
-            // the previous full frame rate on the next tick.
+            // Yield CPU time to other programs under contention. Only change
+            // the normal default and respect manual priority overrides.
+            bool yieldCpu=idle || frameCovered || (!foreground && !interacting);
+            if(managePriority && yieldCpu!=reduced){
+                try{
+                    process.Refresh();
+                    var normal=ProcessPriorityClass.Normal;
+                    var low=ProcessPriorityClass.BelowNormal;
+                    if(process.PriorityClass==(yieldCpu?normal:low))
+                        process.PriorityClass=yieldCpu?low:normal;
+                    else managePriority=false;
+                }catch(System.ComponentModel.Win32Exception){managePriority=false;}
+                reduced=yieldCpu;
+            }
             double period=FramePeriodFor(idle,frameCovered,foreground,background,t-lastVisualActivity);
             next=Math.Max(next+period,now+period*.85);
             if(!stopped)schedule();
@@ -124,7 +170,7 @@ public partial class Pool {
             },null,Timeout.Infinite,false);
         }
         win.Closed+=delegate{
-            stopped=true;fallback.Stop();
+            stopped=true;fallback.Stop();process.Dispose();
             if(registration!=null)registration.Unregister(null);
             if(signal!=null)signal.Dispose();else clock.Dispose();
         };

@@ -11,10 +11,28 @@ public partial class Pool {
         Assert(Math.Abs(FramePeriodFor(false,false,true,true,999)-1.0/30)<eps,"mini keeps its active cadence");
         Assert(Math.Abs(FramePeriodFor(false,false,false,false,0)-1.0/60)<eps,"just left foreground window stays smooth");
         Assert(Math.Abs(FramePeriodFor(false,false,false,false,IdleAfter-.01)-1.0/60)<eps,"no early idle throttle");
-        Assert(Math.Abs(FramePeriodFor(false,false,false,false,IdleAfter+.01)-1.0/IdleFrameRate)<eps,"visible background slows after leaving");
-        Assert(Math.Abs(FramePeriodFor(false,false,false,false,DeepIdleAfter+.01)-1.0/DeepIdleFrameRate)<eps,"long idle reaches deep cadence");
+        foreach(double seconds in new[]{IdleAfter,30,3600,86400}){
+            foreach(bool compact in new[]{false,true})
+                Assert(Math.Abs(FramePeriodFor(false,false,false,compact,seconds)-1.0/30)<eps,"visible idle stays at 30 Hz");
+        }
         Assert(Math.Abs(FramePeriodFor(false,false,false,true,0)-1.0/30)<eps,"wallpaper starts at its smooth cadence");
-        Assert(Math.Abs(FramePeriodFor(false,false,false,true,DeepIdleAfter+.01)-1.0/DeepIdleFrameRate)<eps,"deep idle overrides wallpaper cadence");
-        Assert(Math.Abs(FramePeriodFor(false,false,false,false,DeepIdleAfter+.01)-FramePeriodFor(false,false,false,true,DeepIdleAfter+.01))<eps,"deep cadence is shared by visible background modes");
+        Assert(Math.Abs(FramePeriodFor(false,false,false,false,0)-1.0/60)<eps,"pointer restores active cadence");
+
+        // A reused image must match a fresh render, even across strip boundaries,
+        // clipped silhouettes, repeated clears and removal of the last fish.
+        var reused=new FishRenderer(228,133,1,true);
+        int[] actual=new int[228*133],expected=new int[actual.Length];
+        foreach(int x in new[]{38,204,117,-100}){
+            var fresh=new FishRenderer(228,133,1,true);
+            reused.Clear();reused.Clear();
+            foreach(var m in new[]{fresh,reused}){
+                m.PickId=1;
+                if(x>=0)m.QueueFish(0,x,x%133,0,1,1.3,0,0,.5,false,false);
+            }
+            fresh.Frame().CopyPixels(expected,228*4,0);
+            reused.Frame().CopyPixels(actual,228*4,0);
+            for(int i=0;i<actual.Length;i++)
+                Assert(actual[i]==expected[i] && reused.OwnerAt(i%228,i/228)==fresh.OwnerAt(i%228,i/228),"no trailing pixels or stale hits");
+        }
     }
 }

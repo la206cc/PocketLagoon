@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Threading;
 using System.Linq;
-[assembly: System.Reflection.AssemblyFileVersion("3.36.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.37.0.0")]
 [assembly: System.Reflection.AssemblyTitle("泡泡小缸")]
 
 public partial class Pool {

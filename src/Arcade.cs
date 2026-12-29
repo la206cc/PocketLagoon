@@ -8,9 +8,7 @@ public partial class Pool {
     static string[] tips={"戳金泡，避开紫泡","记住闪光顺序","上下移动带鱼钻圈","指针入绿区时点击"};
     static string[] pads={"#FF8575","#56C36F","#4D9FF1","#AC73EC"};
     static int[,] levels={{5,11,18},{3,12,25},{2,5,8},{3,6,9}};
-    // Heartbeat stays readable from the first beat to the last: a wider green
-    // zone, a slower swing that ramps gently, and more time before a miss.
-    const double BeatHalf=40,BeatTimeout=4.0,BeatBaseSpeed=1.3,BeatRoundSpeed=.05;
+    const double BeatHalf=40,BeatTimeout=4.0,BeatBaseSpeed=1.35,BeatRoundSpeed=.075;
     // The arcade keeps its compact design coordinates, but paints them directly
     // inside the tank glass. One uniform scale preserves every hit shape.
     const double GameScale=1.04,GameCenterX=260,GameCenterY=214;
@@ -36,7 +34,16 @@ public partial class Pool {
     bool newRecord,dailyPrize,gameRewarded,waitingForBubble,arcadeIntro;
     int gameRewardStars,gameRewardPearls;
     double gameRewardCare;
-    double Signal {get{return 260+158*Sin((elapsed-phaseStart)*(BeatBaseSpeed+round*BeatRoundSpeed)-1.57);}}
+    double beatPhase;
+    double BeatSpeed {get{return BeatBaseSpeed+round*BeatRoundSpeed;}}
+    double Signal {get{return 260+158*Sin((elapsed-phaseStart)*BeatSpeed+beatPhase);}}
+    void StartBeat(){
+        phaseStart=elapsed;
+        // Keep the first green crossing beyond the input lockout.
+        do {
+            beatPhase=Rnd(0,2*Math.PI);
+        } while(Math.Abs(Signal-center)<BeatHalf+.32*158*BeatSpeed);
+    }
     void StartGame(int index){
         Open(10);game=index;score=seq=round=0;tries=2;lit=-1;elapsed=0;spawn=0;phaseStart=0;lastHit=-2;
         arcadeIntro=index==1;startCountdown=0;
@@ -46,6 +53,7 @@ public partial class Pool {
         if(waitingForBubble)orbs.Add(new Orb{X=260,Y=205,Good=true});
         for(int i=0;i<3;i++)pattern.Add(rand.Next(4));
         gateX=455;gateY=Rnd(149,269);center=Rnd(145,380);
+        if(game==3)StartBeat();
     }
     void Finish(){
         if(panel!=10 || paused || waitingForBubble)return;
@@ -104,8 +112,9 @@ public partial class Pool {
     }
     void Beat(bool success){
         if(success)score++;
-        Pulse(success);phaseStart=elapsed;center=Rnd(149,372);
+        Pulse(success);
         if(++round>=10)Finish();
+        else {center=Rnd(149,372);StartBeat();}
     }
     void GameInput(string id){
         if(game==1 && id=="coralStart" && arcadeIntro){
