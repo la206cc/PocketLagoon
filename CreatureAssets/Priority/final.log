@@ -1,0 +1,55 @@
+<string>:91: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+SCULPT 17_Manta 2644
+Info: Saved as "17_Manta.blend"
+INFO Draco is available, use library at D:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+01:20:07 | INFO: Starting glTF 2.0 export
+01:20:07 | INFO: Extracting primitive: 17_Manta Surface
+01:20:07 | INFO: Primitives created: 1
+01:20:07 | INFO: Finished glTF 2.0 export in 0.5027401447296143 s
+
+SCULPT 24_AuroraRay 2644
+Info: Saved as "24_AuroraRay.blend"
+01:20:08 | INFO: Starting glTF 2.0 export
+01:20:08 | INFO: Extracting primitive: 24_AuroraRay Surface
+01:20:08 | INFO: Primitives created: 1
+01:20:09 | INFO: Finished glTF 2.0 export in 0.6032969951629639 s
+
+SCULPT 41_Nessie 2830
+Info: Saved as "41_Nessie.blend"
+01:20:10 | INFO: Starting glTF 2.0 export
+01:20:10 | INFO: Extracting primitive: 41_Nessie Surface
+01:20:10 | INFO: Primitives created: 1
+01:20:11 | INFO: Finished glTF 2.0 export in 0.36227869987487793 s
+
+SCULPT 42_Ranyu 3252
+Info: Saved as "42_Ranyu.blend"
+01:20:12 | INFO: Starting glTF 2.0 export
+01:20:12 | INFO: Extracting primitive: 42_Ranyu Surface
+01:20:12 | INFO: Primitives created: 1
+01:20:13 | INFO: Finished glTF 2.0 export in 0.7698206901550293 s
+
+SCULPT 28_GrayRock 2628
+Info: Saved as "28_GrayRock.blend"
+01:20:13 | INFO: Starting glTF 2.0 export
+01:20:13 | INFO: Extracting primitive: 28_GrayRock Surface
+01:20:14 | INFO: Primitives created: 1
+01:20:14 | INFO: Finished glTF 2.0 export in 0.48687195777893066 s
+
+SCULPT 34_FlowerCarrier 4874
+Info: Saved as "34_FlowerCarrier.blend"
+01:20:15 | INFO: Starting glTF 2.0 export
+01:20:15 | INFO: Extracting primitive: 34_FlowerCarrier Surface
+01:20:15 | INFO: Primitives created: 1
+01:20:16 | INFO: Finished glTF 2.0 export in 0.7659482955932617 s
+
+SCULPT C07_Hammer 2536
+Info: Saved as "C07_Hammer.blend"
+01:20:16 | INFO: Starting glTF 2.0 export
+01:20:16 | INFO: Extracting primitive: C07_Hammer Surface
+01:20:16 | INFO: Primitives created: 1
+01:20:17 | INFO: Finished glTF 2.0 export in 0.4808821678161621 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

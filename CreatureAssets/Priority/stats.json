@@ -1,0 +1,56 @@
+{
+  "17_Manta": {
+    "triangles": 3220,
+    "glbVertices": 1912,
+    "joints": 16,
+    "actions": 11
+  },
+  "24_AuroraRay": {
+    "triangles": 3250,
+    "glbVertices": 1920,
+    "joints": 16,
+    "actions": 11
+  },
+  "28_GrayRock": {
+    "triangles": 3850,
+    "glbVertices": 2605,
+    "joints": 10,
+    "actions": 11
+  },
+  "31_FlyingFish": {
+    "triangles": 3388,
+    "glbVertices": 2229,
+    "joints": 16,
+    "actions": 11
+  },
+  "34_FlowerCarrier": {
+    "triangles": 3578,
+    "glbVertices": 2413,
+    "joints": 23,
+    "actions": 11
+  },
+  "40_SeaMonk": {
+    "triangles": 3760,
+    "glbVertices": 2480,
+    "joints": 25,
+    "actions": 11
+  },
+  "41_Nessie": {
+    "triangles": 3540,
+    "glbVertices": 2104,
+    "joints": 11,
+    "actions": 11
+  },
+  "42_Ranyu": {
+    "triangles": 3850,
+    "glbVertices": 2395,
+    "joints": 20,
+    "actions": 11
+  },
+  "C07_Hammer": {
+    "triangles": 3339,
+    "glbVertices": 2083,
+    "joints": 14,
+    "actions": 11
+  }
+}

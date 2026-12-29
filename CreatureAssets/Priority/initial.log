@@ -1,0 +1,70 @@
+<string>:91: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+SCULPT 17_Manta 2644
+Info: Saved as "17_Manta.blend"
+INFO Draco is available, use library at D:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+01:18:55 | INFO: Starting glTF 2.0 export
+01:18:55 | INFO: Extracting primitive: 17_Manta Surface
+01:18:55 | INFO: Primitives created: 1
+01:18:55 | INFO: Finished glTF 2.0 export in 0.6615045070648193 s
+
+SCULPT 24_AuroraRay 2644
+Info: Saved as "24_AuroraRay.blend"
+01:18:56 | INFO: Starting glTF 2.0 export
+01:18:56 | INFO: Extracting primitive: 24_AuroraRay Surface
+01:18:56 | INFO: Primitives created: 1
+01:18:57 | INFO: Finished glTF 2.0 export in 0.5510909557342529 s
+
+SCULPT 41_Nessie 2830
+Info: Saved as "41_Nessie.blend"
+01:18:58 | INFO: Starting glTF 2.0 export
+01:18:58 | INFO: Extracting primitive: 41_Nessie Surface
+01:18:58 | INFO: Primitives created: 1
+01:18:59 | INFO: Finished glTF 2.0 export in 0.3926827907562256 s
+
+SCULPT 42_Ranyu 3252
+Info: Saved as "42_Ranyu.blend"
+01:19:00 | INFO: Starting glTF 2.0 export
+01:19:00 | INFO: Extracting primitive: 42_Ranyu Surface
+01:19:00 | INFO: Primitives created: 1
+01:19:01 | INFO: Finished glTF 2.0 export in 0.6683635711669922 s
+
+SCULPT 28_GrayRock 2548
+Info: Saved as "28_GrayRock.blend"
+01:19:01 | INFO: Starting glTF 2.0 export
+01:19:01 | INFO: Extracting primitive: 28_GrayRock Surface
+01:19:01 | INFO: Primitives created: 1
+01:19:02 | INFO: Finished glTF 2.0 export in 0.3692054748535156 s
+Traceback (most recent call last):
+  File "G:\Desktop\桌宠 鱼缸\CreatureAssets\source\priority.py", line 305, in <module>
+    try:make(idx,defs[idx-17] if idx<100 else candidates[idx-101])
+        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 10, in make
+  File "<string>", line 7, in finish
+AssertionError: ('40_SeaMonk', 'open edges', 88)
+
+FAIL 40 ('40_SeaMonk', 'open edges', 88)
+SCULPT 34_FlowerCarrier 4874
+Info: Saved as "34_FlowerCarrier.blend"
+01:19:04 | INFO: Starting glTF 2.0 export
+01:19:04 | INFO: Extracting primitive: 34_FlowerCarrier Surface
+01:19:04 | INFO: Primitives created: 1
+01:19:05 | INFO: Finished glTF 2.0 export in 0.7994389533996582 s
+
+SCULPT C07_Hammer 2536
+Info: Saved as "C07_Hammer.blend"
+01:19:05 | INFO: Starting glTF 2.0 export
+01:19:05 | INFO: Extracting primitive: C07_Hammer Surface
+01:19:05 | INFO: Primitives created: 1
+01:19:06 | INFO: Finished glTF 2.0 export in 0.4146695137023926 s
+
+SCULPT 31_FlyingFish 3088
+Info: Saved as "31_FlyingFish.blend"
+01:19:07 | INFO: Starting glTF 2.0 export
+01:19:07 | INFO: Extracting primitive: 31_FlyingFish Surface
+01:19:07 | INFO: Primitives created: 1
+01:19:07 | INFO: Finished glTF 2.0 export in 0.4626760482788086 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
