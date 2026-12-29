@@ -149,7 +149,7 @@ cd PocketLagoon
 | `PocketLagoon3.exe --window-test` | 真实 WPF 窗口、跨屏拖动与模拟父子图层 |
 | `PocketLagoon3.exe --desktop-test` | 在当前桌面短暂创建一只独立测试缸，检查挂载、渲染、点击穿透、扩容与恢复 |
 
-3.41.0.0 新增 13 款稀有小鱼和 2 位伙伴。第五代可遇尼斯，第六代可遇冉遗鱼。[角色合照](docs/screenshots/third-gallery.png) · [繁育与互动](docs/开发记录/3.41改动与验证说明.md)
+3.41.0.0 新增 13 款稀有小鱼和 2 位伙伴。第五代可遇尼斯，第六代可遇冉遗鱼。[角色合照](docs/screenshots/third-gallery.png) · [动作预览](docs/screenshots/third-moves.gif) · [繁育与互动](docs/开发记录/3.41改动与验证说明.md)
 
 3.40.0.0 加入第四、第五代的 8 款稀有小鱼，在 3D 近看中可以重播招牌动作。[外观与互动说明](docs/开发记录/3.40改动与验证说明.md)
 
