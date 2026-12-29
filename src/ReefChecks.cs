@@ -16,8 +16,9 @@ public partial class Pool {
         p.Action("b2");p.Action("reef");p.Shot("residents");
         var mesh=new FishRenderer(132,132,1.5);
         for(int k=0;k<reefNames.Length;k++){
-            int x=128+k%3*132,y=96+k/3*112;
-            Assert(p.Hit(PanelScreen(new Point(x,y+86)))=="join"+k,"individual resident toggle");
+            if(k==6){p.Action("partnerNext");p.Shot("third-partners");}
+            int x=k>=6?160+k%3*198:128+k%3*132,y=96+k%6/3*112;
+            Assert(p.Hit(PanelScreen(new Point(x,y+(k>=6?188:86))))=="join"+k,"individual resident toggle");
             Assert(p.Hit(PanelScreen(new Point(x,y+27)))=="animal"+k,"resident portrait");
             p.Action("animal"+k);p.Shot("resident-"+k);
             Assert(p.panel==13 && p.viewingAnimal==k,"resident close-up");
@@ -30,10 +31,10 @@ public partial class Pool {
             }
             Assert(first.Count(pixel=>pixel!=0)>2800 && !first.SequenceEqual(second),"distinct live poses "+k);
         }
-        p.Action("join4");p.Action("join5");p.Action("join2");
+        p.Action("partnerPrev");p.Action("join4");p.Action("join5");p.Action("join2");
         Assert(Garden.ReadSnapshot(file).Residents==59 && g.Fish.Count==2 && g.Pearls==6,"free and persistent");
         p.Action("join2");p.BackKey();Assert(p.panel==2,"return to book");
-        p.ClosePanel();g.Clean=true;p.Shot("reef-all");
+        p.ClosePanel();g.Clean=true;g.Residents=g.OwnedResidents=255;p.ResetCritters();p.Shot("reef-all");
         for(int k=0;k<reefNames.Length;k++){
             string id=p.Hit(p.ReefPosition(k));
             Assert(id=="greet"+k,"touch "+k);p.Action(id);Assert(p.greetUntil[k]>0,"react "+k);
@@ -77,7 +78,10 @@ public partial class Pool {
         for(int i=2;i<4;i++){p.StartGame(i);p.Shot("empty-game-"+i);p.ClosePanel();}
         p.Action("b2");p.Shot("empty-book");p.Action("shop");p.Shot("fish-shop");
         Assert(p.Hit(PanelScreen(new Point(128,182)))=="buyFish0","open shop");
-        Assert(p.Hit(PanelScreen(new Point(128,295)))=="" && p.Hit(PanelScreen(new Point(128,240)))=="peek11","disabled price does not open preview");
+        Assert(p.Hit(PanelScreen(new Point(128,295)))=="peek11" && p.Hit(PanelScreen(new Point(128,240)))=="peek11","locked price and fish explain purchase");
+        p.Action("peek11");p.Shot("fish-star-hint");
+        Assert(p.panel==FishShop && p.offer<0 && p.toast.Contains("还差 1 星") && p.toast.Contains("只能购买"),"locked fish explains star gap without preview");
+        p.toastEnd=0;
         p.Action("buyFish0");p.BackKey();Assert(g.Pearls==6 && p.panel==FishShop,"cancel fish");
         p.Action("buyFish0");p.Shot("fish-confirm");p.Action("payOffer");p.Action("payOffer");
         Assert(g.Fish.Count==1 && g.Pearls==4 && Garden.ReadSnapshot(file).Fish.Count==1,"one fish purchase");
@@ -139,7 +143,7 @@ public partial class Pool {
         // pixel. A second free swimmer can cover it and even breed mid-test.
         var g=Garden.Start();g.Guide=4;g.Clean=true;
         Assert(g.BuyFish(0),"depth probe fish");
-        var p=new Pool(null,g,"");
+        var p=new Pool(null,g,"",new Random(341));
         var fish=p.school[0];
         g.BonusAt=g.Clock+100000;
         for(int k=0;k<reefNames.Length;k++){

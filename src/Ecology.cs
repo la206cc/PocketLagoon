@@ -5,7 +5,8 @@ using System.Linq;
 public enum Feeling { Calm, Cheerful, Low, Hungry, Lonely, Neglected }
 
 public class LagoonEvent {
-    public int Kind, Reward;
+    public int Kind, Reward, Generation;
+    public string ParentA,ParentB;
     public string Name;
     public double At;
     public bool Departure, Automatic, Read;
@@ -48,11 +49,12 @@ public partial class Garden {
 
     void Record(Pet fish,bool departure,bool automatic){
         int reward=Credit(departure?TravelReward:BirthReward);
-        News.Insert(0,new LagoonEvent{Kind=fish.Kind,Name=fish.Name,At=Clock,Reward=reward,Departure=departure,Automatic=automatic});
+        News.Insert(0,new LagoonEvent{Generation=fish.Generation,ParentA=fish.ParentA,ParentB=fish.ParentB,Kind=fish.Kind,Name=fish.Name,At=Clock,Reward=reward,Departure=departure,Automatic=automatic});
         if(News.Count>NewsLimit)News.RemoveAt(NewsLimit);
     }
     void Depart(Pet fish,bool automatic){
         Mail.Insert(0,new Letter{Name=fish.Name,Kind=fish.Look,Place=Sent%6,Due=Clock+600});
+        if(fish.Id==ParentOne || fish.Id==ParentTwo)ClearParents();
         Fish.Remove(fish);Sent++;
         if(automatic)NextDeparture=Clock+DepartureGap;
         Record(fish,true,automatic);
@@ -102,6 +104,8 @@ public partial class Garden {
     // Prefer mixed original species among equally ready pairs. Ignore costumes.
     public void Candidates(out Pet first,out Pet second){
         first=second=null;
+        if(ChosenParents(out first,out second))return;
+        int bestGen=0;
         double bestWait=double.MaxValue,bestLove=-1;
         int bestRank=3;
         for(int i=0;i<Fish.Count;i++)for(int j=i+1;j<Fish.Count;j++){
@@ -118,12 +122,14 @@ public partial class Garden {
                     bool mixed=a.Kind!=b.Kind,lastMixed=first.Kind!=second.Kind;
                     if(!mixed && lastMixed)continue;
                     if(mixed==lastMixed){
-                        if(love<bestLove)continue;
-                        if(love==bestLove && (a.Id<first.Id || (a.Id==first.Id && b.Id<=second.Id)))continue;
+                        int gen=ChildGeneration(a,b);
+                        if(gen<bestGen)continue;
+                        if(gen==bestGen && love<bestLove)continue;
+                        if(gen==bestGen && love==bestLove && (a.Id<first.Id || (a.Id==first.Id && b.Id<=second.Id)))continue;
                     }
                 }
             }
-            first=a;second=b;bestRank=rank;bestWait=wait;bestLove=love;
+            first=a;second=b;bestGen=ChildGeneration(a,b);bestRank=rank;bestWait=wait;bestLove=love;
         }
         if(first==null && Fish.Count>0)first=Fish[0];
     }
@@ -144,8 +150,10 @@ public partial class Garden {
     void Hatch(Pet first,Pet second){
         Pair=0;
         int kind=BabyKind(first,second);
-        var child=Add(kind,1+Math.Max(first.Generation,second.Generation),0);
+        ClearParents();
+        var child=Add(kind,ChildGeneration(first,second),0);
         child.ParentA=first.Name;child.ParentB=second.Name;
+        RememberBirth(child,first,second);
         first.Children++;second.Children++;
         Record(child,false,false);
     }

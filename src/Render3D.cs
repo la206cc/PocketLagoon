@@ -175,7 +175,7 @@ internal sealed partial class FishRenderer {
     // Painted light bands with warm shadow colours. Only the eye gets catchlights.
     V PaintFish(V n,V c,int finish){
         if(finish==3)return c;
-        if(reefAnimal)return ReefPaint(n,c,finish);
+        if(reefAnimal && finish!=1)return ReefPaint(n,c,finish);
         if(finish==1){
             double shine=Smooth(.971,.993,-.215*n.x+.297*n.y+.930*n.z)
                 +Smooth(.989,.999,.235*n.x-.191*n.y+.953*n.z);
@@ -272,7 +272,7 @@ internal sealed partial class FishRenderer {
     static readonly V[] fleck=MakeSphere(5,8),bead=MakeSphere(8,12),eyeBall=MakeSphere(16,24),lens=MakeSphere(36,52);
     void Oval(V center,V along,V across,V vertical,double a,double b,double c,V color,int finish=0){
         V[] unit=finish==1?(mul>2.5?lens:eyeBall):bead;
-        if(reefAnimal){
+        if(reefAnimal && finish!=1){
             double radius=Math.Max(a,Math.Max(b,c));
             unit=radius>10 && mul>3?lens:radius>8 || (radius>2.7 && mul>3)?eyeBall:radius*mul<5?fleck:bead;
         }

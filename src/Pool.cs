@@ -17,6 +17,11 @@ public partial class Pool : FrameworkElement {
         public double Stroke=.55,Bank,YawRate,Glide,GlideAt,BlinkStart;
         public double Scale {get{return Size*(1+.0026*Depth);}}
         public bool Ate;
+        public double ShowUntil,NextShow,MarkX,MarkY,Expression;
+        public bool Marked;
+        public int ShowLook;
+        public Feeling LastFeeling;
+        public double Figure,Ripple,HideX,HideY,HideUntil;
         public double Size,Greet,BubbleAt,Dance;
         public double Interest,Angle,Drive,Radius,SnackAt,RestUntil,BlinkAt,BlinkEnd;
         public int Mood;
@@ -31,7 +36,7 @@ public partial class Pool : FrameworkElement {
     }
     readonly List<Swimmer> school=new List<Swimmer>();
     readonly List<Mote> fx=new List<Mote>();
-    readonly Random rand=new Random();
+    readonly Random rand;
     Garden g;
     readonly Window win;
     readonly string file;
@@ -52,7 +57,9 @@ public partial class Pool : FrameworkElement {
     static double TankWidth(int stage,bool compact){return compact?265+stage*31:478+stage*56;}
     double Rnd(double lo,double hi){return lo+rand.NextDouble()*(hi-lo);}
     double Distance(double x,double y,Point p){return Math.Sqrt(Math.Pow(p.X-x,2)+Math.Pow(p.Y-y,2));}
-    public Pool(Window w,Garden garden,string path) {
+    public Pool(Window w,Garden garden,string path):this(w,garden,path,new Random()){}
+    Pool(Window w,Garden garden,string path,Random random) {
+        rand=random;
         win=w;g=garden;file=path;testMode=w==null;
         Width=520;Height=H;
         RenderOptions.SetBitmapScalingMode(this,BitmapScalingMode.LowQuality);
@@ -206,9 +213,9 @@ public partial class Pool : FrameworkElement {
             Sync();var s=school.Last();
             Burst(s.X,s.Y,0,12);
             string amount="  珍珠 +"+g.News.First(n=>!n.Departure).Reward;
-            if(s.F.Kind>=Garden.Common){
-                Burst(s.X,s.Y,2,15);Say("隐藏款诞生 · "+Garden.Styles[s.F.Kind]+amount,5);
-            }else Say("小鱼「"+s.F.Name+"」出生啦！"+amount,4.5);
+            if(Garden.IsRare(s.F.Kind)){
+                Burst(s.X,s.Y,2,15);Say("稀有小鱼 · "+Garden.Styles[s.F.Kind]+" · 第 "+s.F.Generation+" 代"+amount,5);
+            }else Say(Garden.Styles[s.F.Kind]+"出生啦 · 第 "+s.F.Generation+" 代"+amount,4.5);
             Save();
         } else if(adults<g.Adults) {
             Say(g.Full?"小鱼长大啦！满缸时暂停繁育":"小鱼长大啦 · "+g.Next(),4);
@@ -217,11 +224,11 @@ public partial class Pool : FrameworkElement {
     }
     void Tick(double dt,bool idle){
         int born=g.Born,adults=g.Adults;
-        int sent=g.Sent;
+        int sent=g.Sent;bool wasChosen=g.ParentOne!=0;
         g.Advance(Math.Min(dt,28800));t+=dt;
         // Time can advance while a profile, send confirmation or letter is open.
         if(sent!=g.Sent){
-            Sync();page=Math.Min(page,Math.Max(0,(g.Fish.Count-1)/4));
+            Sync();WaveGoodbye();page=Math.Min(page,Math.Max(0,(g.Fish.Count-1)/4));
             if(panel==7)letter+=g.Sent-sent;
             if(memoryLetter>=0){
                 memoryLetter+=g.Sent-sent;
@@ -229,7 +236,8 @@ public partial class Pool : FrameworkElement {
             }
             if(selected!=null && !g.Fish.Contains(selected))Open(2);
             if(touched!=null && !school.Contains(touched))touched=null;
-            Say("有小鱼出海啦 · 去鱼册看动态",4);Save();
+            if(choosingParents){chosenA=chosenB=0;}
+            Say(wasChosen && g.ParentOne==0?"指定亲本已出海 · 已恢复自动配对":"有小鱼出海啦 · 去鱼册看动态",4);Save();
         }
         CheckGrowth(born,adults);
         born=g.Born;adults=g.Adults;
@@ -238,7 +246,7 @@ public partial class Pool : FrameworkElement {
         // An open travel card can become a readable letter while it is on screen.
         if(ReadVisibleLetter())Save();
         if(panel==6 && hiddenPage && g.NewRares!=0){
-            recentRares|=g.NewRares;g.NewRares=0;Save();
+            if(ReadRarePage())Save();
         }
         if(!testMode && UpdateIdleMode())return;
         dt=Math.Min(dt,.08);UpdateTools(dt);
@@ -266,11 +274,13 @@ public partial class Pool : FrameworkElement {
             s.Size+=(Size(s.F)-s.Size)*dt*3;
             bool food=t<feedEnd && !s.Ate && t>=s.SnackAt;
             double pace=38*Tempo(s.F.Look)*s.Drive, tx=s.Tx,ty=s.Ty;
+            s.Figure=0;
             bool greeting=false,chasing=false;
             if(food){
                 Point p=Pellet(i);
                 tx=p.X;ty=p.Y;pace=149+24*s.Drive;
                 if(Distance(s.X,s.Y,p)<38*s.Size+5){
+                    if(s.F.Look==42)BeginShow(s);
                     s.Ate=true;s.Mouth=t+.56;s.Happy=t+1.2;Burst(s.X,s.Y-18,0,2);
                 }
             }else if(s==collector){
@@ -304,6 +314,9 @@ public partial class Pool : FrameworkElement {
                 double arc=Clamp((tx-s.X)*.15,-18,18);
                 ty+=arc*Sin(s.Phase*.32+s.F.Id);
             }
+            if(!food && !chasing && !greeting && cue==0)FamilyMotion(s,ref tx,ref ty,ref pace);
+            if(!food && !chasing && !greeting)LineUp(s,ref tx,ref ty,ref pace);
+            SecondMotion(s,food || chasing,dt,ref tx,ref ty,ref pace);
             double vx=tx-s.X,vy=ty-s.Y;
             double len=Math.Max(46,Math.Sqrt(vx*vx+vy*vy));
             vx*=pace/len;vy*=pace/len;
@@ -333,6 +346,11 @@ public partial class Pool : FrameworkElement {
             s.Vx+=(vx-s.Vx)*dt*3.1;s.Vy+=(vy-s.Vy)*dt*2.8;
             s.X=Clamp(s.X+s.Vx*dt,32+54*s.Size,488-54*s.Size);
             s.Y=Clamp(s.Y+s.Vy*dt,88+12*s.Size,290-10*s.Size);
+            if(s.F.Look==48){
+                double margin=140*s.Scale;
+                s.X=Clamp(s.X,32+margin,488-margin);
+                s.Y=Clamp(s.Y,78+margin*.5,313-margin*.5);
+            }
             SwimPose(s,dt,greeting,food || chasing);
         }
         CheckGrowth(born,adults);
@@ -483,7 +501,7 @@ public partial class Pool : FrameworkElement {
     }
     void Action(string k){
         if(k=="" || NavigationAction(k))return;
-        if(GuideAction(k))return;
+        if(GuideAction(k) || PairAction(k) || FamilyAction(k))return;
         if(MemoryAction(k))return;
         if(panel==BreedingPage && k.StartsWith("parent")){
             int id;
@@ -498,6 +516,7 @@ public partial class Pool : FrameworkElement {
         int born=g.Born,adults=g.Adults,priorTasks=g.GuideTasks;
         if(k=="inspect" && selected!=null){orbit=.83;tilt=.075;spin=true;Open(13);return;}
         if(panel==13){
+            if(k=="showMove"){previewEnd=t+ShowTime;return;}
             if(k=="spin")spin=!spin;
             if(k=="front"){orbit=tilt=0;spin=false;}
             if(k=="detail"){if(selected==null)BackOne();else Detail(selected);}
@@ -530,15 +549,16 @@ public partial class Pool : FrameworkElement {
             case "fish":
                 var s=touched??FishAt(start)??FishAt(mouse);if(s==null)return;
                 s.Happy=t+1.6;s.Dance=t+1.1;Burst(s.X,s.Y-16);
-                bool boosted=g.PetFish(s.F);
+                bool boosted=g.PetFish(s.F);PetShow(s);
                 string reward=boosted && g.LastPlayPearls>0?"  +"+g.LastPlayPearls+" 珍珠":boosted?"  加速 "+Garden.PlayCare+" 秒":"  亲密 +1";
-                Say(s.F.Name+new[]{"蹭了蹭你的手指","朝你摇了摇尾巴","送你一颗小爱心","在和你打招呼"}[rand.Next(4)]+reward,2.1);
+                if(g.MoodOf(s.F)<Feeling.Low && (s.F.Kind>=32 || rand.Next(3)==0))Say(s.F.Name+"「"+PersonalLine(s.F,true)+"」"+reward,2.1);
+                else Say(s.F.Name+new[]{"蹭了蹭你的手指","朝你摇了摇尾巴","送你一颗小爱心","在和你打招呼"}[rand.Next(4)]+reward,2.1);
                 Daily(2);
                 break;
             case "b0":
                 if(g.Fish.Count==0){if(layer==IntPtr.Zero)Open(FishShop);return;}
                 if(!g.Feed()){Say("还在嚼呢，"+Garden.Duration(g.FeedAt-g.Clock)+" 后再喂吧",1.8);return;}
-                foreach(var a in school){a.Ate=false;a.SnackAt=t+Rnd(.02,Temper(a.F)==1?1.18:.68);}
+                foreach(var a in school){a.Ate=false;a.SnackAt=t+(a.F.Look==26?1.22:Rnd(.02,Temper(a.F)==1?1.18:.68));}
                 nextThought=t+4.5;
                 feedEnd=t+4;Say(g.LastFeedPearls>0?"开饭啦！  珍珠 +"+g.LastFeedPearls:g.Pearls>=Garden.PearlLimit?"开饭啦！珍珠已满":"开饭啦！今天的投喂珍珠已领完",2.6);Daily(1);break;
             case "b2":if(panel!=4)page=0;Open(2);break;
@@ -556,7 +576,7 @@ public partial class Pool : FrameworkElement {
             case "prev":page=Math.Max(0,page-1);break;
             case "next":if((page+1)*4<g.Fish.Count)page++;break;
             case "list":Open(2);break;
-            case "album":selected=null;hiddenPage=g.NewRares!=0;if(hiddenPage)ViewRares();Open(6);break;
+            case "album":selected=null;ShowCollection(g.NewRares!=0?1:0);Open(6);break;
             case "mail":
                 letter=Math.Max(0,g.FirstUnreadLetter);
                 Open(7);ReadVisibleLetter();break;
@@ -571,7 +591,8 @@ public partial class Pool : FrameworkElement {
             case "send":if(g.CanSend(selected))Open(5);else Say(selected.Adult?"家里要留下两条成鱼哦":"等我长大才能去旅行哦");break;
             case "cancel":Detail(selected);break;
             case "confirm":
-                if(g.Send(selected)){Sync();if(path.Contains(2))Open(2);else ClosePanel();Say("旅行出发！花色已保留 · 珍珠 +"+g.News[0].Reward);}break;
+                bool releasing=selected.Id==g.ParentOne || selected.Id==g.ParentTwo;
+                if(g.Send(selected)){Sync();WaveGoodbye();if(path.Contains(2))Open(2);else ClosePanel();Say(releasing?"指定亲本出海 · 已恢复自动配对":"旅行出发！花色已保留 · 珍珠 +"+g.News[0].Reward);}break;
             case "upgrade":
                 if(g.Upgrade()){home=null;ClosePanel();Burst(260,211,2,26);Say("搬进「"+Garden.Homes[g.Level]+"」啦！");}
                 else Say(g.Next());break;

@@ -60,10 +60,11 @@ public partial class Pool {
             pick.Drive>1.18?6:pick.F.Adult && pick.F.Generation>1 && rand.Next(4)==0?5:4;
         if(thoughts[kind]==thought)kind=kind==4?6:4;
         thinking=pick;thoughtAt=t;
-        thought=mood==Feeling.Neglected?"饿了，陪陪我":mood==Feeling.Hungry?"肚子饿啦":
+        string shared=mood==Feeling.Neglected?"饿了，陪陪我":mood==Feeling.Hungry?"肚子饿啦":
             mood==Feeling.Lonely?"想你陪我":mood==Feeling.Low?
             (pick.F.LastMeal<=pick.F.LastContact?"想吃点东西":"想你啦"):
             mood==Feeling.Cheerful?(pick.F.LastMeal>=pick.F.LastContact?"吃饱啦":"好开心"):thoughts[kind];
+        thought=FishLine(pick.F,shared);
         nextThought=t+(mood>=Feeling.Low?Rnd(24,44):Rnd(45,85));
     }
     void DrawThought(){
@@ -86,10 +87,7 @@ public partial class Pool {
             E(cx-3,-2,1,1,"#905135");E(cx+3,-2,1,1,"#905135");
             L(cx-3,4,cx,2,"#905135",1.4);L(cx,2,cx+3,4,"#905135",1.4);
         }
-        else if(thought==thoughts[1])Txt("z", -25,0,16,"#8371C9");
-        else if(thought==thoughts[0] || thought==thoughts[3])Heart(-24,0,7);
-        else if(thought==thoughts[7])Pearl(-24,0,6);
-        else Spark(-24,0,8,"#FFAF33");
+        else DrawFish(thinking.F.Look,-half+16,0,.205,1,1,0,false,false);
         Txt(thought,9,0,13,sad?"#8D492D":"#37647B");Pop(3);
     }
     void WallpaperMark(){

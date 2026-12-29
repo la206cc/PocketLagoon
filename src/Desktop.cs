@@ -126,7 +126,7 @@ public partial class Pool {
         menu.Opening+=delegate{
             NoteActivity();
             status.Text=ModeName();
-            book.Text=g.HasNotifications?"● 我的小鱼 · "+(g.HasNews?"新动态":g.NewRares!=0?"新隐藏款":"新来信"):"我的小鱼";
+            book.Text=g.HasNotifications?"● 我的小鱼 · "+(g.HasNews?"新动态":g.NewRares!=0?"新稀有小鱼":"新来信"):"我的小鱼";
             feed.Text=g.Fish.Count==0?"投喂小鱼（空缸）":g.Clock<g.FeedAt?"投喂小鱼 · "+Garden.Duration(g.FeedAt-g.Clock)+"后可喂":"投喂小鱼";
             feed.Enabled=g.Fish.Count>0 && g.Clock>=g.FeedAt;
             sense.Checked=!g.IgnorePointer;

@@ -6,13 +6,13 @@ internal sealed partial class FishRenderer {
     struct Pose {
         public sbyte owner;
         public int kind;
-        public double x,y,z,size,yaw,pitch,roll,phase,stroke,bend,lid,joy,headSide;
+        public double x,y,z,size,yaw,pitch,roll,phase,stroke,bend,lid,joy,headSide,expression;
         public bool happy,eating,animal;
-        public bool Jelly {get{return animal && kind==0;}}
+        public bool Transparent {get{return animal?kind==0:kind==52;}}
         public void Draw(FishRenderer target){
             target.PickId=owner;
             if(animal)target.Animal(kind,x,y,z,size,yaw,pitch,roll,phase,joy,headSide);
-            else target.Fish(kind,x,y,z,size,yaw,pitch,roll,phase,happy,eating,stroke,bend,lid);
+            else target.Fish(kind,x,y,z,size,yaw,pitch,roll,phase,happy,eating,stroke,bend,lid,expression);
         }
     }
     Pose[] batch;
@@ -23,9 +23,9 @@ internal sealed partial class FishRenderer {
         batch[batchSize++]=pose;
     }
     public void QueueFish(int kind,double x,double y,double z,double size,double yaw,double pitch,double roll,
-            double phase,bool happy,bool eating,double stroke=.67,double bend=0,double lid=0){
+            double phase,bool happy,bool eating,double stroke=.67,double bend=0,double lid=0,double expression=0){
         Enqueue(new Pose{owner=PickId,kind=kind,x=x,y=y,z=z,size=size,yaw=yaw,pitch=pitch,
-            roll=roll,phase=phase,happy=happy,eating=eating,stroke=stroke,bend=bend,lid=lid});
+            roll=roll,phase=phase,happy=happy,eating=eating,stroke=stroke,bend=bend,lid=lid,expression=expression});
     }
     public void QueueAnimal(int kind,double x,double y,double z,double size,double yaw,double pitch,double roll,
             double phase,double joy,double headSide=1){
@@ -44,8 +44,16 @@ internal sealed partial class FishRenderer {
     void FlushBatch(){
         if(batchSize==0)return;
         int count=batchSize;
-        // The jellyfish blends against the completed opaque scene.
-        if(batch[count-1].Jelly)count--;
+        // Blend translucent skirts and bells after merging opaque workers, far to near.
+        for(int i=batchSize-1;i>=0;i--){
+            Pose p=batch[i];
+            if(!p.Transparent)continue;
+            int j=i;
+            while(j+1<batchSize && (!batch[j+1].Transparent || batch[j+1].z<p.z)){
+                batch[j]=batch[j+1];j++;
+            }
+            batch[j]=p;count--;
+        }
         int weight=count;
         for(int i=0;i<count;i++)if(batch[i].animal)weight++;
         int parts=Math.Min(maxWorkers,Math.Max(1,weight/4));
@@ -69,7 +77,7 @@ internal sealed partial class FishRenderer {
             // and the owner used for precise clicks on overlapping fish.
             for(int n=1;n<parts;n++)Merge(targets[n]);
         }
-        if(count<batchSize)batch[count].Draw(this);
+        for(int i=count;i<batchSize;i++)batch[i].Draw(this);
         batchSize=0;
     }
     void Merge(FishRenderer src){

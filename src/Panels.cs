@@ -26,7 +26,7 @@ public partial class Pool {
         string[] titles={"","小缸日常","鱼册","换个大鱼缸","小鱼档案","海洋旅行",selected==null?"小鱼图鉴":"自由换装","海洋来信","我的水世界","泡泡乐园",games[game],"本局成绩","桌面模式","","","存档与设置","存档管理","操作确认","","","","装饰收藏夹","回忆"};
         double tx=path.Count==0?72:100;
         double end=panel==2?193:panel==13?306:panel==9?262:panel==3?275:panel==1?258:343;
-        string title=panel==NewsPage?"鱼缸动态":panel==BreedingPage?"小鱼繁育":panel==ToyPage?"水面玩具":panel==ReefPage || panel==FishShop?"水族小铺":panel==6 && hiddenPage?"隐藏款":titles[panel];
+        string title=panel==FamilyPage?"出生记录":panel==NewsPage?"鱼缸动态":panel==BreedingPage?"小鱼繁育":panel==ToyPage?"水面玩具":panel==ReefPage || panel==FishShop?"水族小铺":titles[panel];
         if(panel==13)title=(viewingAnimal>=0?reefNames[viewingAnimal]:selected==null?Garden.Styles[previewKind]:selected.Name)+" · 3D 近看";
         Txt(title,tx,62,20,ink,true,-1,end-tx);
         if(panel==ReefPage || panel==FishShop)ReefPanel();
@@ -42,6 +42,7 @@ public partial class Pool {
         if(panel==MemoryPage)MemoryView();
         if(panel==BreedingPage)BreedingView();
         if(panel==NewsPage)NewsView();
+        if(panel==FamilyPage)FamilyView();
         if(panel==ConfirmPage)ConfirmView();
         if(panel==1){
             Btn("sense",g.IgnorePointer?"开启靠近互动":"关闭靠近互动",263,45,142,33);
@@ -73,11 +74,13 @@ public partial class Pool {
                 Target(k,65,y-23,390,48);
                 R(65,y-23,390,48,16,k==hover?"#D8F6F0":"#EBF8F7");
                 DrawFish(f.Look,104,y,.43,1,t*4,0,false,false);
-                if(f.Kind>=Garden.Common)Spark(78,y-11,6,"#F3A12E");
+                if(Garden.IsRare(f.Kind))Spark(78,y-11,6,"#F3A12E");
                 Txt(f.Name,139,y-9,15,ink,true,-1,104);
                 Txt(Garden.Styles[f.Kind]+" · "+g.MoodName(f),139,y+10,11.5,g.MoodOf(f)>=Feeling.Low?coral:mint,false,-1,115);
-                Txt(f.Adult?"成鱼":"成长 "+(int)(f.Growth*100)+"%",256,y,14,sub,false,-1);
-                Bar(334,y-4,83,f.Growth);Txt("›",436,y-2,22,mint);
+                Txt(f.Generation==1?"初代":"第 "+f.Generation+" 代",256,y-9,13,mint,true,-1,64);
+                Txt(f.Adult?"成鱼":(int)(f.Growth*100)+"%",332,y-9,12,sub,false,-1);
+                Bar(372,y-13,48,f.Growth);
+                Txt(f.Generation==1?"水族小铺":f.Origin==null?"双亲未记录":f.Origin.PairText,256,y+10,12,sub,false,-1,168);Txt("›",436,y-2,22,mint);
             }
             if(g.Fish.Count<2){
                 if(g.Fish.Count==0)Txt("还没有小鱼",260,154,19,ink);
@@ -86,7 +89,7 @@ public partial class Pool {
                 else Btn("shop",g.Fish.Count==0?"挑选第一条鱼":"再挑一条鱼",172,225,176,39,true);
             }else if(g.Fish.Count<4){
                 bool pair=g.Fish.Count==2;
-                Txt(pair?"两条成鱼即可繁育，只有跨种才有机会出隐藏款":"点小鱼卡片，可以近看、改名和换装",260,g.Fish.Count==3?278:250,14,pair?mint:sub,false);
+                Txt(pair?"两条成鱼留一个空位，就能迎来稀有小鱼":"点小鱼卡片，可以近看、改名和换装",260,g.Fish.Count==3?278:250,14,pair?mint:sub,false);
             }
             if(g.Fish.Count>4){
                 Btn("prev","上一页",74,312,90,34,false,page>0);Btn("next","下一页",353,312,90,34,false,(page+1)*4<g.Fish.Count);
@@ -125,7 +128,7 @@ public partial class Pool {
             R(209,106,160,44,12,"#F0FBFB","#99DAD3",1);
             if(testMode)Txt(f.Name,222,128,17,ink,true,-1);
             Btn("rename","保存",377,107,70,41);
-            Txt((f.Look>=Garden.Common?"隐藏 · ":"")+Garden.Styles[f.Look]+"  ·  第 "+f.Generation+" 代",211,174,16,f.Look>=Garden.Common?"#AA6219":ink,true,-1,235);
+            Txt((Garden.IsRare(f.Kind)?"稀有 · ":"")+Garden.Styles[f.Kind]+(f.Generation==1?" · 初代":" · 第 "+f.Generation+" 代"),211,174,16,Garden.IsRare(f.Kind)?"#AA6219":ink,true,-1,235);
             Txt(tempers[Temper(f)]+" · 亲密 "+(int)f.Love+" · "+g.MoodName(f),211,201,14,g.MoodOf(f)>=Feeling.Low?coral:mint,true,-1,234);
             double stay=Math.Max(Garden.ResidenceLimit-f.AdultSeconds,g.NextDeparture-g.Clock);
             string age=!f.Adult?"距离长大约 "+Garden.Duration(f.Remaining):
@@ -133,16 +136,16 @@ public partial class Pool {
             Txt(age,78,239,14,ink,true,-1,306);
             Txt((int)(f.Growth*100)+"%",440,239,16,mint,true,1);
             Bar(78,261,362,f.Growth);
-            string origin=f.ParentA!=null && f.ParentB!=null?"出生时双亲  "+f.ParentA+" 和 "+f.ParentB:
-                f.Generation>1?"双亲未记录":"第 1 代";
-            Txt("原生 "+Garden.Styles[f.Kind]+"   ·   "+origin,78,284,12.5,sub,false,-1,362);
+            string outfit=f.Look==f.Kind?"":"穿着 "+Garden.Styles[f.Look]+" · ";
+            Txt(outfit+(f.Generation==1?"来自水族小铺":f.Origin==null?"双亲未记录":"双亲 "+f.Origin.PairText),78,284,12.5,sub,false,-1,360);
+            if(f.Origin!=null)Btn("family","出生记录",199,45,94,32);
             Btn("send",g.CanSend(f)?"送去旅行":!f.Adult?"长大后可旅行":"需留两条成鱼",76,300,173,43,false,g.CanSend(f));
             Btn(path.Contains(2)?"list":"b2",path.Contains(2)?"返回鱼册":"我的鱼册",268,300,173,43,true);
         }
         if(panel==5){
             DrawFish(selected.Look,266,143,1.12,1,t*4,0,true,false);
             Txt("送「"+selected.Name+"」去大海旅行吗？",260,215,18);
-            Txt("它将永久离开鱼缸，花色仍会留在图鉴里。",260,249,15,sub,false);
+            Txt(selected.Generation>1 && g.Fish.All(other=>other==selected || other.Generation<selected.Generation)?"唯一最高代将永久离开，下一代的代数会降低。":"它将永久离开鱼缸，花色仍会留在图鉴里。",260,249,15,sub,false);
             Txt("腾出 1 个位置，收到 1 颗珍珠，10 分钟后有来信。",260,275,14,mint);
             Btn("cancel","再陪我一会儿",72,307,177,38,true);Btn("confirm","确认送行",270,307,177,38);
         }

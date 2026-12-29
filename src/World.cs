@@ -98,64 +98,62 @@ public partial class Pool {
             Btn("buyLook",owned?"应用":g.Pearls>=cost?"购买并使用":"还差 "+(cost-g.Pearls)+" 珍珠",309,321,139,32,true,g.Pearls>=cost);
         }
     }
-    bool hiddenPage;
-    int previewKind;
-    static readonly string[] rareHints={"一对长耳朵","六瓣小花鳃","顶着一颗星","叶脉般的鳍","金色小皇冠","会发光的翼"};
-    int recentRares;
-    void ViewRares(){
-        recentRares=g.NewRares;
-        g.NewRares=0;
+    int previewKind,albumTab,albumPage;
+    bool hiddenPage {get{return albumTab==1;}}
+    static readonly int[] basics=Enumerable.Range(0,Garden.Common).Select(i=>(i+10)%Garden.Common).ToArray();
+    long recentRares;
+    int[] AlbumKinds {get{return hiddenPage?Garden.Rares:basics;}}
+    bool ReadRarePage(){
+        long mask=0;
+        foreach(int k in Garden.Rares.Skip(albumPage*6).Take(6))mask|=1L<<k;
+        if((g.NewRares&mask)==0)return false;
+        recentRares|=g.NewRares&mask;
+        g.NewRares&=~mask;
+        return true;
     }
-    void HiddenAlbum(bool change){
-        for(int i=0;i<Garden.Favorite.Length;i++){
-            int k=Garden.Common+i;
-            bool known=g.Available(k);
-            int x=68+i%3*131,y=96+i/3*98;
-            string id="look"+k;
-            Target(id,x,y,122,91);
-            bool wearing=change && selected.Look==k;
-            R(x,y,122,91,16,hover==id?"#D6F8EE":known?"#FFF0CC/#FFF9EE":"#E5E8FB/#F1F4FC",wearing?mint:known?"#F2C375":white,wearing?2.5:1.3);
-            if(known){
-                if((recentRares&(1<<k))!=0){
-                    R(x+6,y+6,28,18,9,"#FF8469");Txt("新",x+20,y+15,11,white);
-                }else Spark(x+16,y+16,7,"#E7A432");
-                Spark(x+104,y+43,4,"#FFBC56");
-                DrawFish(k,x+67,y+37,.64,1,1,0,false,false);
-                Txt(Garden.Styles[k],x+61,y+76,14,ink);
-            }else{
-                E(x+61,y+27,15,15,"#C5CCED/#ADB8E4",white,1.3);
-                Txt("?",x+61,y+27,19,white);
-                Spark(x+43,y+13,5,white);Spark(x+81,y+35,5,white);
-                Txt(rareHints[i],x+61,y+55,13,"#535D8F");
-                Txt(scenes[Garden.Favorite[i]]+" 更常见",x+61,y+76,12,sub,false);
-            }
-        }
-        Txt(change?"点亮后可换装":"仅跨种繁育有机会获得",69,311,14,ink,true,-1);
-        Txt("已遇见 "+g.RareCount+" / "+Garden.Favorite.Length+"    ·    优先发现新伙伴",69,335,13,sub,false,-1);
-        Btn(change?"original":"list",change?"换回原样":"返回鱼册",328,306,119,38,true);
+    void ShowCollection(int tab,int focus=-1){
+        albumTab=tab;recentRares=0;
+        if(hiddenPage && focus<0 && g.NewRares!=0)
+            focus=Garden.Rares.FirstOrDefault(k=>(g.NewRares&(1L<<k))!=0);
+        albumPage=Math.Max(0,Array.IndexOf(AlbumKinds,focus))/6;
+        if(hiddenPage)ReadRarePage();
+        toastEnd=0;hit.Clear();InvalidateVisual();
     }
     void Album(){
         bool change=selected!=null;
-        Btn("toggleRare",hiddenPage?"常规款":"隐藏款 "+g.RareCount+"/6",202,45,115,32,!hiddenPage);
-        if(!hiddenPage && g.NewRares!=0)Badge(310,50);
-        Txt(g.Stars+" 星",405,61,14,coral,true,1);
-        if(hiddenPage){HiddenAlbum(change);return;}
-        int n=0;
-        for(int i=0;i<18;i++){
-            int k=(i+10)%18;
-            bool ok=g.Available(k);if(ok)n++;
-            int x=95+i%6*66,y=118+i/6*68;
+        Btn("baseTab","初代",211,45,92,31,albumTab==0);
+        Btn("toggleRare","稀有",312,45,96,31,hiddenPage);
+        if(g.NewRares!=0)Badge(403,49);
+        int[] kinds=AlbumKinds;
+        int pages=(kinds.Length+5)/6;
+        for(int i=0;i<6 && albumPage*6+i<kinds.Length;i++){
+            int k=kinds[albumPage*6+i];
+            bool known=g.Available(k),wearing=change && selected.Look==k;
+            int x=68+i%3*131,y=96+i/3*98;
             string id="look"+k;
-            Target(id,x-30,y-24,60,66);
-            R(x-29,y-23,58,62,13,hover==id?"#D4F7F2":ok?"#E4F6F4":"#EEF1F6",change&&selected.Look==k?mint:white,1.5);
-            if(!ok)Op(.46);
-            DrawFish(k,x+5,y,.37,1,t*4,0,false,false);
-            if(!ok)Pop();
-            Txt(ok?Garden.Styles[k]:Garden.Need[k]+" 星",x,y+27,12,ok?ink:sub);
+            R(x,y,122,91,15,!known?"#EAF1F7":hover==id?"#D6F8EE":hiddenPage?"#FFF2D7":"#DEF7F2",wearing?mint:white,1.6);
+            if(!known){
+                DrawFish(k,x+66,y+45,hiddenPage?.62:.55,1,1,0,false,false,true);
+                continue;
+            }
+            Target(id,x,y,122,91);
+            DrawFish(k,x+66,y+35,.55,1,1,0,false,false);
+            Txt(Garden.Styles[k],x+61,y+75,14,ink);
+            if((recentRares&(1L<<k))!=0)Txt("新",x+16,y+15,13,coral);
+            if(hiddenPage)Spark(x+104,y+16,7,"#FFBC56");
         }
-        Txt(change?"点选换装，保留名字和成长":n+" / 18  ·  出生或累积星星解锁",68,328,14,sub,false,-1);
-        Btn(change?"original":"list",change?"换回原样":"返回鱼册",330,310,118,36,true);
-
+        if(!hiddenPage)Txt("初代仅限小铺购买 · 玩乐园小游戏、完成今日心愿可获星星",260,296,12,mint);
+        Txt("已解锁 "+kinds.Count(g.Available)+" / "+kinds.Length,69,325,13,sub,true,-1);
+        if(pages>1){
+            Btn("albumPrev","‹",180,308,37,33,false,albumPage>0);
+            Txt((albumPage+1)+" / "+pages,249,325,14,ink);
+            Btn("albumNext","›",280,308,37,33,false,albumPage+1<pages);
+            if(hiddenPage && g.NewRares!=0){
+                int unread=Array.FindIndex(kinds,k=>(g.NewRares&(1L<<k))!=0);
+                if(unread>=0)Badge(unread/6<albumPage?212:312,311);
+            }
+        }
+        Btn(change?"original":"list",change?"换回原样":"返回鱼册",331,307,119,35,true);
     }
     bool ExtraAction(string k){
         if(k=="memory"){
@@ -166,22 +164,26 @@ public partial class Pool {
         if(k=="decor"){Open(8);return true;}
         if(DecorFavoritesAction(k))return true;
         if(k=="sense"){g.IgnorePointer=!g.IgnorePointer;return true;}
-        if(k=="toggleRare"){
-            hiddenPage=!hiddenPage;
-            if(hiddenPage)ViewRares();
-            toastEnd=0;hit.Clear();InvalidateVisual();return true;
+        if(k=="baseTab" || k=="toggleRare"){
+            ShowCollection(k=="toggleRare"?1:0);return true;
         }
-        if(k=="dress"){hiddenPage=selected.Look>=Garden.Common;if(hiddenPage)ViewRares();Open(6);return true;}
+        if(k=="albumPrev" || k=="albumNext"){
+            int next=albumPage+(k=="albumNext"?1:-1);
+            if(next>=0 && next*6<AlbumKinds.Length)ShowCollection(albumTab,AlbumKinds[next*6]);
+            return true;
+        }
+        if(k=="dress"){
+            int look=selected.Look;
+            ShowCollection(Garden.IsRare(look)?1:0,look);Open(6);return true;
+        }
         if(k=="original"){selected.Costume=-1;Detail(selected);return true;}
         if(k=="games"){g.Day();Open(9);return true;}
         if(k=="again"){StartGame(game);return true;}
         if(k.StartsWith("play")){StartGame(int.Parse(k.Substring(4)));return true;}
         if(k.StartsWith("look")){
             int j=int.Parse(k.Substring(4));
-            if(j>=Garden.Common && !g.Available(j))
-                Say("试试「"+scenes[Garden.Favorite[j-Garden.Common]]+"」 · 跨种繁育更容易遇见",3);
-            else if(!g.Available(j))Say(Garden.Styles[j]+" · 再积累 "+(Garden.Need[j]-g.Stars)+" 星或等宝宝出生");
-            else if(selected==null){previewKind=j;orbit=.83;tilt=.075;spin=true;Open(13);}
+            if(!g.Available(j))return true;
+            if(selected==null){previewKind=j;orbit=.83;tilt=.075;spin=true;Open(13);}
             else{selected.Costume=j;Detail(selected);}
             return true;
         }

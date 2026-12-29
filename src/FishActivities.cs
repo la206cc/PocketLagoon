@@ -31,7 +31,13 @@ public partial class Pool {
     static readonly FishProfile[] fishProfiles={
         Schooler,Schooler,Schooler,Schooler,Schooler,Schooler,Schooler,Schooler,Schooler,Schooler,
         Clown,Puffer,Angelfish,Betta,WhaleShark,Lantern,Manta,Koi,
-        MoonRabbit,SakuraDragon,StarWhale,MintLeaf,SunPhoenix,AuroraRay
+        MoonRabbit,SakuraDragon,StarWhale,MintLeaf,SunPhoenix,AuroraRay,
+        Puffer,Manta,Koi,Manta,Manta,Clown,Angelfish,Lantern,
+        MoonRabbit,Clown,Betta,Koi,Angelfish,SunPhoenix,SakuraDragon,Lantern,
+        new FishProfile(98,150,70,19,.14,.28,.15,.2,-30,20,2,5),Manta,Puffer,
+        new FishProfile(106,172,95,20,.16,.3,.28,.1,-20,24,2,4),Clown,Manta,Clown,Puffer,
+        new FishProfile(188,241,78,22,.11,.26,.16,.62,-30,16,2,6),Koi,
+        new FishProfile(105,166,80,22,.12,.32,.24,0,-12,22,3,6),Koi,Betta
     };
     static FishProfile ProfileOf(int look){
         return look>=0 && look<fishProfiles.Length?fishProfiles[look]:fishProfiles[0];

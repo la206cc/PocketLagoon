@@ -147,7 +147,7 @@ public partial class Pool {
         E(246,143,34,34,"#D6F4F9/#B7EAE8",white,2);
         DrawFish(current.Look,246,143,.52,1,t*4,0,false,false);
         Txt(current.Name,294,114,18,ink,true,-1,142);
-        Txt((current.Look>=Garden.Common?"隐藏 · ":"")+Garden.Styles[current.Look]+" · 第 "+current.Generation+" 代",294,136,11.5,sub,false,-1,142);
+        Txt((Garden.IsRare(current.Kind)?"稀有 · ":"")+Garden.Styles[current.Kind]+" · 第 "+current.Generation+" 代",294,136,11.5,sub,false,-1,142);
         string bond;int now,goal;double ratio;BondInfo(current.Love,out bond,out now,out goal,out ratio);
         int love=(int)Math.Floor(Math.Max(0,current.Love));
         R(292,151,116,22,11,"#FFF3DB","#F1DAB0",1);
@@ -160,6 +160,7 @@ public partial class Pool {
 
         R(206,256,252,68,14,"#FFF8EB/#FFFCF5","#EFE0C8",1.2);
         Txt("回忆碎片",222,271,12.5,"#8A6338",true,-1);
+        if(current.TearGift)Txt("它送过我一滴眼泪",444,271,11,mint,true,1);
         MemoryTick(226,296,"初见",true);
         MemoryTick(302,296,current.Adult?"长大":"长大中",current.Adult);
         MemoryTick(382,296,current.Children>0?"育儿 "+current.Children:"待育儿",current.Children>0);

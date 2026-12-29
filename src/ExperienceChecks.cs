@@ -213,7 +213,7 @@ public partial class Pool {
         p.Action("album");Assert(!g.HasNotifications && p.recentRares==(1<<18),"locate new discovery");
         g.Seen|=1<<19;g.NewRares=1<<19;p.Tick(.03,false);
         Assert(p.recentRares==((1<<18)|(1<<19)) && !Garden.ReadSnapshot(path).HasNotifications,"discovery arrives in open album");
-        p.Action("toggleRare");p.Action("toggleRare");
+        p.Action("baseTab");p.Action("toggleRare");
         Assert(p.recentRares==0,"new labels expire on second visit");
     }
     static void CheckMemories(){

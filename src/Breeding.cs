@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 public partial class Pool {
     const int BreedingPage=23;
@@ -18,11 +19,63 @@ public partial class Pool {
         }
         DrawFish(fish.Look,x+40,193,.43,1,t*4,0,false,false);
         Txt("›",x+176,194,17,mint);
-        Txt(fish.Name,x+77,182,15,ink,true,-1,103);
+        Txt(fish.Name,x+71,182,14,ink,true,-1,68);
+        Txt(fish.Generation+"代",x+167,182,12,mint,true,1,30);
         Txt(Garden.Styles[fish.Kind]+" · "+g.MoodName(fish),x+71,205,11.5,g.MoodOf(fish)>=Feeling.Low?coral:mint,true,-1,112);
     }
 
+    bool choosingParents;
+    int chosenA,chosenB;
+    void ParentPicker(){
+        Pet first=g.Fish.Find(f=>f.Id==chosenA),second=g.Fish.Find(f=>f.Id==chosenB);
+        bool valid=first!=null && second!=null;
+        Txt("仅下一次 · 保留全缸进度",404,62,13,sub,true,1);
+        string preview="选两条成鱼，预览宝宝代数和跨种机会";
+        if(valid){
+            int gen=Garden.ChildGeneration(first,second);
+            preview="预计第 "+gen+" 代 · "+(first.Kind==second.Kind?"同种，稀有小鱼 · 保底不变":
+                "跨种限定机会  "+(g.RareChance(gen)*100).ToString("0.#")+"%");
+        }
+        Txt(preview,260,108,14,valid?mint:sub);
+        int index=0;
+        foreach(var f in g.Fish.Where(p=>p.Adult)){
+            int x=65+index%4*99,y=124+index/4*43;
+            index++;
+            string id="mate"+f.Id;
+            bool pick=f.Id==chosenA || f.Id==chosenB;
+            R(x,y,94,39,11,pick?"#BCEFE1":hover==id?"#D5F5F0":"#E9F4F6",pick?mint:white,1.4);
+            Target(id,x,y,94,39);
+            DrawFish(f.Kind,x+20,y+19,.25,1,t*4,0,false,false);
+            Txt(f.Name,x+36,y+12,11,ink,true,-1,54);
+            Txt(Garden.Styles[f.Kind]+" "+f.Generation+"代",x+36,y+28,10.5,mint,true,-1,56);
+        }
+        Btn("mateAuto","恢复自动",66,305,113,38);
+        Btn("mateCancel","取消",187,305,85,38);
+        Btn("mateApply",valid?"确认指定":"已选 "+((chosenA>0?1:0)+(chosenB>0?1:0))+" / 2",280,305,172,38,true,valid);
+    }
+    bool PairAction(string id){
+        if(panel!=BreedingPage || !id.StartsWith("mate"))return false;
+        if(id=="matePick"){
+            chosenA=g.ParentOne;chosenB=g.ParentTwo;choosingParents=true;
+        }else if(choosingParents){
+            if(id=="mateAuto"){g.ClearParents();choosingParents=false;Save();}
+            else if(id=="mateCancel")choosingParents=false;
+            else if(id=="mateApply"){
+                if(g.SelectParents(chosenA,chosenB)){choosingParents=false;Save();}
+            }else{
+                int n;
+                if(int.TryParse(id.Substring(4),out n) && g.Fish.Any(f=>f.Id==n && f.Adult)){
+                    if(n==chosenA)chosenA=0;
+                    else if(n==chosenB)chosenB=0;
+                    else if(chosenA==0)chosenA=n;
+                    else chosenB=n;
+                }
+            }
+        }
+        RefreshShelf();return true;
+    }
     void BreedingView(){
+        if(choosingParents){ParentPicker();return;}
         Pet first,second;
         g.Candidates(out first,out second);
         int adults=g.Adults;
@@ -46,32 +99,34 @@ public partial class Pool {
         CandidateCard(second,266);
         E(260,194,13,13,white);
         if(missing)Txt("＋",260,194,15,mint);else Heart(260,194,8);
-        string environment=g.Level==0?"本缸无需布置":"布置达标 "+score+"/"+g.Level+" 类";
+        string environment=g.Level==0?"本缸无需布置":"布置 "+score+" 类";
         string tip=g.Full?g.Next():SingleStockKind>=0?"同种、跨种都能配对。换装不会改变鱼种。":
             missing?"先挑两条喜欢的小鱼，长大后自动配对":
             poor?"底沙、草或珊瑚、其他摆件、水面玩具各计一类":
             upset?"饿了就投喂，孤单时摸摸它或玩完一局小游戏":
-            environment+"  ·  "+(ready?"孕育速度 "+Math.Round(rate*100)+"%  ·  给宝宝留一个空位":
+            environment+"  ·  "+(ready?"孕育速度 "+Math.Round(rate*100)+"%  ·  "+(Garden.ChildGeneration(first,second)==2?"养大宝宝，有机会迎来第三代":"全缸共用进度"):
                 "再过 "+Garden.Duration(second.Remaining)+" 开始孕育");
         Txt(tip,260,244,13,sub,false,0,386);
 
         R(67,263,386,34,12,"#FFF3DB");
         Spark(85,280,8,"#F2A332");
         int births=Math.Max(1,g.BirthLimit-g.BirthMisses);
-        string odds=missing?"只有跨种繁育才有机会诞生隐藏款":first.Kind==second.Kind?
-            "同种只生常规款 · 跨种才有机会出隐藏款":
-            births==1?"下一次跨种繁育必出隐藏款":"跨种繁育 · 最多再生 "+births+" 条跨种宝宝必出隐藏款";
+        int gen=missing?0:Garden.ChildGeneration(first,second);
+        string odds=missing?"同种、跨种都能生出稀有小鱼":"第 "+gen+" 代 · "+(first.Kind==second.Kind?
+            "同种 · 稀有小鱼，跨种保底不变":births==1?"本次必出跨种限定":
+            "跨种限定 "+(100*g.RareChance(gen)).ToString("0.#")+"% · 最多再跨种 "+births+" 次必出");
         Txt(odds,271,280,13,"#8A6338",true,0,342);
-
-        Btn("list",g.Full && adults>2?"回鱼册选鱼送行":"返回鱼册",69,311,169,37);
+        if(adults>=2)Btn("matePick",g.ParentOne==0?"指定下一对":"更换指定亲本",69,311,169,37);
+        else Btn("list","返回鱼册",69,311,169,37);
         if(g.Full && expandable)Btn("studio","去装饰鱼缸",250,311,201,37,true);
-        else if(g.Full && adults>2)Btn("album","查看图鉴",250,311,201,37,true);
+        else if(g.Full && adults>2)Btn("list","回鱼册选鱼送行",250,311,201,37,true);
         else if(SingleStockKind>=0)Btn("match","挑选繁育伙伴",250,311,201,37,true);
         else if(!g.Full && missing)Btn("shop",first==null?"挑选第一条鱼":"挑选繁育伙伴",250,311,201,37,true);
         else if(!g.Full && poor)Btn("studio","去布置鱼缸",250,311,201,37,true);
         else if(upset && g.MoodOf(first)!=Feeling.Hungry && g.MoodOf(second)!=Feeling.Hungry &&
             g.MoodOf(first)!=Feeling.Neglected && g.MoodOf(second)!=Feeling.Neglected)
             Btn("games","去乐园陪伴",250,311,201,37,true);
+        else if(ready && !upset)Btn("album","查看图鉴",250,311,201,37,true);
         else Txt(g.Clock>=g.FeedAt?"回鱼缸悬停玩具或按空格喂食":Garden.Duration(g.FeedAt-g.Clock)+" 后可再喂",350,330,13,sub,false,0,205);
     }
 }

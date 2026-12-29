@@ -18,7 +18,7 @@ public partial class Pool {
         public Ornament O;
         public double X,Y,Z,LX,LY;
     }
-    readonly Critter[] critters={new Critter(),new Critter(),new Critter(),new Critter(),new Critter(),new Critter()};
+    readonly Critter[] critters={new Critter(),new Critter(),new Critter(),new Critter(),new Critter(),new Critter(),new Critter(),new Critter()};
     bool crittersStarted;
 
     static bool IsPlantKind(int k){return (k>=0 && k<=4) || k==41 || k==43 || k==44;}
@@ -167,6 +167,8 @@ public partial class Pool {
                 c.X=230;c.Y=250;c.Z=0;c.State=0;c.Until=t+Rnd(9,18);
                 if(!PickDen(c)){c.GoalX=c.X;c.GoalY=c.Y;c.GoalZ=c.Z;}
                 break;
+            case 6:c.X=100;c.Y=244;c.Z=0;break;
+            case 7:c.X=312;c.Y=100;c.Z=4;break;
             default:
                 c.X=246;c.Y=140;c.Z=-4;c.State=0;c.Zone=-1;
                 PickTurtleGoal(c);
@@ -450,5 +452,20 @@ public partial class Pool {
         if(g.InReef(3))UpdateSeaHorse(critters[3],dt);
         if(g.InReef(4))UpdateOctopus(critters[4],dt);
         if(g.InReef(5))UpdateTurtle(critters[5],dt);
+        if(g.InReef(6)){
+            var c=critters[6];
+            double x=100,y=244;
+            foreach(var o in g.Ornaments){
+                if(o.Stored || o.Kind<5 || o.Kind>9)continue;
+                Rect box=ItemBox(o,g.ContentScale);
+                x=Clamp(box.X+box.Width*.5,85,435);y=Clamp(box.Top-6,142,266);break;
+            }
+            GlideCritter(c,dt,x+7*Sin(t*.64),y+5*Cos(t*.91),8+15*Sin(t*.35),1.6);
+            if(t>=c.Until && panel==0){
+                if(t>2)cleanUntil=t+12;
+                c.Until=t+32;
+            }
+        }
+        if(g.InReef(7))GlideCritter(critters[7],dt,272+128*Sin(t*.13),103+6*Sin(t*.91),3+26*Cos(t*.24),1.3);
     }
 }

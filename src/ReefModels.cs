@@ -37,8 +37,8 @@ internal sealed partial class FishRenderer {
     // once, against that same background even where several ribbon faces meet.
     int[] below;
     int veil,bx,by,bw;
-    void BeginBell(){
-        int reach=(int)Math.Ceiling(mul*46)+2;
+    void BeginBell(int radius=46){
+        int reach=(int)Math.Ceiling(mul*radius)+2;
         bx=Math.Max(0,(int)ox-reach);by=Math.Max(0,(int)oy-reach);
         bw=Math.Min(w,(int)ox+reach)-bx;
         int bh=Math.Min(h,(int)oy+reach)-by;
@@ -544,6 +544,8 @@ internal sealed partial class FishRenderer {
             case 3:Seahorse(phase,joy);break;
             case 4:Octopus(phase,joy);break;
             case 5:Turtle(phase,joy,headSide);break;
+            case 6:Shrimp(phase,joy);break;
+            case 7:Otter(phase,joy);break;
         }
         reefAnimal=false;
     }

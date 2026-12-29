@@ -27,8 +27,9 @@ public partial class Pool {
             DrawFish(n.Kind,106,y,.40,1,1,0,false,false);
             if(!n.Read)Badge(74,y-13);
             string label=n.Automatic?"自动出海":n.Departure?"送行出海":"宝宝出生";
+            if(!n.Departure && n.ParentA!=null && n.ParentB!=null)label=n.ParentA+"和"+n.ParentB+"的宝宝";
             Txt(label+" · "+n.Name,145,y-9,14,ink,true,-1,217);
-            Txt(Garden.Styles[n.Kind]+"  ·  "+(n.Reward>0?"珍珠 +"+n.Reward:"珍珠已满"),145,y+10,12,sub,false,-1,235);
+            Txt((Garden.IsRare(n.Kind)?"稀有 · ":"")+Garden.Styles[n.Kind]+(n.Generation>0?" · 第 "+n.Generation+" 代":"")+"  ·  "+(n.Reward>0?"珍珠 +"+n.Reward:"珍珠已满"),145,y+10,12,sub,false,-1,235);
             int minutes=(int)Math.Floor(Math.Max(0,g.Clock-n.At)/60);
             string ago=minutes==0?"刚刚":minutes<60?minutes+" 分钟前":minutes<1440?minutes/60+" 小时前":minutes/1440+" 天前";
             Txt(ago,442,y,12,sub,false,1,80);

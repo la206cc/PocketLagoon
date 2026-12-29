@@ -2,9 +2,9 @@ using System;
 
 internal sealed partial class FishRenderer {
     // X points to the snout, Y to the back, Z across the body.
-    static readonly int[] coat={0xff9326,0x37baff,0xff77a2,0xffce30,0x59da80,0xb978f4,0xfff1cf,0xff9475,0x5163dc,0xe7b16c,0xff7421,0xffcc4e,0xe0ecff,0x37c9ce,0x4f9bca,0x8561bd,0x528ecd,0xff472e,0xffdbec,0xff91b7,0x293d99,0x13ba90,0xe74136,0x634bd6};
-    static readonly int[] fin={0xff6531,0x236deb,0xef396e,0xff9120,0x0cac89,0x7750d5,0xf7532b,0xf6625a,0x4d38b5,0xb9623e,0xff8328,0xe49121,0x7b95cc,0x6847ed,0x236eaf,0x4e338c,0x3889db,0xf22c36,0xe28cb9,0xe84888,0x2568c9,0x088463,0xff7c18,0x2273c4};
-    static readonly int[] crown={0xffda58,0x8aeaff,0xffc1bd,0xffed83,0xcdf969,0xe6b8ff,0xfff3d6,0xffcf98,0xa496ff,0xffe5ac,0xffab4e,0xfff4ad,0xffeb83,0x6bfff5,0x9fd9ff,0xe8a9ff,0x73ddea,0xffcb67,0xfffaf3,0xffe6c6,0x9775ff,0xdafb68,0xffeb65,0x6ffff1};
+    static readonly int[] coat={0xff9326,0x37baff,0xff77a2,0xffce30,0x59da80,0xb978f4,0xfff1cf,0xff9475,0x5163dc,0xe7b16c,0xff7421,0xffcc4e,0xe0ecff,0x37c9ce,0x4f9bca,0x8561bd,0x528ecd,0xff472e,0xffdbec,0xff91b7,0x293d99,0x13ba90,0xe74136,0x634bd6,0x6aaec8,0xe9ad65,0xff9880,0x849795,0xffe29c,0xaf88d9,0x49cde6,0x45538e,0xff94ad,0x48c99a,0x8580dd,0xe74759,0x669ac6,0x73e4f8,0x38ccc7,0x242347};
+    static readonly int[] fin={0xff6531,0x236deb,0xef396e,0xff9120,0x0cac89,0x7750d5,0xf7532b,0xf6625a,0x4d38b5,0xb9623e,0xff8328,0xe49121,0x7b95cc,0x6847ed,0x236eaf,0x4e338c,0x3889db,0xf22c36,0xe28cb9,0xe84888,0x2568c9,0x088463,0xff7c18,0x2273c4,0x3679ac,0xbe6341,0xd65061,0x52636e,0xf77c24,0x7441aa,0x496ae7,0x55307a,0xf05181,0x128a70,0x5242aa,0xa11f49,0x4a65a3,0x864dd9,0x297fa7,0x131531};
+    static readonly int[] crown={0xffda58,0x8aeaff,0xffc1bd,0xffed83,0xcdf969,0xe6b8ff,0xfff3d6,0xffcf98,0xa496ff,0xffe5ac,0xffab4e,0xfff4ad,0xffeb83,0x6bfff5,0x9fd9ff,0xe8a9ff,0x73ddea,0xffcb67,0xfffaf3,0xffe6c6,0x9775ff,0xdafb68,0xffeb65,0x6ffff1,0xaaf4eb,0xffdf94,0xffda87,0xc3e0a4,0xfff8cb,0xffcee8,0xf5fbff,0xbdabff,0xffdfcc,0xa9ed68,0xb7a6ff,0xffb8a4,0xe2faff,0xff81af,0xffbde1,0x62528d};
     static readonly V Milk=RGB(0xfff3dd),Ink=RGB(0x572535);
     sealed class Form {
         public readonly int rings,slices;
@@ -36,6 +36,22 @@ internal sealed partial class FishRenderer {
             if(k==13){w=25;}
             if(k==14){h=24;w=29;}
             if(k==17 || k==22){w=31;h=33;}
+            if(k==24){l=31;h=35;w=16;taper=.04;}
+            if(k==25){l=44;h=17;w=32;taper=.14;}
+            if(k==26){l=39;h=33;w=35;taper=.49;}
+            if(k==27){l=36;h=25;w=32;taper=.12;}
+            if(k==28){l=52;h=12;w=12;taper=.22;}
+            if(k==29){l=30;h=28;w=26;taper=.07;}
+            if(k==30){l=46;h=19;w=19;taper=.32;}
+            if(k==31){l=40;h=23;w=31;taper=.31;}
+            if(k==32){l=31;h=27;w=32;taper=.08;}
+            if(k==33){l=39;h=23;w=24;taper=.28;}
+            if(k==34){l=33;h=31;w=28;taper=.06;}
+            if(k==35){l=41;h=27;w=30;taper=.34;}
+            if(k==36){l=32;h=24;w=26;taper=.09;}
+            if(k==37){l=43;h=23;w=22;taper=.26;}
+            if(k==38){l=41;h=24;w=26;taper=.32;}
+            if(k==39){l=33;h=32;w=32;taper=.015;}
             int i=0;
             for(int a=0;a<=rings;a++){
                 double u=PI*a/rings,x=Cos(u),s=Sin(u),f=Profile(x);
@@ -72,7 +88,28 @@ internal sealed partial class FishRenderer {
     }
     static V Pattern(int k,double x,double y,double z){
         V color=Mix(RGB(coat[k]),RGB(crown[k]),Smooth(-.05,1.04,y)*.88);
-        if(k>=Garden.Common){
+        if(k>=32)return SecondPattern(k,x,y,z,color);
+        if(k>=24){
+            if(k==24){
+                for(int i=0;i<6;i++)color=Mix(color,Milk,.86*Spot(x,y,-.6+i*.18,.27+.23*Sin(i*2),.097,.083));
+            }else if(k==25 || k==27){
+                for(int i=0;i<9;i++){
+                    double patch=Spot(x,y,-.83+i*.165,.26+.41*Cos(i*2.57),k==25?.11:.26,k==25?.21:.33);
+                    color=Mix(color,i%3==0?Milk:RGB(fin[k]),patch*.68);
+                }
+            }else if(k==26){
+                color=Mix(color,RGB(0xff6174),Spot(x,y,.48,-.18,.27,.16));
+                color=Mix(color,Milk,.72*Smooth(.86,.98,Cos(13*x+2*y))*Smooth(.36,-.2,x));
+            }else if(k==28){
+                color=Mix(color,RGB(0xe96625),Smooth(.05,.31,Cos(17*x+1.4*y))*Smooth(.68,.49,x));
+            }else if(k==29){
+                color=Mix(color,RGB(0xffefdc),Smooth(-.1,.04,x+.12*Sin(y*6)));
+            }else if(k==30){
+                color=Mix(color,Milk,Smooth(.14,.04,Math.Abs(y-.22*x)));
+            }else{
+                color=Mix(color,RGB(0xffcf74),Smooth(.135,.04,Math.Abs(y-.3-.17*Sin(12*x)))*Smooth(.5,.13,x));
+            }
+        }else if(k>=Garden.Common){
             if(k==18){
                 double moon=Spot(x,y,-.28,.27,.325,.38)*(1-Spot(x,y,-.16,.37,.277,.32));
                 color=Mix(color,RGB(0xffac23),moon);
@@ -184,11 +221,16 @@ internal sealed partial class FishRenderer {
     void Hull(){
         var m=form;
         if(vert.Length<m.point.Length)vert=new P[m.point.Length];
-        for(int j=0;j<m.point.Length;j++)Vertex(j,m.point[j]*puff,m.normal[j],m.tint[j],0);
+        for(int j=0;j<m.point.Length;j++){
+            V tint=m.tint[j];
+            if(kind==37)tint=PrismLight(tint,m.point[j].x/m.l);
+            Vertex(j,m.point[j]*puff,m.normal[j],tint,0);
+        }
         Grid(m.rings,m.slices,1);
     }
     void Face(bool happy,bool eating){
-        double spacing=form.w*.61,level=form.h*.116;
+        if(kind==39){NightEyes();return;}
+        double spacing=form.w*.61,level=form.h*(kind==32?.24:.116);
         double r=Math.Min(8.35,Math.Min(form.h*.35,form.w*.34));
         for(int sign=-1;sign<=1;sign+=2){
             V center=form.Surface(level,spacing*sign)*puff;
@@ -208,6 +250,7 @@ internal sealed partial class FishRenderer {
                 }
             }
         }
+        if(kind==32){KissLips(eating);return;}
         double lip=-form.h*.115;
         if(eating){
             V p=form.Surface(lip,0)*puff;
@@ -227,8 +270,8 @@ internal sealed partial class FishRenderer {
     // Swept caudal fin with a flexible, scalloped trailing edge.
     void Tail(){
         bool veil=kind==13 || kind==17 || kind==22;
-        double len=kind==22?50:kind==18?27:kind==11?23:kind==13?51:kind==17?47:kind==14?31:39;
-        double half=kind==22?38:kind==21?29:veil?36:kind==14?30:kind==11?17:26;
+        double len=kind==39?16:kind==32?23:kind==37?49:kind==24?13:kind==28?18:kind==29?23:kind==22?50:kind==18?27:kind==11?23:kind==13?51:kind==17?47:kind==14?31:39;
+        double half=kind==39?12:kind==37?36:kind==28?8:kind==24?22:kind==22?38:kind==21?29:veil?36:kind==14?30:kind==11?17:26;
         int rows=mul>2.5?20:12,cols=mul>2.5?40:24;
         double root=-form.l*.80*puff;
         double spread=1+.08*Cos(beat-2.8)+.055*effort;
@@ -244,6 +287,9 @@ internal sealed partial class FishRenderer {
                 if(kind==1 || kind==5 || kind==9 || kind==18 || kind==19)edge=1.06-.49*f*f+.041*Cos(3*PI*v);
                 if(kind==2 || kind==7 || kind==11)edge=1.05-.51*f*f;
                 if(kind==14)edge=.47+.61*f;
+                if(kind==37)edge=.94-.13*Cos(PI*4*v)-.28*f*f;
+                if(kind==34 || kind==32)edge=1.12-.73*f*f;
+                if(kind==35)edge=.95-.11*Cos(PI*5*v);
                 double rib=Cos((veil?7:5)*PI*v);
                 double run=len*u*(edge+.033*rib+.05*v+.036*wave);
                 double wide=(.155+.845*Smooth(-.08,1.13,u))*half;
@@ -254,6 +300,7 @@ internal sealed partial class FishRenderer {
                 if(kind==13)color=Mix(RGB(0x492ad1),RGB(0xff6394),u*.8+.085*wave);
                 if(kind==22)color=Mix(RGB(0xd22246),RGB(0xffdc39),Sat(u+.22*wave));
                 if(kind==20)color=Mix(color,RGB(0x7affff),u*u);
+                if(kind==37)color=PrismLight(Spectrum(.5-.48*v),-1-u);
                 if(kind==10 && u>.76)color=RGB(0x34263c);
                 color=Mix(color,Milk,.28*Smooth(.12,.9,rib)*Smooth(.12,.75,u));
                 double band=Smooth(.83,.95,u)+Smooth(.84,1,f)*.75;
@@ -285,6 +332,7 @@ internal sealed partial class FishRenderer {
                 double sweep=depth*u*u*(.65*bend+.12*rib*sw);
                 V center=basePoint+along*tip+fan*lift+across*sweep;
                 V color=Mix(finTint,RGB(crown[kind]),.12+.46*u+.12*v);
+                if(kind==37)color=PrismLight(color,0);
                 color=Mix(color,Milk,Sat(.19*u*(.5+.5*rib)+.52*Smooth(.79,.98,u)));
                 for(int face=0;face<2;face++){
                     double sign=face==0?1:-1;
@@ -302,8 +350,8 @@ internal sealed partial class FishRenderer {
             double flutter=.66+(.42-.11*effort)*Sin(cycle)+.18*turn*sign;
             V axis=new V(-Cos(flutter),-.33+.30*Cos(cycle),sign*Sin(flutter)).Unit();
             V anchor=new V(8,-.14*form.h,sign*.89*form.w)*puff;
-            double len=kind==14 || kind==20?31:kind==11?19:26;
-            Fan(anchor,axis,Y,len,kind==13?11:9.4,4.2,cycle,false);
+            double len=kind==28?10:kind==14 || kind==20?31:kind==11?19:26;
+            Fan(anchor,axis,Y,len,kind==28?3:kind==13?11:9.4,4.2,cycle,false);
         }
     }
     void Dorsal(bool lower){
@@ -404,7 +452,42 @@ internal sealed partial class FishRenderer {
             }
         }
     }
+    void FamilyFins(){
+        Tail();
+        if(kind!=30)SideFins();
+        V accent=RGB(crown[kind]);
+        for(int sign=-1;sign<=1;sign+=2){
+            if(kind==24){
+                Fan(new V(-10,sign*24,0),new V(-.44,sign,.08*Sin(beat)).Unit(),X,31,10,4,beat,true);
+            }else if(kind==25){
+                Fan(new V(-4,1,sign*20),new V(-.83,0,.55*sign),X,34,25,4,beat,false);
+            }else if(kind==26){
+                Oval(new V(21,-9,sign*29),X,Y,Z,13,10,7,RGB(0xff9e8d));
+            }else if(kind==27){
+                for(int i=0;i<3;i++)
+                    Oval(new V(10-i*13,20-i*2,sign*9),X,Y,Z,10,8-i,9,Mix(finTint,accent,.25+i*.13));
+            }else if(kind==29){
+                Leaf(new V(-9,20,sign*8),new V(-.7,.58,sign*.42),22,9,accent);
+            }else if(kind==30){
+                for(int i=0;i<3;i++){
+                    V axis=new V(-.48-i*.27,.49-i*.19+.28*Sin(beat*.7),sign*(.95-i*.23));
+                    Leaf(new V(5-i*6,5,sign*14),axis,58-i*6,10-i,Mix(finTint,accent,.78-i*.29));
+                }
+            }else if(kind==31){
+                V prev=new V(31,-6,sign*16);
+                for(int i=1;i<=18;i++){
+                    double u=i/18.0;
+                    V p=new V(31+18*Sin(4.3*u),-6-18*Sin(u*PI)+6*u+3*u*Sin(beat),sign*(16+39*u));
+                    Tube(prev,p,2.1-u,2.05-u,RGB(0xffcf74),2);prev=p;
+                }
+                Ball(prev,2.5,RGB(0xffefac),2);
+            }
+        }
+        if(kind==26 || kind==31)Dorsal(false);
+    }
     void Features(){
+        if(kind>=32){SecondFeatures();return;}
+        if(kind>=24){FamilyFins();return;}
         if(kind==16 || kind==23){
             Manta();
             if(kind==23)for(int j=-1;j<=1;j+=2)
@@ -451,13 +534,19 @@ internal sealed partial class FishRenderer {
         }
     }
     public void Fish(int k,double x,double y,double z,double size,double yaw,double pitch,double roll,double phase,bool happy,bool eating,
-        double stroke=.67,double bend=0,double lid=0){
+        double stroke=.67,double bend=0,double lid=0,double expression=0){
+        reaction=expression;
         kind=k;beat=phase;effort=stroke;turn=bend;blink=lid;outlinePending=true;
+        if(k>=40){
+            reefAnimal=true;Camera(x,y,z,size,yaw,pitch,roll);
+            ThirdModel(happy,eating);reefAnimal=false;return;
+        }
         int lod=size*density>2.5?2:size*density>=1.21?1:0;
         lock(forms){form=forms[k,lod]??(forms[k,lod]=new Form(k,lod));}
         puff=k==11?(happy?1.16:1+.024*Sin(phase)):1+.007*Sin(phase*.68);
         PoseSpine();
         bodyTint=RGB(coat[k]);finTint=RGB(fin[k]);
+        if(k==37)finTint=PrismLight(finTint,0);
         Camera(x,y,z,size,yaw,pitch,roll);
         Hull();Features();Face(happy,eating);
     }

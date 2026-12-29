@@ -91,6 +91,7 @@ public partial class Pool {
         if(cue==1 && dist<48*s.Size && t>caressAt && t-moveTime<.24 && age>.38){
             s.Happy=t+1.1;s.Dance=t+1.1;caressAt=t+2.4;
             Burst(s.X,s.Y-20,0,3);
+            PetShow(s);
             if(g.Play(s.F))Daily(2);
         }
         return true;
@@ -99,7 +100,12 @@ public partial class Pool {
         if(g.Wish(bit)){Say("今日心愿完成！  星星 +3   珍珠 +"+g.LastWishPearls,4);Burst(260,195,2,12);}
     }
     static double Tempo(int k){
-        switch(k){case 10:return 1.42;case 11:return .73;case 12:return .82;case 13:return .92;case 14:return .86;case 15:return .8;case 16:return .68;case 17:return 1.15;case 18:return 1.2;case 19:return .77;case 20:return .66;case 21:return .84;case 22:return 1.27;case 23:return .71;}
+        switch(k){case 10:return 1.42;case 11:return .73;case 12:return .82;case 13:return .92;case 14:return .86;case 15:return .8;case 16:return .68;case 17:return 1.15;case 18:return 1.2;case 19:return .77;case 20:return .66;case 21:return .84;case 22:return 1.27;case 23:return .71;case 24:return .67;case 25:return .83;case 26:return .8;case 27:return .63;case 28:return 1.05;case 29:return .91;case 30:return 1.36;case 31:return .79;
+            case 32:return 1.08;case 33:return .93;case 34:return .62;case 35:return 1.13;
+            case 36:return .76;case 37:return 1.21;case 38:return .87;case 39:return .69;
+            case 40:return .62;case 41:return .78;case 42:return 1.17;case 43:return 1.28;case 44:return .87;
+            case 45:return .72;case 46:return 1.15;case 47:return .52;case 48:return .59;case 49:return 1.08;
+            case 50:return .82;case 51:return .91;case 52:return .74;}
         return 1;
     }
 }

@@ -11,7 +11,9 @@ public class Pet {
     public string Name;
     // Birth-time snapshots survive renaming and departure. Never infer kinship by name.
     public string ParentA, ParentB;
-    public int Children;
+    public BirthRecord Origin;
+    public int Children,FlowerDay;
+    public bool TearGift;
     public double Growth, Love, LastMeal, LastContact, CheerUntil, AdultSeconds;
     public bool Adult { get {return Growth>=1;} }
     public double Remaining { get {return Math.Max(0,1-Growth)*Garden.GrowTime(this);} }
@@ -39,8 +41,10 @@ public partial class Garden {
     public const int VisitorPity=24;
     public static readonly string[] Homes={"贝壳小屋","薄荷浅湾","珊瑚花园","星砂海岸","月光环礁"};
     public static readonly string[] Styles={"蜜橘","海盐","莓果","柠檬","青提","香芋","锦鲤","桃桃","星夜","奶糖","小丑鱼","刺河豚","神仙鱼","半月斗鱼","小鲸鲨","灯笼鱼","蝠鲼","蝶尾金鱼",
-        "月兔鱼","樱花龙","星灯鲸","薄荷叶龙","日冕凤尾","极光鳐"};
-    static readonly int[] Order={0,1,10,2,11,3,12,4,13,5,14,6,15,7,16,8,17,9};
+        "月兔鱼","樱花龙","星灯鲸","薄荷叶龙","日冕凤尾","极光鳐","圆饼","歪歪","胖头","灰岩","面条","半个","文鳐鱼","地震鲶",
+        "贴贴","送花","呓语","白头","小云","彩虹","鲛人","海坊主宝宝",
+        "尼斯","冉遗鱼","嗝嗝","痒痒","醋醋","壮壮","走音","神游","大大","双双","沙漏","送行","薄纱"};
+
     public static readonly int[] Need={0,0,3,6,10,15,21,28,36,45,0,1,4,8,13,19,26,34};
     public int Tank, Habitat, Stars, Games, Today, Marks;
     // 0 = the first-run guide is still active; 4 = finished or skipped.
@@ -53,36 +57,17 @@ public partial class Garden {
     public bool Locked, Clean;
     public int Desktop;
     public const int Common=18;
-    public static readonly int[] Favorite={0,1,2,3,4,2};
-    public int BirthMisses,ShellMisses,NewRares;
+    public long Seen,NewRares;
+    public int BirthMisses,ShellMisses;
     public int FeedPearlsToday,PlayPearlsToday,GamePrizesToday;
     [XmlIgnore] public int LastFeedPearls,LastPlayPearls;
     public int SurpriseSeed=Guid.NewGuid().GetHashCode();
-    public bool Available(int i){return (Seen&(1<<i))!=0 || (i<Common && Stars>=Need[i]);}
-    public int RareCount {get{return Enumerable.Range(Common,Styles.Length-Common).Count(Available);}}
+    public bool Available(int i){return Discovered(i) || (i<Common && Stars>=Need[i]);}
+    public int RareCount {get{return Rares.Count(Discovered);}}
     // Save the sequence and both counters so closing the window doesn't reset a streak.
     double Roll(){
         SurpriseSeed=unchecked(SurpriseSeed*1664525+1013904223);
         return (uint)SurpriseSeed/4294967296.0;
-    }
-    int DrawRare(){
-        bool missing=RareCount<Styles.Length-Common;
-        int total=0,chosen=Common;
-        for(int i=Common;i<Styles.Length;i++){
-            if(missing && Available(i))continue;
-            int weight=Favorite[i-Common]==Habitat?3:1;
-            total+=weight;
-            if(Roll()*total<weight)chosen=i;
-        }
-        return chosen;
-    }
-    public int BirthLimit { get { return RareCount==0?4:7; } }
-    int BabyKind(Pet first,Pet second){
-        if(first.Kind!=second.Kind && (++BirthMisses>=BirthLimit || Roll()<.12+.025*(BirthMisses-1))){
-            BirthMisses=0;return DrawRare();
-        }
-        foreach(int species in Order)if((Seen&(1<<species))==0)return species;
-        return (first.Kind*3+second.Kind+Born*7)%Common;
     }
     public int PearlVisitor(){
         if(++ShellMisses<VisitorPity && Roll()>=VisitorChance)return -1;
@@ -103,7 +88,7 @@ public partial class Garden {
     }
     static readonly string[] Names={"橘子","泡泡","莓莓","布丁","小芽","芋圆","锦锦","桃酥","星星","奶盖","可可","小满","糯米","团子","豆包","圆圆","啵啵","阿福","卷卷","小葵"};
     public List<Pet> Fish=new List<Pet>();
-    public int Level, Pearls=6, Born, Sent, Seen;
+    public int Level, Pearls=6, Born, Sent;
     public double Clock, Pair, Stash, FeedAt, PlayAt, BonusAt=32;
     public bool RandomPearl,CloseToTray;
     public double PearlX,PearlY;
@@ -147,8 +132,8 @@ public partial class Garden {
         if(Fish.Any(p=>p.Name==name)) name+=(Born+1).ToString();
         var fish=new Pet{Id=++Born,Kind=kind,Generation=gen,Name=name,Growth=growth,LastMeal=Clock,LastContact=Clock};
         Fish.Add(fish);
-        if(kind>=Common && !Available(kind))NewRares|=1<<kind;
-        Seen|=1<<kind;
+        if(IsRare(kind) && !Discovered(kind))NewRares|=1L<<kind;
+        Seen|=1L<<kind;
         return fish;
     }
     public bool Feed(){
@@ -193,7 +178,7 @@ public partial class Garden {
     }
     public string Next(){
         if(Fish.Count==0)return "去水族小铺挑选第一条小鱼";
-        if(Fish.Count==1)return "再养一条鱼，跨种繁育有机会出隐藏款";
+        if(Fish.Count==1)return "再养一条初代，留个空位迎接稀有小鱼";
         if(Full) {
             if(Level==Prices.Length)return Adults>2?"满缸暂停繁育 · 可从档案送成鱼旅行":"满缸暂停繁育 · 有 3 条成鱼后可送行";
             if(CanUpgrade)return "小家住满啦 · 去「装饰 → 鱼缸」搬家扩容";
@@ -251,7 +236,7 @@ public partial class Garden {
             g.Mail.RemoveAll(m=>m==null || m.Kind<0 || m.Kind>=Styles.Length || m.Place<0 || m.Place>=6);
             g.RestoreDecor();g.RestoreToys();g.RestoreFavorites();
             g.OwnedLights=(g.OwnedLights|1|(1<<g.Light))&((1<<LightCount)-1);
-            g.Residents&=63;g.OwnedResidents=(g.OwnedResidents|g.Residents)&63;
+            int mask=(1<<PartnerPrices.Length)-1;g.Residents&=mask;g.OwnedResidents=(g.OwnedResidents|g.Residents)&mask;
             for(int i=0;i<g.Fish.Count;i++){
                 var f=g.Fish[i];
                 if(f.Id<=0)f.Id=i+1;
@@ -260,9 +245,10 @@ public partial class Garden {
                 if(!(f.Love>=0 && f.Love<double.MaxValue))f.Love=0;
                 g.Born=Math.Max(g.Born,f.Id);
                 if(String.IsNullOrEmpty(f.Name))f.Name=Styles[f.Kind];
-                g.Seen|=1<<f.Kind;
+                g.Seen|=1L<<f.Kind;
                 if(f.Costume<0 || f.Costume>=Styles.Length)f.Costume=-1;
             }
+            g.RestoreParents();g.RestoreRecords();
             if(!(g.Pair>=0 && g.Pair<=g.PairTime))g.Pair=0;
             // Migrate a pending short timer once. An already visible pearl stays put.
             if((!g.RandomPearl && g.BonusAt>g.Clock) || !(g.BonusAt<=g.Clock+600))g.SchedulePearl();
@@ -283,7 +269,7 @@ public partial class Garden {
                 int before=g.Pearls,n=g.Born,sent=g.Sent;
                 int rareBefore=g.RareCount;g.Advance(away);
                 if(away>=45)msg="欢迎回来！珍珠 +"+(g.Pearls-before)+(g.Born>n?"，新宝宝 +"+(g.Born-n):"");
-                if(g.RareCount>rareBefore)msg="离线时诞生了隐藏款「"+Styles[g.Fish.Last(f=>f.Kind>=Common).Kind]+"」";
+                if(g.RareCount>rareBefore)msg="离线时发现 "+(g.RareCount-rareBefore)+" 款稀有小鱼 · 去图鉴看看吧";
                 if(g.Sent>sent)msg+=" · 出海 "+(g.Sent-sent)+" 条";
                 if(file!=path)msg="已从上一次备份恢复小鱼";
                 return g;

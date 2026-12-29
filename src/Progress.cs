@@ -96,7 +96,7 @@ public partial class Pool {
         ResizeSavedDock(oldLevel);
         fx.Clear();school.Clear();schoolFrame=null;visitor=-1;
         lastCue=0;duckServed=nearby=false;ResetHabits();feedEnd=tapEnd=nearUntil=duckWait=pearlWait=0;
-        page=letter=0;hiddenPage=false;Sync();
+        page=letter=0;albumTab=albumPage=0;Sync();
         ClosePanel();
         if(g.Guide==0)Resize();
         Say(request==Change.Reset?"已重新开始，原进度在「回退记录」":"已载入"+SlotName(i),3);

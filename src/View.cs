@@ -237,7 +237,7 @@ public partial class Pool {
                 case "min":str="最小化";break;
                 case "close":str=g.CloseToTray?"保存并收起到托盘":"保存并退出";break;
                 case "status":str="查看成长进度和陪伴设置";break;
-                case "b2":str=g.HasNews?"鱼册 · 有未读动态":g.NewRares!=0?"图鉴 · 发现了新隐藏款":"小鱼档案、动态、图鉴与来信";break;
+                case "b2":str=g.HasNews?"鱼册 · 有未读动态":g.NewRares!=0?"图鉴 · 发现了新稀有小鱼":"小鱼档案、动态、图鉴与来信";break;
                 case "memory":str=g.HasMail?"信笺 · 有新明信片":"小鱼关系与旅行信笺";break;
                 case "studio":str="用珍珠购买装饰，自由摆放";break;
                 case "games":str="小游戏和今日心愿";break;

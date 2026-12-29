@@ -6,17 +6,23 @@ using System.Collections.Generic;
 
 public partial class Pool {
     void SwimPose(Swimmer s,double dt,bool greet,bool chase){
-        double dest=greet?64:chase?40:s.DepthGoal;
+        int k=s.F.Look;
+        double show=k>=32?ShowAge(s):-1;
+        bool front=!chase && show>=0 && (k==32 || k==33 || k==35 || k==39);
+        double dest=front?76:greet?64:chase?40:s.DepthGoal;
         double speed=greet?3.3:chase?2.2:1.12;
         s.Vz+=(Clamp((dest-s.Depth)*speed,-78,78)-s.Vz)*dt*4;
         s.Depth+=s.Vz*dt;
         double pace=Math.Sqrt(s.Vx*s.Vx+s.Vy*s.Vy+s.Vz*s.Vz);
-        int k=s.F.Look;
         double tempo=Tempo(k);
         bool ray=k==16 || k==23;
         double sign=Math.Abs(s.Vx)>5?Math.Sign(s.Vx):s.Turn<0?-1:1;
         double yaw=sign*(1.20+.15*Sin(t*.89+s.F.Id*2)-Clamp(s.Vz*.014,-.74,.84));
+        if(k==25)yaw*=1-.72*s.Figure;
         if(greet)yaw=Math.Atan2(finger.X-s.X,86);
+        if(k==40 && !chase)yaw=sign*((nearby?2.86:2.04+.24*Sin(t*.8))*(1-s.Expression)+.62*s.Expression);
+        if(k==48 && show>=0)yaw=sign*(1.21-.68*s.Expression);
+        if(front)yaw=k==35?s.MarkX*(.89+.24*Sin(show*9)):k==33?.35:0;
         double turnSpeed=2.8+.92*tempo;
         double steer=Clamp((yaw-s.Turn)*4.7,-turnSpeed,turnSpeed);
         s.YawRate+=(steer-s.YawRate)*(1-Math.Exp(-dt*10.5));
@@ -36,6 +42,17 @@ public partial class Pool {
         s.Phase+=dt*tempo*(2.15+5.56*s.Stroke+.66*Sin(s.Phase*2));
         double pitch=Clamp(greet?(s.Y-finger.Y)*.003:-s.Vy*.0056,-.43,.43)+.05*Sin(s.Phase*.56);
         double roll=.074*Sin(s.Phase*.69)-s.Bank*.43;
+        if(k==50 && !chase){pitch=0;roll=0;}
+        if(k==24)roll+=1.42*s.Figure;
+        if(k==25)roll+=.58*s.Figure;
+        if(k==28)pitch+=1.42*s.Figure;
+        if(k==30)pitch+=.19*s.Figure;
+        if(show>=0 && !chase){
+            if(k>=40)pitch+=Nod3(k,show);
+            if(k==34)roll+=.85*Sin(show*Math.PI);
+            if(k==35)pitch+=g.MoodOf(s.F)>=Feeling.Low?-.15:.26*Sin(show*Math.PI);
+            if(k==38)pitch+=.19*Sin(show*Math.PI*2);
+        }
         if(ray){roll+=.34*Sin(s.Turn);pitch-=.15;}
         if(t<s.Dance){
             double u=1-(s.Dance-t)/1.1;
@@ -46,7 +63,7 @@ public partial class Pool {
         s.Roll+=(roll-s.Roll)*(1-Math.Exp(-dt*6.7));
     }
     double SwimY(Swimmer s){
-        return s.Y+Sin(s.Phase*.47+s.F.Id)*2.75-(t<s.Dance?17*Sin((s.Dance-t)*Math.PI/1.1):0);
+        return s.Y+(s.F.Look==50?0:Sin(s.Phase*.47+s.F.Id)*2.75)+(s.F.Look>=40?s.Scale*Lift3(s.F.Look,ShowAge(s)):0)-(t<s.Dance?17*Sin((s.Dance-t)*Math.PI/1.1):0);
     }
     int visitor=-1;
     double visitStart,visitHappy,visitDir;
@@ -121,17 +138,21 @@ public partial class Pool {
         for(int i=0;i<school.Count;i++){
             var s=school[i];
             tankMesh.PickId=(sbyte)(i+1);
-            double y=SwimY(s),size=s.Scale;
+            double y=SwimY(s),size=s.Scale*(s.F.Look==48?2.5:1);
             double lid=t<s.BlinkEnd?Sin(Math.PI*(t-s.BlinkStart)/(s.BlinkEnd-s.BlinkStart)):0;
+            if(s.F.Look==27 && s.Figure>.65 && t>=s.Happy)lid=1;
+            if(s.F.Look==34 && ShowAge(s)>=0 && t>=feedEnd)lid=1;
+            if(s.F.Look==39 && ShowAge(s)>=0 && ShowAge(s)<.18)lid=Sin(ShowAge(s)*Math.PI/.18);
             tankMesh.QueueFish(s.F.Look,s.X,y-SchoolTop,s.Depth,size,s.Turn+(.026+.075*s.Stroke)*Sin(s.Phase),s.Pitch,s.Roll,
-                s.Phase,t<s.Happy,t<s.Mouth,s.Stroke,s.Bank,lid);
+                s.Phase,t<s.Happy,t<s.Mouth,s.Stroke,s.Bank,lid,s.F.Look==49?TwinTurn(ShowAge(s)):s.Expression);
         }
         DrawVisitor();
         DrawReef(); // Translucent bell samples the already depth-tested school.
         renderedAt=t;renderedLight=DisplayLight;schoolFrame=tankMesh.Frame();
         d.DrawImage(schoolFrame,view);
         foreach(var s in school){
-            if(s.F.Look<Garden.Common)continue;
+            DrawRipples(s);DrawSecondShow(s);
+            if(!Garden.IsRare(s.F.Look))continue;
             double u=(t*.36+s.F.Id*.618)%1;
             if(u<.36)Spark(s.X-28*s.Scale*Sin(s.Turn),SwimY(s)-(25+35*u)*s.Scale,6*Sin(u*Math.PI/.36)*s.Scale,"#FFFAAD");
         }
@@ -145,8 +166,8 @@ public partial class Pool {
     }
     readonly Dictionary<int,BitmapSource> thumbnails=new Dictionary<int,BitmapSource>();
     readonly FishRenderer[] portrait=new FishRenderer[3];
-    void DrawFish(int k,double x,double y,double scale,double face,double phase,double angle,bool happy,bool eating){
-        int id=k+(happy?32:0)+(face<0?64:0)+(eating?128:0);
+    void DrawFish(int k,double x,double y,double scale,double face,double phase,double angle,bool happy,bool eating,bool silhouette=false){
+        int id=k+(silhouette?512:0)+(happy?64:0)+(face<0?128:0)+(eating?256:0);
         int slot=panel==6 || scale<.5 || scale>1.5?0:(face>0?1:2);
         BitmapSource picture;
         if(slot!=0 || !thumbnails.TryGetValue(id,out picture)){
@@ -154,9 +175,19 @@ public partial class Pool {
             var mesh=portrait[slot];
             mesh.Clear();
             if(slot==0)phase=1;
-            mesh.Fish(k,98,72,0,1,face*(1+.16*Sin(phase*.5)),.035,face*(k==16||k==23?.43:.09),phase,happy,eating);
+            mesh.Fish(k,k==51?98+face*30:98,72,0,k==51?.72:k==40 || k==44?.86:k==48?1.36:1,face*(1+.16*Sin(phase*.5)),.035,face*(k==16||k==23?.43:.09),phase,happy,eating);
             picture=mesh.Frame();
-            if(slot==0){picture=picture.Clone();picture.Freeze();thumbnails[id]=picture;}
+            if(slot==0){
+                // Cache the solid silhouette separately so unlocking immediately reveals the full model.
+                if(silhouette){
+                    int w=picture.PixelWidth,h=picture.PixelHeight;
+                    var pixels=new int[w*h];
+                    picture.CopyPixels(pixels,w*4,0);
+                    for(int i=0;i<pixels.Length;i++)pixels[i]=pixels[i]==0?0:unchecked((int)0xff63849a);
+                    picture=BitmapSource.Create(w,h,96,96,PixelFormats.Bgra32,null,pixels,w*4);
+                }else picture=picture.Clone();
+                picture.Freeze();thumbnails[id]=picture;
+            }
         }
         T(x,y);A(angle);
         d.DrawImage(picture,new Rect(-98*scale,-72*scale,196*scale,144*scale));Pop(2);
@@ -178,19 +209,48 @@ public partial class Pool {
         for(int i=0;i<9;i++)Bubble(86+(i*103)%342+Sin(i+t)*8,320-(i*79+t*19)%242,3+i%5);
         d.DrawEllipse(waterShadow,null,new Point(260,284),105,13);
         inspector.Clear();
-        double scale=(k==12 || k==15 || k==18 || k==20?1.64:k==16 || k==23?1.84:2.03)/(1+.64*Math.Abs(tilt));
+        double scale=(k>=32?1.65:k==12 || k==15 || k==18 || k==20?1.64:k==16 || k==23?1.84:2.03)/(1+.64*Math.Abs(tilt));
+        if(k==40 || k==44)scale*=.78;
+        if(k==51)scale*=.81;
+        if(k==48)scale*=1.42;
+        bool showable=viewingAnimal<0?k>=32:viewingAnimal>=6;
+        double age=showable && previewEnd>t?Math.Max(0,1-(previewEnd-t)/ShowTime):-1;
+        double strength=Pulse3(age);
         if(viewingAnimal>=0){
             int species=viewingAnimal;
-            inspector.Animal(species,197,107,0,species==3 || species==0?2.58:species==2?2.6:2.84,orbit,tilt,0,Phase(species),0);
-        }else inspector.Fish(k,197+24*Sin(orbit),107+Sin(t*1.8)*3,0,scale,orbit,tilt,
-            (k==16||k==23?.29:.04)*Sin(orbit),t*4.32*Tempo(k),false,false,.66,0,t%6.2<.23?Sin(Math.PI*(t%6.2)/.23):0);
-        d.DrawImage(inspector.Frame(),box);Pop();
+            double zoom3=species>=6?2.22:species==3 || species==0?2.58:species==2?2.6:2.84;
+            inspector.Animal(species,197,107+9*strength,0,zoom3,orbit,tilt,species==7?1:0,Phase(species),strength);
+        }
+        double tiltNow=tilt+(k>=40?Nod3(k,age):0)+(k==35?.22*strength:0);
+        double yawNow=orbit;
+        if(age>=0){
+            double facing=k==40?2.86-2.43*Clamp((age-.22)*4,0,1):k==48?.49:k==42 || k==46?.59:k==32?0:k==39?.18:k==35?.78+.24*Sin(age*9):1.04;
+            yawNow+=Math.IEEERemainder(facing-yawNow,2*Math.PI)*strength;
+        }
+        double px=260+(k==51?56:24)*Sin(yawNow),py=198+Sin(t*1.8)*3+strength*10+(k>=40?scale*Lift3(k,age):0);
+        double light=age>=0 && (k==36 || k==37 || k==39)?Clamp(age*4-1,-1,1):strength;
+        if(viewingAnimal<0){
+            double lid=t%6.2<.23?Sin(Math.PI*(t%6.2)/.23):0;
+            if(k==34 && age>=0)lid=1;
+            if(k==39 && age>=0 && age<.18)lid=Sin(age*Math.PI/.18);
+            inspector.Fish(k,px-63,py-91,0,scale,yawNow,tiltNow,
+                (k==16||k==23?.29:.04)*Sin(yawNow)+(k==34?.7*strength:0),t*4.32*Tempo(k),false,false,.66,0,lid,k==49?TwinTurn(age):light);
+        }
+        d.DrawImage(inspector.Frame(),box);
+        if(showable && age>=0){
+            if(viewingAnimal<0)ShowEffect(k,age,px,py,k==34 || k==36?1.21:scale,yawNow,tiltNow,light);
+            R(169,100,182,25,12,"#EBFFFFFF");
+            Txt(viewingAnimal>=6?greetings[viewingAnimal]:k==37 && age>.4?secondHello[5]:voices[k],260,112,13,ink);
+        }
+        Pop();
         Target("orbit",63,91,394,214);
+        if(showable)Btn("showMove",age>=0?"再看一次":"招牌动作",74,266,98,29);
         if(ShopPreview){
             R(210,272,100,26,13,"#C4235366");
             Txt("拖动旋转",260,285,13,white);
             Btn("pickPreview",g.Full?"已满缸":"选购 · "+Garden.FishPrices[k]+" 珍珠",278,45,136,32,true,!g.Full);
-        }else Txt("拖动旋转",365,66,14,mint);
+        }else if(viewingAnimal<0 && CurrentBirth!=null)Btn("family","出生记录",315,45,99,32);
+        else Txt("拖动旋转",365,66,14,mint);
         Btn("detail",path.Contains(FishShop)||path.Contains(ReefPage)?"返回小铺":selected==null?"返回图鉴":"返回档案",65,316,115,34);
         Btn("front","看正面",191,316,114,34);
         Btn("spin",spin?"暂停旋转":"自动旋转",316,316,139,34,true);

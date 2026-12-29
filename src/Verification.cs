@@ -39,9 +39,11 @@ public partial class Pool {
         Assert(!p.VisitorAt(p.VisitorPoint()),"guest hit expires");
         g.Level=4;EquipTestHabitat(g);
         for(int i=g.RareCount;i<6;i++){
-            int unread=g.NewRares,n=0,j;do{j=g.PearlVisitor();n++;}while(j<0 && n<=Garden.VisitorPity);
+            long unread=g.NewRares;int n=0,j;do{j=g.PearlVisitor();n++;}while(j<0 && n<=Garden.VisitorPity);
             Assert(n<=Garden.VisitorPity && j<Garden.Common && g.RareCount==i && g.NewRares==unread,"visitors never unlock hidden fish");
-            g.BirthMisses=g.BirthLimit-1;g.Care(g.PairTime+1);
+            g.BirthMisses=g.BirthLimit-1;
+            Pet dam,sire;g.Candidates(out dam,out sire);
+            g.Care((g.PairTime-g.Pair)/g.PairRate(dam,sire)+.01);
             Assert(g.RareCount==i+1,"mixed births prioritize undiscovered rare fish");
         }
         p.Action("b2");p.Action("album");p.Shot("hidden");
@@ -53,8 +55,8 @@ public partial class Pool {
         for(int n=0;n<40;n++){
             var h=TestPair(1);h.SurpriseSeed=n*160001;
             h.Level=4;GrowTestSchool(h,MatureSchoolSeconds);
-            Assert(h.Fish.Skip(2).Take(4).Any(x=>x.Kind>=Garden.Common) && h.RareCount>=2,"birth streak");
-            Assert(h.Fish.Select(f=>f.Kind).Distinct().Count()==16,"all births distinct after mixed founders");
+            Assert(h.Fish.Skip(2).Take(4).Any(x=>Garden.RequiresCross(x.Kind)) && Garden.CrossOnly.Count(h.Discovered)>=2,"birth streak");
+            Assert(h.Fish.Skip(2).All(f=>Garden.IsRare(f.Kind) && f.Origin!=null && f.Origin.Complete),"every birth rare with recorded parents");
         }
         var a=TestPair();a.Level=4;GrowTestSchool(a,MatureSchoolSeconds);
         var q=new Pool(null,a,"");
@@ -136,9 +138,16 @@ public partial class Pool {
         var m=new FishRenderer(196,156,1);
         int[] front=new int[196*156],occlusion=new int[196*156];
         for(int i=0;i<Garden.Styles.Length;i++){
-            m.Clear();m.Fish(i,98,78,95,1,0,0,0,1,false,false);
+            m.Clear();m.Fish(i,98,78,95,i==48?2.5:1,0,0,0,1,false,false);
             m.Frame().CopyPixels(front,196*4,0);
-            Assert(front.Count(x=>x!=0)>1500 && front[78*196+98]!=0,"solid face "+i);
+            // Slender fish and paired bodies can leave the centre clear when seen end-on.
+            bool slim=i==28 || i==43 || i==44 || i==49 || i==50;
+            if(slim){
+                var side=new FishRenderer(196,156,1);side.Clear();side.Fish(i,98,78,0,1,1.57,0,0,1,false,false);
+                side.Frame().CopyPixels(occlusion,196*4,0);
+                Assert(occlusion.Count(x=>x!=0)>(i==43?1550:1700),"side profile "+i);
+            }
+            Assert(front.Count(x=>x!=0)>(i==43?380:i==50?620:i==28?400:slim?880:1500) && (i==49 || front[78*196+98]!=0),"solid face "+i);
             m.Fish((i+1)%Garden.Styles.Length,98,78,-95,.55,0,0,0,1,false,false);
             m.Frame().CopyPixels(occlusion,196*4,0);
             for(int j=0;j<front.Length;j++)if(front[j]!=0 && front[j]!=occlusion[j])throw new Exception("depth test "+i);
@@ -148,13 +157,13 @@ public partial class Pool {
         var aquarium=new FishRenderer(520,322,2,true);
         using(var file=new StreamWriter("check/perf.txt")){
             foreach(int count in new int[]{2,16}){
-              foreach(int extra in new int[]{0,6}){
+              foreach(int extra in new int[]{0,6,8}){
                 sw.Restart();
                 for(int j=0;j<32;j++){
                     aquarium.Clear();
-                    for(int i=0;i<count;i++)aquarium.QueueFish(i,80+i%4*115,54+i/4*70,0,count==2?1:.46,1+i*.43,.12,0,j*.2,false,false);
+                    for(int i=0;i<count;i++)aquarium.QueueFish(extra==8?40+i%13:i,80+i%4*115,54+i/4*70,0,count==2?1:extra==8 && i==8?1.15:.46,1+i*.43,.12,0,j*.2,false,false);
                     for(int k=extra-1;k>=0;k--)
-                        aquarium.QueueAnimal(k,65+k*77,170,p.ReefDepth(k),animalScale[k]*p.ReefScale(k),facings[k],0,0,j*.24,0);
+                        aquarium.QueueAnimal(k,extra==8?43+k*62:65+k*77,170,p.ReefDepth(k),animalScale[k]*p.ReefScale(k),facings[k],0,0,j*.24,0);
                     aquarium.Frame();
                 }
                 sw.Stop();file.WriteLine("{0} fish + {3} residents {1} triangles {2:0.00} ms/frame",count,aquarium.Triangles,sw.Elapsed.TotalMilliseconds/32,extra);

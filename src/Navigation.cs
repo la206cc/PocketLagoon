@@ -47,6 +47,7 @@ public partial class Pool {
         if(n==4 && selected!=null)Detail(selected);else Open(n);
     }
     void BackKey(){
+        if(panel==BreedingPage && choosingParents){choosingParents=false;RefreshShelf();return;}
         if(panel==MemoryPage && memoryLetter>=0){memoryLetter=-1;RefreshShelf();return;}
         if(panel==ToyPage && toyOffer>=0){toyOffer=-1;RefreshShelf();return;}
         if((panel==FishShop || panel==ReefPage) && offer>=0){offer=-1;RefreshShelf();return;}
@@ -58,6 +59,8 @@ public partial class Pool {
         BackOne();
     }
     void Open(int n){
+        previewEnd=0;
+        choosingParents=false;
         toyOffer=-1;
         offer=-1;
         if(!((panel==FishShop && n==13) || (panel==13 && n==FishShop)))choosingMate=false;
@@ -71,7 +74,7 @@ public partial class Pool {
         if(at>=0)path.RemoveRange(at,path.Count-at);
         else if(panel!=0 && panel!=n && panel!=10 && panel!=11)path.Add(panel);
         if(n==2){
-            path.RemoveAll(id=>id==4 || id==5 || id==6 || id==7 || id==13);
+            path.RemoveAll(id=>id==4 || id==5 || id==6 || id==7 || id==13 || id==FamilyPage);
             selected=null;nameDraft=null;page=Math.Min(page,Math.Max(0,(g.Fish.Count-1)/4));
         }
         touched=null;panel=n;paused=false;toastEnd=0;hover="";hit.Clear();

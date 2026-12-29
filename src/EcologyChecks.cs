@@ -42,9 +42,9 @@ public partial class Pool {
         Assert(mixed.Born==2 && mixed.Pair>0 && b!=null && a.Kind!=b.Kind,"mixed pair despite same costume");
         var preview=new Pool(null,mixed,"");preview.Action("b2");preview.Action("breeding");preview.Shot("eco-mixed");
         mixed.Advance(1200);
-        Assert(mixed.Fish[2].Kind>=Garden.Common && mixed.NewRares!=0,"mixed pair unlocks rare");
+        Assert(Garden.RequiresCross(mixed.Fish[2].Kind) && mixed.NewRares!=0,"mixed pair unlocks rare");
         var same=TestPair();same.BirthMisses=3;same.Fish[1].Costume=1;same.Advance(4500);
-        Assert(same.Fish[2].Kind<Garden.Common && same.BirthMisses==3 && same.NewRares==0,"same parents cannot trigger or spend pity");
+        Assert(Garden.IsRare(same.Fish[2].Kind) && !Garden.RequiresCross(same.Fish[2].Kind) && same.BirthMisses==3 && same.NewRares!=0,"same parents cannot trigger or spend pity");
         same.Fish[2].Growth=1;same.Fish[0].Love=same.Fish[1].Love=50;
         same.Candidates(out a,out b);
         Assert(a.Kind!=b.Kind,"mixed pair preferred among ready adults");
@@ -139,7 +139,7 @@ public partial class Pool {
         var coins=Garden.Start();coins.Advance(299.99);Assert(coins.Pearls==6,"not early");
         coins.Advance(.01);Assert(coins.Pearls==7 && coins.Stash<1e-6,"five minute income");
         coins.Pearls=99998;Assert(coins.Credit(4)==1 && coins.Credit(2)==0 && coins.Pearls==99999,"uniform balance cap");
-        Assert(Garden.FishPrices.Sum()==152 && Garden.Prices.Sum()==406 && Garden.PartnerPrices.Sum()==44 &&
+        Assert(Garden.FishPrices.Sum()==152 && Garden.Prices.Sum()==406 && Garden.PartnerPrices.Sum()==64 &&
             Garden.ToyPrices.Sum()==42 && Garden.SeaPrices.Sum()==62 && Garden.FramePrices.Sum()==51 &&
             Garden.LightPrices.Sum()==45 && DecorItem.All.Sum(d=>d.Price)==392,"catalogue totals");
         var daily=TestPair();var player=new Pool(null,daily,"");

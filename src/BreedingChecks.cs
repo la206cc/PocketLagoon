@@ -77,7 +77,7 @@ public partial class Pool {
         var pity=TestPair(1);pity.BirthMisses=3;
         Assert(pity.BirthLimit==4,"first hidden limit");
         pity.Advance(3600);
-        Assert(pity.Fish.Last().Kind>=18 && pity.BirthLimit==7 && pity.BirthMisses==0,"birth pity and reset");
+        Assert(Garden.RequiresCross(pity.Fish.Last().Kind) && pity.BirthLimit==7 && pity.BirthMisses==0,"birth pity and reset");
         var earlier=TestPair();earlier.FamilyVersion=1;
         earlier.Fish[0].Growth=earlier.Fish[1].Growth=1;
         earlier.Pair=37.5;earlier.Save(legacy);
@@ -130,6 +130,6 @@ public partial class Pool {
         p.Action("breeding");p.BackKey();
         Assert(p.page==1 && p.panel==2,"keep book page");
         g.Level=4;GrowTestSchool(g,MatureSchoolSeconds);p.Sync();p.Action("breeding");p.Shot("breed-max");
-        Assert(g.Full && p.Hit(PanelScreen(new Point(320,330)))=="album","maximum tank does not offer upgrade");
+        Assert(g.Full && p.Hit(PanelScreen(new Point(320,330)))=="list","maximum tank suggests travel instead of upgrade");
     }
 }

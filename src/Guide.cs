@@ -123,7 +123,7 @@ public partial class Pool {
             button="去乐园";action="guideGames";
         }else{
             title="小鱼安家啦";
-            hint=SingleStockKind>=0?"再养一条鱼，留一个空位等宝宝。只有跨种繁育能出隐藏款。":
+            hint=SingleStockKind>=0?"再养一条鱼，留一个空位等宝宝。宝宝都是稀有小鱼。":
                 "在鱼册查看繁育进度。双击托盘小鱼，随时回到窗口。";
             button="下一步：桌面";action="guideDeskSetup";
         }
