@@ -1,0 +1,7 @@
+visible_assets=61
+new_assets=50
+legacy_fallback=11
+full_tank_frames=48
+full_tank_ms=832.8905
+mean_ms=17.3518854166667
+triangles_last_frame=71604

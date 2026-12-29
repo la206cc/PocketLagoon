@@ -1,0 +1,67 @@
+23:11:18 | INFO: Data are loaded, start creating Blender stuff
+23:11:18 | INFO: Blender create Mesh node 01_Tangerine · Surface
+23:11:18 | INFO: glTF import finished in 0.04s
+Import 01_Tangerine 0.3767 0.0
+23:11:18 | INFO: Data are loaded, start creating Blender stuff
+23:11:18 | INFO: Blender create Mesh node 02_SeaSalt · Surface
+23:11:18 | INFO: glTF import finished in 0.04s
+Import 02_SeaSalt 0.3831 0.0
+23:11:18 | INFO: Data are loaded, start creating Blender stuff
+23:11:18 | INFO: Blender create Mesh node 03_Berry · Surface
+23:11:18 | INFO: glTF import finished in 0.04s
+Import 03_Berry 0.3852 0.0
+23:11:18 | INFO: Data are loaded, start creating Blender stuff
+23:11:18 | INFO: Blender create Mesh node 04_Lemon · Surface
+23:11:18 | INFO: glTF import finished in 0.04s
+Import 04_Lemon 0.3799 0.0
+23:11:18 | INFO: Data are loaded, start creating Blender stuff
+23:11:18 | INFO: Blender create Mesh node 05_Grape · Surface
+23:11:19 | INFO: glTF import finished in 0.04s
+Import 05_Grape 0.4154 0.0
+23:11:19 | INFO: Data are loaded, start creating Blender stuff
+23:11:19 | INFO: Blender create Mesh node 06_Taro · Surface
+23:11:19 | INFO: glTF import finished in 0.04s
+Import 06_Taro 0.4237 0.0
+23:11:19 | INFO: Data are loaded, start creating Blender stuff
+23:11:19 | INFO: Blender create Mesh node 07_Koi · Surface
+23:11:19 | INFO: glTF import finished in 0.04s
+Import 07_Koi 0.3968 0.0
+23:11:19 | INFO: Data are loaded, start creating Blender stuff
+23:11:19 | INFO: Blender create Mesh node 08_Peach · Surface
+23:11:19 | INFO: glTF import finished in 0.05s
+Import 08_Peach 0.411 0.0
+23:11:19 | INFO: Data are loaded, start creating Blender stuff
+23:11:19 | INFO: Blender create Mesh node 09_Starlight · Surface
+23:11:19 | INFO: glTF import finished in 0.05s
+Import 09_Starlight 0.421 0.0
+23:11:19 | INFO: Data are loaded, start creating Blender stuff
+23:11:19 | INFO: Blender create Mesh node 10_Toffee · Surface
+23:11:19 | INFO: glTF import finished in 0.02s
+Import 10_Toffee 0.4207 0.0
+23:11:19 | INFO: Data are loaded, start creating Blender stuff
+23:11:19 | INFO: Blender create Mesh node 11_Clownfish · Surface
+23:11:19 | INFO: glTF import finished in 0.02s
+Import 11_Clownfish 0.4079 0.0
+23:11:20 | INFO: Data are loaded, start creating Blender stuff
+23:11:20 | INFO: Blender create Mesh node 12_Puffer · Surface
+23:11:20 | INFO: glTF import finished in 0.02s
+Import 12_Puffer 0.3443 0.0
+23:11:20 | INFO: Data are loaded, start creating Blender stuff
+23:11:20 | INFO: Blender create Mesh node 13_Angelfish · Surface
+23:11:20 | INFO: glTF import finished in 0.03s
+Import 13_Angelfish 0.1188 0.0
+23:11:20 | INFO: Data are loaded, start creating Blender stuff
+23:11:20 | INFO: Blender create Mesh node 14_Halfmoon · Surface
+23:11:20 | INFO: glTF import finished in 0.02s
+Import 14_Halfmoon 0.4379 0.0
+23:11:20 | INFO: Data are loaded, start creating Blender stuff
+23:11:20 | INFO: Blender create Mesh node 15_WhaleShark · Surface
+23:11:20 | INFO: glTF import finished in 0.02s
+Import 15_WhaleShark 0.1899 0.0
+23:11:20 | INFO: Data are loaded, start creating Blender stuff
+23:11:20 | INFO: Blender create Mesh node 16_Lantern · Surface
+23:11:20 | INFO: glTF import finished in 0.03s
+Import 16_Lantern 0.1666 0.0
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

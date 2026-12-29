@@ -1,0 +1,5 @@
+visible_assets=61
+full_tank_frames=48
+full_tank_ms=596.2142
+mean_ms=12.4211291666667
+triangles_last_frame=41884

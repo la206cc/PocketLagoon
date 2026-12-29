@@ -1,0 +1,6 @@
+2 fish + 0 residents 9309 triangles 3.28 ms/frame
+2 fish + 6 residents 46256 triangles 9.11 ms/frame
+2 fish + 8 residents 53112 triangles 8.18 ms/frame
+16 fish + 0 residents 52181 triangles 4.78 ms/frame
+16 fish + 6 residents 89128 triangles 10.89 ms/frame
+16 fish + 8 residents 104507 triangles 12.60 ms/frame

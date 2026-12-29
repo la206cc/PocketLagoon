@@ -1,0 +1,356 @@
+[
+  {
+    "key": "01_Tangerine",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "02_SeaSalt",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "03_Berry",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "04_Lemon",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "05_Grape",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "06_Taro",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "07_Koi",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "08_Peach",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "09_Starlight",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "10_Toffee",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "11_Clownfish",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "12_Puffer",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "13_Angelfish",
+    "samples": 94,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "14_Halfmoon",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "15_WhaleShark",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "16_Lantern",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "17_Manta",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "18_ButterflyGoldfish",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "19_MoonRabbit",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "20_SakuraDragon",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "21_StarWhale",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "22_MintLeafDragon",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "23_SunPhoenix",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "24_AuroraRay",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "25_RoundCake",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "26_Crooked",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "27_BigHead",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "28_GrayRock",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "29_GardenEel",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "31_FlyingFish",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "32_QuakeCatfish",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "33_Sucker",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "34_FlowerCarrier",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "35_SleepMurmur",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "36_LuoHan",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "37_LittleCloud",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "38_Rainbow",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "39_Mermaid",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "40_SeaMonk",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "41_Nessie",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "42_Ranyu",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "43_Hiccup",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "44_Tickle",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "45_Jealous",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "46_Strong",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "48_Daydream",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "49_BigTimid",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "50_Twins",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "51_Hourglass",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "53_SheerGown",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C01_WaterSleeve",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C02_Palm",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C03_PianPian",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C04_ShellShell",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C05_Blob",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C06_Cowfish",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C07_Hammer",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C08_Sunfish",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  },
+  {
+    "key": "C09_Paddle",
+    "samples": 99,
+    "flagFrames": 0,
+    "details": []
+  }
+]

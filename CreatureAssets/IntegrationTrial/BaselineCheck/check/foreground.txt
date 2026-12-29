@@ -1,0 +1,2 @@
+body behind=18 hidden=0 effect behind=114 hidden=0
+semi alpha=219 behind=195 hidden=0

@@ -1,0 +1,8782 @@
+[
+  {
+    "key": "01_Tangerine",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "02_SeaSalt",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "03_Berry",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "04_Lemon",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "05_Grape",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "06_Taro",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "07_Koi",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "08_Peach",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "09_Starlight",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "10_Toffee",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "11_Clownfish",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "12_Puffer",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "13_Angelfish",
+    "samples": 94,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "14_Halfmoon",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "DisplayFins",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "DisplayFins",
+        "frame": 9.5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "DisplayFins",
+        "frame": 18.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "DisplayFins",
+        "frame": 26.5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "DisplayFins",
+        "frame": 35.0,
+        "islands": {
+          "Peduncle": 2
+        }
+      }
+    ]
+  },
+  {
+    "key": "15_WhaleShark",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "16_Lantern",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "17_Manta",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 7,
+    "details": [
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Body": 7
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 6
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 6
+        }
+      }
+    ]
+  },
+  {
+    "key": "18_ButterflyGoldfish",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 49,
+    "details": [
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Peduncle": 44
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Peduncle": 49
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Peduncle": 44
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Peduncle": 49
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Peduncle": 44
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Peduncle": 49
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Peduncle": 39
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 44
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Peduncle": 44
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Peduncle": 44
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Peduncle": 44
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Peduncle": 44
+        }
+      },
+      {
+        "clip": "TailBlanket",
+        "frame": 13.0,
+        "islands": {
+          "Peduncle": 47
+        }
+      },
+      {
+        "clip": "TailBlanket",
+        "frame": 25.0,
+        "islands": {
+          "Peduncle": 41
+        }
+      },
+      {
+        "clip": "TailBlanket",
+        "frame": 37.0,
+        "islands": {
+          "Peduncle": 47
+        }
+      }
+    ]
+  },
+  {
+    "key": "19_MoonRabbit",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "20_SakuraDragon",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "21_StarWhale",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "22_MintLeafDragon",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "23_SunPhoenix",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 49,
+    "details": [
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Peduncle": 37
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Peduncle": 39
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Peduncle": 41
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Peduncle": 39
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Peduncle": 49
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Peduncle": 41
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Peduncle": 39
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Peduncle": 49
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Peduncle": 41
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Peduncle": 39
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Peduncle": 49
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Peduncle": 43
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Peduncle": 38
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Peduncle": 37
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 42
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Peduncle": 42
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Peduncle": 42
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Peduncle": 42
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Peduncle": 42
+        }
+      },
+      {
+        "clip": "FanDisplay",
+        "frame": 13.0,
+        "islands": {
+          "Peduncle": 45
+        }
+      },
+      {
+        "clip": "FanDisplay",
+        "frame": 25.0,
+        "islands": {
+          "Peduncle": 48
+        }
+      },
+      {
+        "clip": "FanDisplay",
+        "frame": 37.0,
+        "islands": {
+          "Peduncle": 45
+        }
+      }
+    ]
+  },
+  {
+    "key": "24_AuroraRay",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 4,
+    "details": [
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 6
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Body": 3
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 3
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 3
+        }
+      }
+    ]
+  },
+  {
+    "key": "25_RoundCake",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Body": 51
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "LazyRoll",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "LazyRoll",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "LazyRoll",
+        "frame": 25.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "LazyRoll",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "LazyRoll",
+        "frame": 49.0,
+        "islands": {
+          "Body": 52
+        }
+      }
+    ]
+  },
+  {
+    "key": "26_Crooked",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "27_BigHead",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "28_GrayRock",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "RockPeek",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "RockPeek",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "RockPeek",
+        "frame": 25.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "RockPeek",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "RockPeek",
+        "frame": 49.0,
+        "islands": {
+          "Body": 52
+        }
+      }
+    ]
+  },
+  {
+    "key": "29_GardenEel",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Body": 77
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Body": 73
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Body": 73
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Body": 98
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Body": 118
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Body": 115
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Body": 110
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Body": 91
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Body": 102
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Body": 78
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Body": 63
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Body": 75
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Body": 89
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Body": 96
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Body": 98
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Body": 92
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Body": 84
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Body": 80
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Body": 77
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Body": 73
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Body": 73
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Body": 98
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Body": 118
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Body": 115
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Body": 110
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Body": 91
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Body": 102
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Body": 78
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Body": 63
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Body": 75
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Body": 89
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Body": 96
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 98
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Body": 92
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 84
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Body": 82
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Body": 77
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 69
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 69
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 77
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Body": 142
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Body": 77
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Body": 142
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 77
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Body": 76
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Body": 76
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Body": 78
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Body": 78
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "PopOut",
+        "frame": 1.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "PopOut",
+        "frame": 13.0,
+        "islands": {
+          "Body": 78
+        }
+      },
+      {
+        "clip": "PopOut",
+        "frame": 25.0,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "PopOut",
+        "frame": 37.0,
+        "islands": {
+          "Body": 78
+        }
+      },
+      {
+        "clip": "PopOut",
+        "frame": 49.0,
+        "islands": {
+          "Body": 62
+        }
+      }
+    ]
+  },
+  {
+    "key": "30_HalfFace",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "31_FlyingFish",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 11,
+    "details": [
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Peduncle": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Peduncle": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Peduncle": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Peduncle": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Peduncle": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Peduncle": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Peduncle": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Peduncle": 3
+        }
+      },
+      {
+        "clip": "WingGlide",
+        "frame": 13.0,
+        "islands": {
+          "Peduncle": 15
+        }
+      },
+      {
+        "clip": "WingGlide",
+        "frame": 25.0,
+        "islands": {
+          "Peduncle": 53
+        }
+      },
+      {
+        "clip": "WingGlide",
+        "frame": 37.0,
+        "islands": {
+          "Peduncle": 15
+        }
+      }
+    ]
+  },
+  {
+    "key": "32_QuakeCatfish",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "33_Sucker",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "34_FlowerCarrier",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "35_SleepMurmur",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "36_LuoHan",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "37_LittleCloud",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "38_Rainbow",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "39_Mermaid",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 91
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "MerTail.2": 91
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "MerTail.2": 91
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "MerTail.2": 91
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "MerTail.2": 91
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "MerTail.2": 105
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "MerTail.2": 109
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "MerTail.2": 117
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "MerTail.2": 131
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "MerTail.2": 137
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "MerTail.2": 137
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "MerTail.2": 133
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "MerTail.2": 119
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "MerTail.2": 113
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "MerTail.2": 104
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "MerTail.2": 91
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "MerTail.2": 105
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "MerTail.2": 111
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "MerTail.2": 117
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "MerTail.2": 131
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "MerTail.2": 137
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "MerTail.2": 137
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "MerTail.2": 133
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "MerTail.2": 119
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "MerTail.2": 113
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "MerTail.2": 104
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "MerTail.2": 91
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "MerTail.2": 105
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "MerTail.2": 111
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "MerTail.2": 117
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "MerTail.2": 131
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "MerTail.2": 137
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "MerTail.2": 137
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "MerTail.2": 133
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "MerTail.2": 119
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "MerTail.2": 113
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "MerTail.2": 104
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "MerTail.2": 91
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "MerTail.2": 105
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "MerTail.2": 111
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "MerTail.2": 117
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "MerTail.2": 131
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "MerTail.2": 137
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "MerTail.2": 137
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "MerTail.2": 133
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "MerTail.2": 119
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "MerTail.2": 113
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "MerTail.2": 104
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "MerTail.2": 105
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 88
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "MerTail.2": 88
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "MerTail.2": 88
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "MerTail.2": 88
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "MerTail.2": 88
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "MerTail.2": 103
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "MerTail.2": 98
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "MerTail.2": 98
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "MerTail.2": 98
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "MerTail.2": 98
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "MerTail.2": 108
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "MerTail.2": 102
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "MerTail.2": 98
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "MerTail.2": 108
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "MerTail.2": 102
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "MerTail.2": 98
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "MerTail.2": 108
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "MerTail.2": 102
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "MerTail.2": 98
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "GiftTear",
+        "frame": 1.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "GiftTear",
+        "frame": 13.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "GiftTear",
+        "frame": 25.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "GiftTear",
+        "frame": 37.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      },
+      {
+        "clip": "GiftTear",
+        "frame": 49.0,
+        "islands": {
+          "MerTail.2": 96
+        }
+      }
+    ]
+  },
+  {
+    "key": "40_SeaMonk",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Body": 51
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Peduncle": 2,
+          "Body": 56
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Body": 50,
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "NightGlow",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "NightGlow",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "NightGlow",
+        "frame": 25.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "NightGlow",
+        "frame": 37.0,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "NightGlow",
+        "frame": 49.0,
+        "islands": {
+          "Body": 52
+        }
+      }
+    ]
+  },
+  {
+    "key": "41_Nessie",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "42_Ranyu",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "43_Hiccup",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "44_Tickle",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Body": 77
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Body": 57
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Body": 66
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Body": 69
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Body": 86
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Body": 90
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Body": 91
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Body": 89
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Body": 85
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Body": 85
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Body": 73
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Body": 57
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Body": 67
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Body": 66
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Body": 69
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Body": 60
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Body": 86
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Body": 90
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Body": 91
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 89
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 85
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 87
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Body": 76
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Body": 76
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Body": 64
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Body": 57
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Body": 57
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Body": 64
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Body": 64
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "TailTickle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "TailTickle",
+        "frame": 13.0,
+        "islands": {
+          "Body": 57
+        }
+      },
+      {
+        "clip": "TailTickle",
+        "frame": 25.0,
+        "islands": {
+          "Body": 74
+        }
+      },
+      {
+        "clip": "TailTickle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 57
+        }
+      },
+      {
+        "clip": "TailTickle",
+        "frame": 49.0,
+        "islands": {
+          "Body": 74
+        }
+      }
+    ]
+  },
+  {
+    "key": "45_Jealous",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "46_Strong",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "47_Singer",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "48_Daydream",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "49_BigTimid",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Body": 51
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Body": 53
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Body": 51
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TimidHide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TimidHide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TimidHide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 52
+        }
+      },
+      {
+        "clip": "TimidHide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TimidHide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 52
+        }
+      }
+    ]
+  },
+  {
+    "key": "50_Twins",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "51_Hourglass",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 8,
+    "details": [
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Peduncle": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Peduncle": 2
+        }
+      }
+    ]
+  },
+  {
+    "key": "52_Farewell",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Body": 50
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Body": 55
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Body": 65
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Body": 66
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Body": 70
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Body": 55
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Body": 62
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Body": 55
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Body": 61
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Body": 65
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Body": 66
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Body": 70
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Body": 72
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 68
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Body": 69
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Body": 69
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Body": 69
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Body": 56
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "FarewellWave",
+        "frame": 1.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "FarewellWave",
+        "frame": 13.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "FarewellWave",
+        "frame": 25.0,
+        "islands": {
+          "Body": 58
+        }
+      },
+      {
+        "clip": "FarewellWave",
+        "frame": 37.0,
+        "islands": {
+          "Body": 54
+        }
+      },
+      {
+        "clip": "FarewellWave",
+        "frame": 49.0,
+        "islands": {
+          "Body": 58
+        }
+      }
+    ]
+  },
+  {
+    "key": "53_SheerGown",
+    "samples": 99,
+    "nonAdjacentSameIslandIntersectionFrames": 99,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 1,
+        "islands": {
+          "Peduncle": 44,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 2,
+        "islands": {
+          "Peduncle": 37,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 3,
+        "islands": {
+          "Peduncle": 39,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 4,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 5,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 6,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 7,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 8,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 12
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 9,
+        "islands": {
+          "Peduncle": 38,
+          "Body": 21
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 10,
+        "islands": {
+          "Peduncle": 41,
+          "Body": 16
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 11,
+        "islands": {
+          "Body": 18
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 12,
+        "islands": {
+          "Body": 16
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 13,
+        "islands": {
+          "Peduncle": 44,
+          "Body": 21
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 14,
+        "islands": {
+          "Peduncle": 38,
+          "Body": 14
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 15,
+        "islands": {
+          "Peduncle": 39,
+          "Body": 9
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 16,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 17,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 18,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 19,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 20,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 21,
+        "islands": {
+          "Peduncle": 38,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 22,
+        "islands": {
+          "Peduncle": 41,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 23,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 24,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 25,
+        "islands": {
+          "Peduncle": 44,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 26,
+        "islands": {
+          "Peduncle": 38,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 27,
+        "islands": {
+          "Peduncle": 39,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 28,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 29,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 30,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 31,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 32,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 12
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 33,
+        "islands": {
+          "Peduncle": 38,
+          "Body": 21
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 34,
+        "islands": {
+          "Peduncle": 41,
+          "Body": 16
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 35,
+        "islands": {
+          "Body": 18
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 36,
+        "islands": {
+          "Body": 16
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 37,
+        "islands": {
+          "Peduncle": 44,
+          "Body": 21
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 38,
+        "islands": {
+          "Peduncle": 38,
+          "Body": 14
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 39,
+        "islands": {
+          "Peduncle": 39,
+          "Body": 9
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 40,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 41,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 42,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 43,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 44,
+        "islands": {
+          "Peduncle": 43,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 45,
+        "islands": {
+          "Peduncle": 38,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 46,
+        "islands": {
+          "Peduncle": 37,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 47,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 48,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Swim",
+        "frame": 49,
+        "islands": {
+          "Peduncle": 44,
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 1.0,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 13.0,
+        "islands": {
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 25.0,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 37.0,
+        "islands": {
+          "Body": 3
+        }
+      },
+      {
+        "clip": "Glide",
+        "frame": 49.0,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 1.0,
+        "islands": {
+          "Peduncle": 42
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 7.0,
+        "islands": {
+          "Peduncle": 42,
+          "Body": 23
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 13.0,
+        "islands": {
+          "Peduncle": 42
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 19.0,
+        "islands": {
+          "Peduncle": 42,
+          "Body": 23
+        }
+      },
+      {
+        "clip": "SwimFast",
+        "frame": 25.0,
+        "islands": {
+          "Peduncle": 42
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 1.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 5.75,
+        "islands": {
+          "Body": 5
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 10.5,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 15.25,
+        "islands": {
+          "Body": 5
+        }
+      },
+      {
+        "clip": "Eat",
+        "frame": 20.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Body": 4
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 1.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 5.75,
+        "islands": {
+          "Body": 5
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 10.5,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 15.25,
+        "islands": {
+          "Body": 5
+        }
+      },
+      {
+        "clip": "TurnLeft",
+        "frame": 20.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 1.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 5.75,
+        "islands": {
+          "Body": 5
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 10.5,
+        "islands": {
+          "Body": 2
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 15.25,
+        "islands": {
+          "Body": 5
+        }
+      },
+      {
+        "clip": "TurnRight",
+        "frame": 20.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "GownFlutter",
+        "frame": 1.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "GownFlutter",
+        "frame": 13.0,
+        "islands": {
+          "Body": 4
+        }
+      },
+      {
+        "clip": "GownFlutter",
+        "frame": 25.0,
+        "islands": {
+          "Body": 1
+        }
+      },
+      {
+        "clip": "GownFlutter",
+        "frame": 37.0,
+        "islands": {
+          "Body": 4
+        }
+      },
+      {
+        "clip": "GownFlutter",
+        "frame": 49.0,
+        "islands": {
+          "Body": 1
+        }
+      }
+    ]
+  },
+  {
+    "key": "P01_Jelly",
+    "samples": 74,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "P02_Scallop",
+    "samples": 74,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "P03_RedCrab",
+    "samples": 74,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "P04_Seahorse",
+    "samples": 74,
+    "nonAdjacentSameIslandIntersectionFrames": 74,
+    "details": [
+      {
+        "clip": "Idle",
+        "frame": 1.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 19.0,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 37.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 55.0,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Idle",
+        "frame": 73.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 1,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 2,
+        "islands": {
+          "Curl": 45
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 3,
+        "islands": {
+          "Curl": 42
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 4,
+        "islands": {
+          "Curl": 39
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 5,
+        "islands": {
+          "Curl": 41
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 6,
+        "islands": {
+          "Curl": 39
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 7,
+        "islands": {
+          "Curl": 39
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 8,
+        "islands": {
+          "Curl": 39
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 9,
+        "islands": {
+          "Curl": 44
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 10,
+        "islands": {
+          "Curl": 45
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 11,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 12,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 13,
+        "islands": {
+          "Curl": 49
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 14,
+        "islands": {
+          "Curl": 49
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 15,
+        "islands": {
+          "Curl": 46
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 16,
+        "islands": {
+          "Curl": 46
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 17,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 18,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 19,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 20,
+        "islands": {
+          "Curl": 46
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 21,
+        "islands": {
+          "Curl": 46
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 22,
+        "islands": {
+          "Curl": 49
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 23,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 24,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 25,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 26,
+        "islands": {
+          "Curl": 45
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 27,
+        "islands": {
+          "Curl": 42
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 28,
+        "islands": {
+          "Curl": 39
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 29,
+        "islands": {
+          "Curl": 41
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 30,
+        "islands": {
+          "Curl": 39
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 31,
+        "islands": {
+          "Curl": 39
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 32,
+        "islands": {
+          "Curl": 39
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 33,
+        "islands": {
+          "Curl": 44
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 34,
+        "islands": {
+          "Curl": 45
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 35,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 36,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 37,
+        "islands": {
+          "Curl": 49
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 38,
+        "islands": {
+          "Curl": 49
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 39,
+        "islands": {
+          "Curl": 46
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 40,
+        "islands": {
+          "Curl": 46
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 41,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 42,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 43,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 44,
+        "islands": {
+          "Curl": 46
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 45,
+        "islands": {
+          "Curl": 46
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 46,
+        "islands": {
+          "Curl": 49
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 47,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 48,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Move",
+        "frame": 49,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 1.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 8.25,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 15.5,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 22.75,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Greet",
+        "frame": 30.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 1.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 8.25,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 15.5,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 22.75,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Happy",
+        "frame": 30.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 1.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 3.0,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 5.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 7.0,
+        "islands": {
+          "Curl": 48
+        }
+      },
+      {
+        "clip": "Blink",
+        "frame": 9.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "CurlTail",
+        "frame": 1.0,
+        "islands": {
+          "Curl": 47
+        }
+      },
+      {
+        "clip": "CurlTail",
+        "frame": 13.0,
+        "islands": {
+          "Curl": 41
+        }
+      },
+      {
+        "clip": "CurlTail",
+        "frame": 25.0,
+        "islands": {
+          "Curl": 44
+        }
+      },
+      {
+        "clip": "CurlTail",
+        "frame": 37.0,
+        "islands": {
+          "Curl": 41
+        }
+      },
+      {
+        "clip": "CurlTail",
+        "frame": 49.0,
+        "islands": {
+          "Curl": 47
+        }
+      }
+    ]
+  },
+  {
+    "key": "P05_Octopus",
+    "samples": 74,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "P06_Turtle",
+    "samples": 74,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "P07_CleanerShrimp",
+    "samples": 74,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  },
+  {
+    "key": "P08_Otter",
+    "samples": 74,
+    "nonAdjacentSameIslandIntersectionFrames": 0,
+    "details": []
+  }
+]

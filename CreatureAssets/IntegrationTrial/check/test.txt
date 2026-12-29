@@ -1,0 +1,4 @@
+System.Exception: free rescale and rotate
+   在 Pool.CheckPlanes()
+   在 Pool.CheckDecor()
+   在 Pool.Test()

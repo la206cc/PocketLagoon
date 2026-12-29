@@ -1,0 +1,1 @@
+nearest=55.0 zones=7.29 center=0.239

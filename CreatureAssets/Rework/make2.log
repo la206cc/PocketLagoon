@@ -1,0 +1,307 @@
+<string>:91: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+SCULPT 17_Manta 2630
+Info: Saved as "17_Manta.blend"
+INFO Draco is available, use library at D:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+00:40:11 | INFO: Starting glTF 2.0 export
+00:40:11 | INFO: Extracting primitive: 17_Manta Surface
+00:40:11 | INFO: Primitives created: 1
+00:40:12 | INFO: Finished glTF 2.0 export in 0.6091756820678711 s
+
+SCULPT 18_ButterflyGoldfish 2640
+Info: Saved as "18_ButterflyGoldfish.blend"
+00:40:13 | INFO: Starting glTF 2.0 export
+00:40:13 | INFO: Extracting primitive: 18_ButterflyGoldfish Surface
+00:40:13 | INFO: Primitives created: 1
+00:40:13 | INFO: Finished glTF 2.0 export in 0.5132081508636475 s
+
+SCULPT 19_MoonRabbit 2508
+Info: Saved as "19_MoonRabbit.blend"
+00:40:14 | INFO: Starting glTF 2.0 export
+00:40:14 | INFO: Extracting primitive: 19_MoonRabbit Surface
+00:40:14 | INFO: Primitives created: 1
+00:40:14 | INFO: Finished glTF 2.0 export in 0.47901320457458496 s
+
+SCULPT 20_SakuraDragon 3252
+Info: Saved as "20_SakuraDragon.blend"
+00:40:15 | INFO: Starting glTF 2.0 export
+00:40:15 | INFO: Extracting primitive: 20_SakuraDragon Surface
+00:40:15 | INFO: Primitives created: 1
+00:40:16 | INFO: Finished glTF 2.0 export in 0.612297773361206 s
+
+SCULPT 21_StarWhale 1888
+Info: Saved as "21_StarWhale.blend"
+00:40:16 | INFO: Starting glTF 2.0 export
+00:40:16 | INFO: Extracting primitive: 21_StarWhale Surface
+00:40:16 | INFO: Primitives created: 1
+00:40:17 | INFO: Finished glTF 2.0 export in 0.5266997814178467 s
+
+SCULPT 22_MintLeafDragon 2504
+Info: Saved as "22_MintLeafDragon.blend"
+00:40:18 | INFO: Starting glTF 2.0 export
+00:40:18 | INFO: Extracting primitive: 22_MintLeafDragon Surface
+00:40:18 | INFO: Primitives created: 1
+00:40:18 | INFO: Finished glTF 2.0 export in 0.6145541667938232 s
+
+SCULPT 23_SunPhoenix 2826
+Info: Saved as "23_SunPhoenix.blend"
+00:40:19 | INFO: Starting glTF 2.0 export
+00:40:19 | INFO: Extracting primitive: 23_SunPhoenix Surface
+00:40:19 | INFO: Primitives created: 1
+00:40:19 | INFO: Finished glTF 2.0 export in 0.547555685043335 s
+
+SCULPT 24_AuroraRay 2630
+Info: Saved as "24_AuroraRay.blend"
+00:40:20 | INFO: Starting glTF 2.0 export
+00:40:20 | INFO: Extracting primitive: 24_AuroraRay Surface
+00:40:20 | INFO: Primitives created: 1
+00:40:20 | INFO: Finished glTF 2.0 export in 0.46720075607299805 s
+
+SCULPT 25_RoundCake 1548
+Info: Saved as "25_RoundCake.blend"
+00:40:21 | INFO: Starting glTF 2.0 export
+00:40:21 | INFO: Extracting primitive: 25_RoundCake Surface
+00:40:21 | INFO: Primitives created: 1
+00:40:21 | INFO: Finished glTF 2.0 export in 0.3490111827850342 s
+
+SCULPT 26_Crooked 2468
+Info: Saved as "26_Crooked.blend"
+00:40:22 | INFO: Starting glTF 2.0 export
+00:40:22 | INFO: Extracting primitive: 26_Crooked Surface
+00:40:22 | INFO: Primitives created: 1
+00:40:22 | INFO: Finished glTF 2.0 export in 0.5713152885437012 s
+
+SCULPT 27_BigHead 1960
+Info: Saved as "27_BigHead.blend"
+00:40:23 | INFO: Starting glTF 2.0 export
+00:40:23 | INFO: Extracting primitive: 27_BigHead Surface
+00:40:23 | INFO: Primitives created: 1
+00:40:23 | INFO: Finished glTF 2.0 export in 0.7194497585296631 s
+
+SCULPT 28_GrayRock 3228
+Info: Saved as "28_GrayRock.blend"
+00:40:24 | INFO: Starting glTF 2.0 export
+00:40:24 | INFO: Extracting primitive: 28_GrayRock Surface
+00:40:24 | INFO: Primitives created: 1
+00:40:25 | INFO: Finished glTF 2.0 export in 0.3977818489074707 s
+
+SCULPT 29_GardenEel 1718
+Info: Saved as "29_GardenEel.blend"
+00:40:25 | INFO: Starting glTF 2.0 export
+00:40:25 | INFO: Extracting primitive: 29_GardenEel Surface
+00:40:25 | INFO: Primitives created: 1
+00:40:25 | INFO: Finished glTF 2.0 export in 0.4920024871826172 s
+
+SCULPT 31_FlyingFish 2312
+Info: Saved as "31_FlyingFish.blend"
+00:40:26 | INFO: Starting glTF 2.0 export
+00:40:26 | INFO: Extracting primitive: 31_FlyingFish Surface
+00:40:26 | INFO: Primitives created: 1
+00:40:26 | INFO: Finished glTF 2.0 export in 0.49828076362609863 s
+
+SCULPT 32_QuakeCatfish 2512
+Info: Saved as "32_QuakeCatfish.blend"
+00:40:27 | INFO: Starting glTF 2.0 export
+00:40:27 | INFO: Extracting primitive: 32_QuakeCatfish Surface
+00:40:27 | INFO: Primitives created: 1
+00:40:28 | INFO: Finished glTF 2.0 export in 0.46833086013793945 s
+
+SCULPT 33_Sucker 1988
+Info: Saved as "33_Sucker.blend"
+00:40:29 | INFO: Starting glTF 2.0 export
+00:40:29 | INFO: Extracting primitive: 33_Sucker Surface
+00:40:29 | INFO: Primitives created: 1
+00:40:29 | INFO: Finished glTF 2.0 export in 0.4971323013305664 s
+
+SCULPT 34_FlowerCarrier 3346
+Info: Saved as "34_FlowerCarrier.blend"
+00:40:30 | INFO: Starting glTF 2.0 export
+00:40:30 | INFO: Extracting primitive: 34_FlowerCarrier Surface
+00:40:30 | INFO: Primitives created: 1
+00:40:30 | INFO: Finished glTF 2.0 export in 0.809197187423706 s
+
+SCULPT 35_SleepMurmur 1704
+Info: Saved as "35_SleepMurmur.blend"
+00:40:31 | INFO: Starting glTF 2.0 export
+00:40:31 | INFO: Extracting primitive: 35_SleepMurmur Surface
+00:40:31 | INFO: Primitives created: 1
+00:40:31 | INFO: Finished glTF 2.0 export in 0.33495402336120605 s
+
+SCULPT 36_LuoHan 2200
+Info: Saved as "36_LuoHan.blend"
+00:40:31 | INFO: Starting glTF 2.0 export
+00:40:31 | INFO: Extracting primitive: 36_LuoHan Surface
+00:40:31 | INFO: Primitives created: 1
+00:40:32 | INFO: Finished glTF 2.0 export in 0.384157657623291 s
+
+SCULPT 37_LittleCloud 2200
+Info: Saved as "37_LittleCloud.blend"
+00:40:32 | INFO: Starting glTF 2.0 export
+00:40:32 | INFO: Extracting primitive: 37_LittleCloud Surface
+00:40:32 | INFO: Primitives created: 1
+00:40:32 | INFO: Finished glTF 2.0 export in 0.3923022747039795 s
+
+SCULPT 38_Rainbow 1960
+Info: Saved as "38_Rainbow.blend"
+00:40:33 | INFO: Starting glTF 2.0 export
+00:40:33 | INFO: Extracting primitive: 38_Rainbow Surface
+00:40:33 | INFO: Primitives created: 1
+00:40:33 | INFO: Finished glTF 2.0 export in 0.48691630363464355 s
+
+SCULPT 39_Mermaid 3702
+Info: Saved as "39_Mermaid.blend"
+00:40:34 | INFO: Starting glTF 2.0 export
+00:40:34 | INFO: Extracting primitive: 39_Mermaid Surface
+00:40:34 | INFO: Primitives created: 1
+00:40:34 | INFO: Finished glTF 2.0 export in 0.5814957618713379 s
+
+SCULPT 40_SeaMonk 2962
+Info: Saved as "40_SeaMonk.blend"
+00:40:35 | INFO: Starting glTF 2.0 export
+00:40:35 | INFO: Extracting primitive: 40_SeaMonk Surface
+00:40:35 | INFO: Primitives created: 1
+00:40:36 | INFO: Finished glTF 2.0 export in 0.8483617305755615 s
+
+SCULPT 41_Nessie 2684
+Info: Saved as "41_Nessie.blend"
+00:40:37 | INFO: Starting glTF 2.0 export
+00:40:37 | INFO: Extracting primitive: 41_Nessie Surface
+00:40:37 | INFO: Primitives created: 1
+00:40:38 | INFO: Finished glTF 2.0 export in 0.5209524631500244 s
+
+SCULPT 42_Ranyu 2856
+Info: Saved as "42_Ranyu.blend"
+00:40:39 | INFO: Starting glTF 2.0 export
+00:40:39 | INFO: Extracting primitive: 42_Ranyu Surface
+00:40:39 | INFO: Primitives created: 1
+00:40:39 | INFO: Finished glTF 2.0 export in 0.6690850257873535 s
+
+SCULPT 43_Hiccup 2220
+Info: Saved as "43_Hiccup.blend"
+00:40:40 | INFO: Starting glTF 2.0 export
+00:40:40 | INFO: Extracting primitive: 43_Hiccup Surface
+00:40:40 | INFO: Primitives created: 1
+00:40:40 | INFO: Finished glTF 2.0 export in 0.4416499137878418 s
+
+SCULPT 44_Tickle 2040
+Info: Saved as "44_Tickle.blend"
+00:40:41 | INFO: Starting glTF 2.0 export
+00:40:41 | INFO: Extracting primitive: 44_Tickle Surface
+00:40:41 | INFO: Primitives created: 1
+00:40:41 | INFO: Finished glTF 2.0 export in 0.48172903060913086 s
+
+SCULPT 45_Jealous 2120
+Info: Saved as "45_Jealous.blend"
+00:40:42 | INFO: Starting glTF 2.0 export
+00:40:42 | INFO: Extracting primitive: 45_Jealous Surface
+00:40:42 | INFO: Primitives created: 1
+00:40:42 | INFO: Finished glTF 2.0 export in 0.48263025283813477 s
+
+SCULPT 46_Strong 1960
+Info: Saved as "46_Strong.blend"
+00:40:42 | INFO: Starting glTF 2.0 export
+00:40:42 | INFO: Extracting primitive: 46_Strong Surface
+00:40:43 | INFO: Primitives created: 1
+00:40:43 | INFO: Finished glTF 2.0 export in 0.7195756435394287 s
+
+SCULPT 48_Daydream 1960
+Info: Saved as "48_Daydream.blend"
+00:40:44 | INFO: Starting glTF 2.0 export
+00:40:44 | INFO: Extracting primitive: 48_Daydream Surface
+00:40:44 | INFO: Primitives created: 1
+00:40:45 | INFO: Finished glTF 2.0 export in 0.48708653450012207 s
+
+SCULPT 49_BigTimid 2148
+Info: Saved as "49_BigTimid.blend"
+00:40:45 | INFO: Starting glTF 2.0 export
+00:40:45 | INFO: Extracting primitive: 49_BigTimid Surface
+00:40:45 | INFO: Primitives created: 1
+00:40:46 | INFO: Finished glTF 2.0 export in 0.5618255138397217 s
+
+SCULPT 50_Twins 3920
+Info: Saved as "50_Twins.blend"
+00:40:46 | INFO: Starting glTF 2.0 export
+00:40:46 | INFO: Extracting primitive: 50_Twins Surface
+00:40:46 | INFO: Primitives created: 1
+00:40:47 | INFO: Finished glTF 2.0 export in 0.8131844997406006 s
+
+SCULPT 51_Hourglass 1960
+Info: Saved as "51_Hourglass.blend"
+00:40:47 | INFO: Starting glTF 2.0 export
+00:40:47 | INFO: Extracting primitive: 51_Hourglass Surface
+00:40:48 | INFO: Primitives created: 1
+00:40:48 | INFO: Finished glTF 2.0 export in 0.4838552474975586 s
+
+SCULPT 53_SheerGown 2712
+Info: Saved as "53_SheerGown.blend"
+00:40:48 | INFO: Starting glTF 2.0 export
+00:40:48 | INFO: Extracting primitive: 53_SheerGown Surface
+00:40:48 | INFO: Primitives created: 1
+00:40:49 | INFO: Finished glTF 2.0 export in 0.6899306774139404 s
+
+SCULPT C01_WaterSleeve 2336
+Info: Saved as "C01_WaterSleeve.blend"
+00:40:50 | INFO: Starting glTF 2.0 export
+00:40:50 | INFO: Extracting primitive: C01_WaterSleeve Surface
+00:40:50 | INFO: Primitives created: 1
+00:40:50 | INFO: Finished glTF 2.0 export in 0.4462611675262451 s
+
+SCULPT C02_Palm 1800
+Info: Saved as "C02_Palm.blend"
+00:40:51 | INFO: Starting glTF 2.0 export
+00:40:51 | INFO: Extracting primitive: C02_Palm Surface
+00:40:51 | INFO: Primitives created: 1
+00:40:51 | INFO: Finished glTF 2.0 export in 0.4804713726043701 s
+
+SCULPT C03_PianPian 2440
+Info: Saved as "C03_PianPian.blend"
+00:40:52 | INFO: Starting glTF 2.0 export
+00:40:52 | INFO: Extracting primitive: C03_PianPian Surface
+00:40:52 | INFO: Primitives created: 1
+00:40:53 | INFO: Finished glTF 2.0 export in 0.7383291721343994 s
+
+SCULPT C04_ShellShell 3180
+Info: Saved as "C04_ShellShell.blend"
+00:40:54 | INFO: Starting glTF 2.0 export
+00:40:54 | INFO: Extracting primitive: C04_ShellShell Surface
+00:40:54 | INFO: Primitives created: 1
+00:40:54 | INFO: Finished glTF 2.0 export in 0.452347993850708 s
+
+SCULPT C05_Blob 1710
+Info: Saved as "C05_Blob.blend"
+00:40:54 | INFO: Starting glTF 2.0 export
+00:40:54 | INFO: Extracting primitive: C05_Blob Surface
+00:40:54 | INFO: Primitives created: 1
+00:40:55 | INFO: Finished glTF 2.0 export in 0.33158326148986816 s
+
+SCULPT C06_Cowfish 2168
+Info: Saved as "C06_Cowfish.blend"
+00:40:56 | INFO: Starting glTF 2.0 export
+00:40:56 | INFO: Extracting primitive: C06_Cowfish Surface
+00:40:56 | INFO: Primitives created: 1
+00:40:56 | INFO: Finished glTF 2.0 export in 0.5239744186401367 s
+
+SCULPT C07_Hammer 2160
+Info: Saved as "C07_Hammer.blend"
+00:40:57 | INFO: Starting glTF 2.0 export
+00:40:57 | INFO: Extracting primitive: C07_Hammer Surface
+00:40:57 | INFO: Primitives created: 1
+00:40:57 | INFO: Finished glTF 2.0 export in 0.7491376399993896 s
+
+SCULPT C08_Sunfish 1840
+Info: Saved as "C08_Sunfish.blend"
+00:40:58 | INFO: Starting glTF 2.0 export
+00:40:58 | INFO: Extracting primitive: C08_Sunfish Surface
+00:40:58 | INFO: Primitives created: 1
+00:40:59 | INFO: Finished glTF 2.0 export in 0.6411035060882568 s
+
+SCULPT C09_Paddle 1982
+Info: Saved as "C09_Paddle.blend"
+00:41:00 | INFO: Starting glTF 2.0 export
+00:41:00 | INFO: Extracting primitive: C09_Paddle Surface
+00:41:00 | INFO: Primitives created: 1
+00:41:01 | INFO: Finished glTF 2.0 export in 0.7786865234375 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

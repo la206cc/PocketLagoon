@@ -1,0 +1,1 @@
+flat x=380.0 sloped y=67.7 bare y=0.89 bare x=380.0

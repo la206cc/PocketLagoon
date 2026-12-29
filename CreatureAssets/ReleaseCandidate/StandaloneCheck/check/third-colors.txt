@@ -1,0 +1,12 @@
+嗝嗝 L=80.7 accent proxy=3.3%
+痒痒 L=73.9 accent proxy=4.0%
+醋醋 L=64.8 accent proxy=4.3%
+壮壮 L=71.1 accent proxy=0.0%
+走音 L=75.6 accent proxy=0.0%
+神游 L=57.1 accent proxy=0.0%
+大大 L=37.1 accent proxy=0.0%
+双双 L=65.7 accent proxy=0.0%
+沙漏 L=63.4 accent proxy=4.6%
+送行 L=49.9 accent proxy=0.0%
+薄纱 L=77.4 accent proxy=6.4%
+light=3 dark=2

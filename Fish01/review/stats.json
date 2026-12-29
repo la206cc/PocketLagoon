@@ -1,0 +1,322 @@
+[
+  {
+    "name": "01_Tangerine · 蜜橙",
+    "vertices": 2860,
+    "quads": 2752,
+    "polys": 2928,
+    "uv_coverage": 0.6035,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.00390625,
+      0.994140625
+    ],
+    "glb_triangles": 5680,
+    "joints": 13,
+    "animated_channels": 14,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "02_SeaSalt · 海盐",
+    "vertices": 2860,
+    "quads": 2752,
+    "polys": 2928,
+    "uv_coverage": 0.6035,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.00390625,
+      0.994140625
+    ],
+    "glb_triangles": 5680,
+    "joints": 13,
+    "animated_channels": 14,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "03_Berry · 莓果",
+    "vertices": 2860,
+    "quads": 2752,
+    "polys": 2928,
+    "uv_coverage": 0.6035,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.00390625,
+      0.994140625
+    ],
+    "glb_triangles": 5680,
+    "joints": 13,
+    "animated_channels": 14,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "04_Lemon · 柠檬",
+    "vertices": 2860,
+    "quads": 2752,
+    "polys": 2928,
+    "uv_coverage": 0.6035,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.00390625,
+      0.994140625
+    ],
+    "glb_triangles": 5680,
+    "joints": 13,
+    "animated_channels": 14,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "05_Grape · 青提",
+    "vertices": 3846,
+    "quads": 3680,
+    "polys": 3952,
+    "uv_coverage": 0.6486,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.0037685588467866182,
+      0.99462890625
+    ],
+    "glb_triangles": 7632,
+    "joints": 15,
+    "animated_channels": 16,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "06_Taro · 香芋",
+    "vertices": 3846,
+    "quads": 3680,
+    "polys": 3952,
+    "uv_coverage": 0.6478,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.0037697721272706985,
+      0.99560546875
+    ],
+    "glb_triangles": 7632,
+    "joints": 15,
+    "animated_channels": 16,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "07_Koi · 锦鲤",
+    "vertices": 3846,
+    "quads": 3680,
+    "polys": 3952,
+    "uv_coverage": 0.6485,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.0037688622251152992,
+      0.99609375
+    ],
+    "glb_triangles": 7632,
+    "joints": 15,
+    "animated_channels": 16,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "08_Peach · 桃桃",
+    "vertices": 3846,
+    "quads": 3680,
+    "polys": 3952,
+    "uv_coverage": 0.6486,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.0037685588467866182,
+      0.99462890625
+    ],
+    "glb_triangles": 7632,
+    "joints": 15,
+    "animated_channels": 16,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "09_Starlight · 星夜",
+    "vertices": 3422,
+    "quads": 3296,
+    "polys": 3504,
+    "uv_coverage": 0.6108,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.003772198222577572,
+      0.99560546875
+    ],
+    "glb_triangles": 6800,
+    "joints": 15,
+    "animated_channels": 16,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "10_Toffee · 奶糖",
+    "vertices": 3422,
+    "quads": 3296,
+    "polys": 3504,
+    "uv_coverage": 0.6168,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.0037708296440541744,
+      0.99365234375
+    ],
+    "glb_triangles": 6800,
+    "joints": 15,
+    "animated_channels": 16,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "11_Clownfish · 小丑鱼",
+    "vertices": 3422,
+    "quads": 3296,
+    "polys": 3504,
+    "uv_coverage": 0.6136,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.003767191432416439,
+      0.99609375
+    ],
+    "glb_triangles": 6800,
+    "joints": 15,
+    "animated_channels": 16,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "12_Puffer · 刺河豚",
+    "vertices": 5384,
+    "quads": 4704,
+    "polys": 5848,
+    "uv_coverage": 0.6205,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.00390625,
+      0.994140625
+    ],
+    "glb_triangles": 10552,
+    "joints": 11,
+    "animated_channels": 12,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "13_Angelfish · 神仙鱼",
+    "vertices": 4158,
+    "quads": 3936,
+    "polys": 4304,
+    "uv_coverage": 0.5599,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.00390625,
+      0.99609375
+    ],
+    "glb_triangles": 8240,
+    "joints": 21,
+    "animated_channels": 22,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "14_Halfmoon · 半月斗鱼",
+    "vertices": 6186,
+    "quads": 6000,
+    "polys": 6304,
+    "uv_coverage": 0.6544,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.00390625,
+      0.99365234375
+    ],
+    "glb_triangles": 12304,
+    "joints": 15,
+    "animated_channels": 16,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "15_WhaleShark · 小鲸鲨",
+    "vertices": 5228,
+    "quads": 4960,
+    "polys": 5392,
+    "uv_coverage": 0.5786,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.0038160004187375307,
+      0.99560546875
+    ],
+    "glb_triangles": 10352,
+    "joints": 16,
+    "animated_channels": 17,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  },
+  {
+    "name": "16_Lantern · 灯笼鱼",
+    "vertices": 4862,
+    "quads": 4676,
+    "polys": 4992,
+    "uv_coverage": 0.5918,
+    "degenerate_uv": 0,
+    "uv_range": [
+      0.003436274826526642,
+      0.99609375
+    ],
+    "glb_triangles": 9668,
+    "joints": 19,
+    "animated_channels": 20,
+    "times": [
+      0.0,
+      2.0
+    ],
+    "loop": true
+  }
+]

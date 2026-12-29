@@ -1,0 +1,303 @@
+{
+  "17_Manta": {
+    "triangles": 2630,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1333
+  },
+  "18_ButterflyGoldfish": {
+    "triangles": 2640,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1340
+  },
+  "19_MoonRabbit": {
+    "triangles": 2508,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1276
+  },
+  "20_SakuraDragon": {
+    "triangles": 3252,
+    "bones": 16,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1706
+  },
+  "21_StarWhale": {
+    "triangles": 1888,
+    "bones": 13,
+    "clips": 11,
+    "size": 512,
+    "vertices": 962
+  },
+  "22_MintLeafDragon": {
+    "triangles": 2504,
+    "bones": 18,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1278
+  },
+  "23_SunPhoenix": {
+    "triangles": 2826,
+    "bones": 15,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1451
+  },
+  "24_AuroraRay": {
+    "triangles": 2630,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1333
+  },
+  "25_RoundCake": {
+    "triangles": 1548,
+    "bones": 10,
+    "clips": 11,
+    "size": 512,
+    "vertices": 786
+  },
+  "26_Crooked": {
+    "triangles": 2468,
+    "bones": 16,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1252
+  },
+  "27_BigHead": {
+    "triangles": 1960,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 996
+  },
+  "28_GrayRock": {
+    "triangles": 3228,
+    "bones": 10,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1748
+  },
+  "29_GardenEel": {
+    "triangles": 1718,
+    "bones": 12,
+    "clips": 11,
+    "size": 512,
+    "vertices": 873
+  },
+  "31_FlyingFish": {
+    "triangles": 2312,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1172
+  },
+  "32_QuakeCatfish": {
+    "triangles": 2512,
+    "bones": 16,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1276
+  },
+  "33_Sucker": {
+    "triangles": 1988,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1010
+  },
+  "34_FlowerCarrier": {
+    "triangles": 3346,
+    "bones": 23,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1725
+  },
+  "35_SleepMurmur": {
+    "triangles": 1704,
+    "bones": 10,
+    "clips": 11,
+    "size": 512,
+    "vertices": 866
+  },
+  "36_LuoHan": {
+    "triangles": 2200,
+    "bones": 12,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1116
+  },
+  "37_LittleCloud": {
+    "triangles": 2200,
+    "bones": 13,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1122
+  },
+  "38_Rainbow": {
+    "triangles": 1960,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 996
+  },
+  "39_Mermaid": {
+    "triangles": 3702,
+    "bones": 18,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1889
+  },
+  "40_SeaMonk": {
+    "triangles": 2962,
+    "bones": 26,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1525
+  },
+  "41_Nessie": {
+    "triangles": 2684,
+    "bones": 16,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1380
+  },
+  "42_Ranyu": {
+    "triangles": 2856,
+    "bones": 20,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1468
+  },
+  "43_Hiccup": {
+    "triangles": 2220,
+    "bones": 12,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1128
+  },
+  "44_Tickle": {
+    "triangles": 2040,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1036
+  },
+  "45_Jealous": {
+    "triangles": 2120,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1076
+  },
+  "46_Strong": {
+    "triangles": 1960,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 996
+  },
+  "48_Daydream": {
+    "triangles": 1960,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 996
+  },
+  "49_BigTimid": {
+    "triangles": 2148,
+    "bones": 16,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1092
+  },
+  "50_Twins": {
+    "triangles": 3920,
+    "bones": 27,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1992
+  },
+  "51_Hourglass": {
+    "triangles": 1960,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 996
+  },
+  "53_SheerGown": {
+    "triangles": 2712,
+    "bones": 12,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1370
+  },
+  "C01_WaterSleeve": {
+    "triangles": 2336,
+    "bones": 13,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1186
+  },
+  "C02_Palm": {
+    "triangles": 1800,
+    "bones": 12,
+    "clips": 11,
+    "size": 512,
+    "vertices": 916
+  },
+  "C03_PianPian": {
+    "triangles": 2440,
+    "bones": 16,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1238
+  },
+  "C04_ShellShell": {
+    "triangles": 3180,
+    "bones": 12,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1610
+  },
+  "C05_Blob": {
+    "triangles": 1710,
+    "bones": 9,
+    "clips": 11,
+    "size": 512,
+    "vertices": 869
+  },
+  "C06_Cowfish": {
+    "triangles": 2168,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1104
+  },
+  "C07_Hammer": {
+    "triangles": 2160,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1100
+  },
+  "C08_Sunfish": {
+    "triangles": 1840,
+    "bones": 14,
+    "clips": 11,
+    "size": 512,
+    "vertices": 936
+  },
+  "C09_Paddle": {
+    "triangles": 1982,
+    "bones": 13,
+    "clips": 11,
+    "size": 512,
+    "vertices": 1007
+  }
+}

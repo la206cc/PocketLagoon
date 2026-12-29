@@ -1,0 +1,3 @@
+sea attached=0.63 perches=5 jelly x=266 y=131 crab x=380 octopus den/out=6877/1651 x=330 turtle x=308 top/bottom rest=1677/1556
+plantless seahorse x=313 y=110
+fish plant-rest samples=1203 explore samples=11610 fish-exploring=16

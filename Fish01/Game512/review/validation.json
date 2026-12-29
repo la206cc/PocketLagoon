@@ -1,0 +1,210 @@
+[
+  {
+    "file": "01_Tangerine.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2170,
+    "vertices": 1354
+  },
+  {
+    "file": "02_SeaSalt.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2170,
+    "vertices": 1354
+  },
+  {
+    "file": "03_Berry.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2170,
+    "vertices": 1354
+  },
+  {
+    "file": "04_Lemon.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2170,
+    "vertices": 1354
+  },
+  {
+    "file": "05_Grape.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2430,
+    "vertices": 1544
+  },
+  {
+    "file": "06_Taro.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2430,
+    "vertices": 1544
+  },
+  {
+    "file": "07_Koi.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2430,
+    "vertices": 1544
+  },
+  {
+    "file": "08_Peach.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2430,
+    "vertices": 1544
+  },
+  {
+    "file": "09_Starlight.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2430,
+    "vertices": 1524
+  },
+  {
+    "file": "10_Toffee.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2430,
+    "vertices": 1524
+  },
+  {
+    "file": "11_Clownfish.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2406,
+    "vertices": 1506
+  },
+  {
+    "file": "12_Puffer.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 3186,
+    "vertices": 2004
+  },
+  {
+    "file": "13_Angelfish.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2566,
+    "vertices": 1600
+  },
+  {
+    "file": "14_Halfmoon.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 3694,
+    "vertices": 2248
+  },
+  {
+    "file": "15_WhaleShark.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 2590,
+    "vertices": 1632
+  },
+  {
+    "file": "16_Lantern.glb",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "triangles": 3152,
+    "vertices": 1923
+  }
+]

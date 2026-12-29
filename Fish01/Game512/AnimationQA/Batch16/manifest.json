@@ -1,0 +1,294 @@
+[
+  {
+    "file": "01_Tangerine.glb",
+    "speciesIndex": 0,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 17,
+    "vertices": 1219
+  },
+  {
+    "file": "02_SeaSalt.glb",
+    "speciesIndex": 1,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 17,
+    "vertices": 1219
+  },
+  {
+    "file": "03_Berry.glb",
+    "speciesIndex": 2,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 17,
+    "vertices": 1219
+  },
+  {
+    "file": "04_Lemon.glb",
+    "speciesIndex": 3,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 17,
+    "vertices": 1219
+  },
+  {
+    "file": "05_Grape.glb",
+    "speciesIndex": 4,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 19,
+    "vertices": 1351
+  },
+  {
+    "file": "06_Taro.glb",
+    "speciesIndex": 5,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 19,
+    "vertices": 1351
+  },
+  {
+    "file": "07_Koi.glb",
+    "speciesIndex": 6,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 19,
+    "vertices": 1351
+  },
+  {
+    "file": "08_Peach.glb",
+    "speciesIndex": 7,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 19,
+    "vertices": 1351
+  },
+  {
+    "file": "09_Starlight.glb",
+    "speciesIndex": 8,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 19,
+    "vertices": 1351
+  },
+  {
+    "file": "10_Toffee.glb",
+    "speciesIndex": 9,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 19,
+    "vertices": 1351
+  },
+  {
+    "file": "11_Clownfish.glb",
+    "speciesIndex": 10,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 19,
+    "vertices": 1339
+  },
+  {
+    "file": "12_Puffer.glb",
+    "speciesIndex": 11,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight",
+      "Inflate"
+    ],
+    "rigBones": 15,
+    "vertices": 1815
+  },
+  {
+    "file": "13_Angelfish.glb",
+    "speciesIndex": 12,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "rigBones": 25,
+    "vertices": 1427
+  },
+  {
+    "file": "14_Halfmoon.glb",
+    "speciesIndex": 13,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight",
+      "DisplayFins"
+    ],
+    "rigBones": 19,
+    "vertices": 1987
+  },
+  {
+    "file": "15_WhaleShark.glb",
+    "speciesIndex": 14,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight",
+      "Yawn"
+    ],
+    "rigBones": 20,
+    "vertices": 1437
+  },
+  {
+    "file": "16_Lantern.glb",
+    "speciesIndex": 15,
+    "clips": [
+      "Swim",
+      "Idle",
+      "Glide",
+      "SwimFast",
+      "Greet",
+      "Happy",
+      "Eat",
+      "Blink",
+      "TurnLeft",
+      "TurnRight",
+      "LureGreet"
+    ],
+    "rigBones": 21,
+    "vertices": 1604
+  }
+]

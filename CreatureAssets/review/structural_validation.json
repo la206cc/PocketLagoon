@@ -1,0 +1,3951 @@
+[
+  {
+    "file": "01_Tangerine.glb",
+    "bytes": 337956,
+    "triangles": 2394,
+    "engineVertices": 1468,
+    "joints": 17,
+    "maxWeightError": 4.377216100692749e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "02_SeaSalt.glb",
+    "bytes": 343668,
+    "triangles": 2394,
+    "engineVertices": 1468,
+    "joints": 17,
+    "maxWeightError": 4.377216100692749e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "03_Berry.glb",
+    "bytes": 343276,
+    "triangles": 2394,
+    "engineVertices": 1468,
+    "joints": 17,
+    "maxWeightError": 4.377216100692749e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "04_Lemon.glb",
+    "bytes": 340676,
+    "triangles": 2394,
+    "engineVertices": 1468,
+    "joints": 17,
+    "maxWeightError": 4.377216100692749e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "05_Grape.glb",
+    "bytes": 412484,
+    "triangles": 2654,
+    "engineVertices": 1658,
+    "joints": 19,
+    "maxWeightError": 6.798654794692993e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "06_Taro.glb",
+    "bytes": 424256,
+    "triangles": 2654,
+    "engineVertices": 1658,
+    "joints": 19,
+    "maxWeightError": 6.798654794692993e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "07_Koi.glb",
+    "bytes": 442128,
+    "triangles": 2654,
+    "engineVertices": 1658,
+    "joints": 19,
+    "maxWeightError": 6.798654794692993e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "08_Peach.glb",
+    "bytes": 407920,
+    "triangles": 2654,
+    "engineVertices": 1658,
+    "joints": 19,
+    "maxWeightError": 6.798654794692993e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "09_Starlight.glb",
+    "bytes": 450012,
+    "triangles": 2654,
+    "engineVertices": 1638,
+    "joints": 19,
+    "maxWeightError": 6.798654794692993e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "10_Toffee.glb",
+    "bytes": 384984,
+    "triangles": 2654,
+    "engineVertices": 1638,
+    "joints": 19,
+    "maxWeightError": 6.798654794692993e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "11_Clownfish.glb",
+    "bytes": 386372,
+    "triangles": 2630,
+    "engineVertices": 1620,
+    "joints": 19,
+    "maxWeightError": 6.798654794692993e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "12_Puffer.glb",
+    "bytes": 382540,
+    "triangles": 3410,
+    "engineVertices": 2118,
+    "joints": 15,
+    "maxWeightError": 4.377216100692749e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Inflate": {
+        "duration": 1.41667,
+        "endpointError": 0,
+        "movingChannels": 13
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "13_Angelfish.glb",
+    "bytes": 534344,
+    "triangles": 2790,
+    "engineVertices": 1714,
+    "joints": 25,
+    "maxWeightError": 1.043081283569336e-07,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 24
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 25
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 24
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 22
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "14_Halfmoon.glb",
+    "bytes": 575212,
+    "triangles": 3918,
+    "engineVertices": 2362,
+    "joints": 19,
+    "maxWeightError": 7.741618901491165e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "DisplayFins": {
+        "duration": 1.41667,
+        "endpointError": 0,
+        "movingChannels": 19
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "15_WhaleShark.glb",
+    "bytes": 433968,
+    "triangles": 2814,
+    "engineVertices": 1746,
+    "joints": 20,
+    "maxWeightError": 5.960464477539063e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Yawn": {
+        "duration": 1.58333,
+        "endpointError": 0,
+        "movingChannels": 20
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "16_Lantern.glb",
+    "bytes": 457900,
+    "triangles": 3152,
+    "engineVertices": 1923,
+    "joints": 21,
+    "maxWeightError": 7.078051567077637e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "LureGreet": {
+        "duration": 1.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "17_Manta.glb",
+    "bytes": 369168,
+    "triangles": 2870,
+    "engineVertices": 1717,
+    "joints": 17,
+    "maxWeightError": 2.9802322387695312e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "GlideSand": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "18_ButterflyGoldfish.glb",
+    "bytes": 434332,
+    "triangles": 3366,
+    "engineVertices": 2011,
+    "joints": 18,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TailBlanket": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "19_MoonRabbit.glb",
+    "bytes": 492576,
+    "triangles": 3190,
+    "engineVertices": 1929,
+    "joints": 22,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 21
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "EarWiggle": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "20_SakuraDragon.glb",
+    "bytes": 821416,
+    "triangles": 6874,
+    "engineVertices": 4431,
+    "joints": 34,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 32
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 33
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 31
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "PetalGills": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "21_StarWhale.glb",
+    "bytes": 458632,
+    "triangles": 3046,
+    "engineVertices": 1864,
+    "joints": 21,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "StarGlow": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "22_MintLeafDragon.glb",
+    "bytes": 822224,
+    "triangles": 6018,
+    "engineVertices": 3767,
+    "joints": 44,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 32
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 33
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 31
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "LeafWiggle": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 30
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "23_SunPhoenix.glb",
+    "bytes": 600784,
+    "triangles": 4102,
+    "engineVertices": 2496,
+    "joints": 29,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 24
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 25
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 23
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "FanDisplay": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 22
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "24_AuroraRay.glb",
+    "bytes": 398048,
+    "triangles": 2870,
+    "engineVertices": 1717,
+    "joints": 17,
+    "maxWeightError": 2.9802322387695312e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "AuroraSweep": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "25_RoundCake.glb",
+    "bytes": 389448,
+    "triangles": 3426,
+    "engineVertices": 2052,
+    "joints": 16,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "LazyRoll": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "26_Crooked.glb",
+    "bytes": 440484,
+    "triangles": 2902,
+    "engineVertices": 1747,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SidePeek": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "27_BigHead.glb",
+    "bytes": 430364,
+    "triangles": 3694,
+    "engineVertices": 2257,
+    "joints": 20,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "CheekPuff": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 17
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "28_GrayRock.glb",
+    "bytes": 512232,
+    "triangles": 5190,
+    "engineVertices": 3284,
+    "joints": 16,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "RockPeek": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "29_GardenEel.glb",
+    "bytes": 361416,
+    "triangles": 2898,
+    "engineVertices": 1727,
+    "joints": 16,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "PopOut": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "30_HalfFace.glb",
+    "bytes": 434864,
+    "triangles": 2902,
+    "engineVertices": 1747,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "HidePeek": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "31_FlyingFish.glb",
+    "bytes": 434904,
+    "triangles": 3346,
+    "engineVertices": 1999,
+    "joints": 18,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "WingGlide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "32_QuakeCatfish.glb",
+    "bytes": 528148,
+    "triangles": 3330,
+    "engineVertices": 2005,
+    "joints": 24,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 23
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 21
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "WhiskerStartle": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "33_Sucker.glb",
+    "bytes": 474420,
+    "triangles": 3262,
+    "engineVertices": 1996,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Kiss": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 17
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "34_FlowerCarrier.glb",
+    "bytes": 521636,
+    "triangles": 4174,
+    "engineVertices": 2637,
+    "joints": 20,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "OfferFlower": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "35_SleepMurmur.glb",
+    "bytes": 433384,
+    "triangles": 2902,
+    "engineVertices": 1747,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Doze": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "36_LuoHan.glb",
+    "bytes": 451444,
+    "triangles": 3422,
+    "engineVertices": 2060,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "HeadProud": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "37_LittleCloud.glb",
+    "bytes": 466124,
+    "triangles": 3766,
+    "engineVertices": 2322,
+    "joints": 21,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "CloudBrighten": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "38_Rainbow.glb",
+    "bytes": 467816,
+    "triangles": 2902,
+    "engineVertices": 1767,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "ColorWave": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "39_Mermaid.glb",
+    "bytes": 611460,
+    "triangles": 5326,
+    "engineVertices": 3226,
+    "joints": 26,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "GiftTear": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 17
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "40_SeaMonk.glb",
+    "bytes": 355228,
+    "triangles": 2854,
+    "engineVertices": 1703,
+    "joints": 16,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "NightGlow": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "41_Nessie.glb",
+    "bytes": 588804,
+    "triangles": 5282,
+    "engineVertices": 3235,
+    "joints": 22,
+    "maxWeightError": 2.9802322387695312e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 21
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "NeckPeek": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 18
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "42_Ranyu.glb",
+    "bytes": 634332,
+    "triangles": 3522,
+    "engineVertices": 2181,
+    "joints": 30,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 26
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 26
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 26
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 26
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 26
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 29
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 27
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 26
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 26
+      },
+      "NightStep": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 26
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "43_Hiccup.glb",
+    "bytes": 420652,
+    "triangles": 3694,
+    "engineVertices": 2257,
+    "joints": 20,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Hiccup": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "44_Tickle.glb",
+    "bytes": 485544,
+    "triangles": 3346,
+    "engineVertices": 2017,
+    "joints": 24,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 23
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 21
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 20
+      },
+      "TailTickle": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 20
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "45_Jealous.glb",
+    "bytes": 463460,
+    "triangles": 2902,
+    "engineVertices": 1747,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "JealousLook": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "46_Strong.glb",
+    "bytes": 426620,
+    "triangles": 3186,
+    "engineVertices": 1924,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Flex": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 15
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "47_Singer.glb",
+    "bytes": 437100,
+    "triangles": 2902,
+    "engineVertices": 1767,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Sing": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 17
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "48_Daydream.glb",
+    "bytes": 444860,
+    "triangles": 2902,
+    "engineVertices": 1767,
+    "joints": 18,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "BlankStare": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "49_BigTimid.glb",
+    "bytes": 357120,
+    "triangles": 2854,
+    "engineVertices": 1703,
+    "joints": 16,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "TimidHide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 12
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "50_Twins.glb",
+    "bytes": 543652,
+    "triangles": 4198,
+    "engineVertices": 2578,
+    "joints": 21,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 18
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 19
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "TwinSwap": {
+        "duration": 2.0,
+        "endpointError": 0.0,
+        "movingChannels": 18
+      }
+    },
+    "endpointError": 3.918882633766746e-17,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "51_Hourglass.glb",
+    "bytes": 434060,
+    "triangles": 3346,
+    "engineVertices": 1999,
+    "joints": 18,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 16
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 17
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 14
+      },
+      "ClockTick": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 14
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "52_Farewell.glb",
+    "bytes": 591988,
+    "triangles": 3462,
+    "engineVertices": 2099,
+    "joints": 32,
+    "maxWeightError": 4.0978193283081055e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 31
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 29
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "FarewellWave": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "53_SheerGown.glb",
+    "bytes": 762596,
+    "triangles": 5414,
+    "engineVertices": 3251,
+    "joints": 38,
+    "maxWeightError": 3.166496753692627e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 34
+      },
+      "Swim": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 34
+      },
+      "Glide": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 34
+      },
+      "SwimFast": {
+        "duration": 1.0,
+        "endpointError": 0,
+        "movingChannels": 34
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 34
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 36
+      },
+      "Eat": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 37
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 35
+      },
+      "TurnLeft": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 34
+      },
+      "TurnRight": {
+        "duration": 0.79167,
+        "endpointError": 0,
+        "movingChannels": 34
+      },
+      "GownFlutter": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 34
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "P01_Jelly.glb",
+    "bytes": 445340,
+    "triangles": 2760,
+    "engineVertices": 1657,
+    "joints": 30,
+    "maxWeightError": 2.9802322387695312e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Move": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 29
+      },
+      "Pulse": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 29
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "P02_Scallop.glb",
+    "bytes": 206508,
+    "triangles": 2920,
+    "engineVertices": 1717,
+    "joints": 7,
+    "maxWeightError": 0.0,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 4
+      },
+      "Move": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 4
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 4
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 6
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 6
+      },
+      "OpenShell": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 5
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "P03_RedCrab.glb",
+    "bytes": 497728,
+    "triangles": 3280,
+    "engineVertices": 2105,
+    "joints": 29,
+    "maxWeightError": 0.0,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Move": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 29
+      },
+      "WaveClaw": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "P04_Seahorse.glb",
+    "bytes": 319932,
+    "triangles": 2556,
+    "engineVertices": 1528,
+    "joints": 13,
+    "maxWeightError": 2.9802322387695312e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 10
+      },
+      "Move": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 10
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 10
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 12
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 11
+      },
+      "CurlTail": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 10
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "P05_Octopus.glb",
+    "bytes": 611664,
+    "triangles": 5192,
+    "engineVertices": 3401,
+    "joints": 30,
+    "maxWeightError": 0.0,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Move": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 28
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 30
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 29
+      },
+      "Reach": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 28
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "P06_Turtle.glb",
+    "bytes": 393704,
+    "triangles": 4176,
+    "engineVertices": 2534,
+    "joints": 14,
+    "maxWeightError": 2.9802322387695312e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Move": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 13
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 15
+      },
+      "Paddle": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 13
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "P07_CleanerShrimp.glb",
+    "bytes": 418848,
+    "triangles": 1796,
+    "engineVertices": 1192,
+    "joints": 22,
+    "maxWeightError": 1.4901161193847656e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 21
+      },
+      "Move": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 21
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 21
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 23
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 22
+      },
+      "CleanWave": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 21
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  },
+  {
+    "file": "P08_Otter.glb",
+    "bytes": 400232,
+    "triangles": 4312,
+    "engineVertices": 2682,
+    "joints": 11,
+    "maxWeightError": 1.4901161193847656e-08,
+    "uvDegenerateTriangles": 0,
+    "clips": {
+      "Idle": {
+        "duration": 3.0,
+        "endpointError": 0,
+        "movingChannels": 9
+      },
+      "Move": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 9
+      },
+      "Greet": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 9
+      },
+      "Happy": {
+        "duration": 1.20833,
+        "endpointError": 0,
+        "movingChannels": 11
+      },
+      "Blink": {
+        "duration": 0.33333,
+        "endpointError": 0,
+        "movingChannels": 11
+      },
+      "HoldHands": {
+        "duration": 2.0,
+        "endpointError": 0,
+        "movingChannels": 9
+      }
+    },
+    "endpointError": 0,
+    "errors": [],
+    "notes": []
+  }
+]

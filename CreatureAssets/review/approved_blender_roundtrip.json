@@ -1,0 +1,5570 @@
+[
+  {
+    "file": "01_Tangerine.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.22115546464920044,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.055210828781128
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2643325924873352,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0550435781478882
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1877427101135254,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0470972061157227
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5038456916809082,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196098327636719
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5038456916809082,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196098327636719
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.10067395865917206,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.025733470916748
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6605603694915771,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1572436094284058
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6605603694915771,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1572436094284058
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39390110969543457,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1195353269577026
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7029918432235718,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1206358671188354
+      }
+    ],
+    "importedVertices": 1468,
+    "joints": 17,
+    "issues": []
+  },
+  {
+    "file": "02_SeaSalt.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.23369133472442627,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.055210828781128
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.26434779167175293,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0550435781478882
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1983986496925354,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0470972061157227
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5316524505615234,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196098327636719
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5316524505615234,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196098327636719
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.10640177130699158,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.025733470916748
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6965327262878418,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1572436094284058
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6965327262878418,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1572436094284058
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39124658703804016,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1195353269577026
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.730857253074646,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1206358671188354
+      }
+    ],
+    "importedVertices": 1468,
+    "joints": 17,
+    "issues": []
+  },
+  {
+    "file": "03_Berry.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.23788410425186157,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.055210828781128
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.26434779167175293,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0550435781478882
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.20196296274662018,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0470972061157227
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5408945679664612,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196098327636719
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5408945679664612,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196098327636719
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.10831769555807114,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.025733470916748
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7085489630699158,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1572436094284058
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7085489630699158,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1572436094284058
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39034828543663025,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1195353269577026
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.740107536315918,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1206358671188354
+      }
+    ],
+    "importedVertices": 1468,
+    "joints": 17,
+    "issues": []
+  },
+  {
+    "file": "04_Lemon.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2273997962474823,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.055210828781128
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.26434779167175293,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0550435781478882
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.19305092096328735,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0470972061157227
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5177638530731201,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196098327636719
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5177638530731201,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196098327636719
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.10352751612663269,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.025733470916748
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6784511804580688,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1572436094284058
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6784511804580688,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1572436094284058
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3925817608833313,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1195353269577026
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7169455289840698,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1206358671188354
+      }
+    ],
+    "importedVertices": 1468,
+    "joints": 17,
+    "issues": []
+  },
+  {
+    "file": "05_Grape.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29202213883399963,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0628178119659424
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2761349678039551,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0626301765441895
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.23751503229141235,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0535855293273926
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6259926557540894,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1362160444259644
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6259926557540894,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1362160444259644
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1274116337299347,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.029280424118042
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.830333948135376,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1789995431900024
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.830333948135376,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1789995431900024
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4124055802822113,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1361675262451172
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.847028911113739,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1372849941253662
+      }
+    ],
+    "importedVertices": 1658,
+    "joints": 19,
+    "issues": []
+  },
+  {
+    "file": "06_Taro.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29202213883399963,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0628178119659424
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.27750781178474426,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0626301765441895
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.23891623318195343,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0535855293273926
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6320596933364868,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1362160444259644
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6320596933364868,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1362160444259644
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.12816369533538818,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.029280424118042
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8351850509643555,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1789995431900024
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8351850509643555,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1789995431900024
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.41290244460105896,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1361675262451172
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8501033782958984,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1372849941253662
+      }
+    ],
+    "importedVertices": 1658,
+    "joints": 19,
+    "issues": []
+  },
+  {
+    "file": "07_Koi.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29202213883399963,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0628178119659424
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2641502618789673,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0626301765441895
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.22185972332954407,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0535855293273926
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5858819484710693,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1362160444259644
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5858819484710693,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1362160444259644
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.11899642646312714,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.029280424118042
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7775073051452637,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1789995431900024
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7775073051452637,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1789995431900024
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.41307684779167175,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1361675262451172
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8071284890174866,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1372849941253662
+      }
+    ],
+    "importedVertices": 1658,
+    "joints": 19,
+    "issues": []
+  },
+  {
+    "file": "08_Peach.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29202213883399963,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0628178119659424
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.26670607924461365,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0626301765441895
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.22976166009902954,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0535855293273926
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6056826114654541,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1362160444259644
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6056826114654541,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1362160444259644
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.12324117869138718,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.029280424118042
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8044713735580444,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1789995431900024
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8044713735580444,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1789995431900024
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4144265055656433,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1361675262451172
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8270871639251709,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1372849941253662
+      }
+    ],
+    "importedVertices": 1658,
+    "joints": 19,
+    "issues": []
+  },
+  {
+    "file": "09_Starlight.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29111748933792114,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0692861080169678
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28791311383247375,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0690832138061523
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.24720251560211182,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0590704679489136
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6512868404388428,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1505531072616577
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6512868404388428,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1505531072616577
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.13262426853179932,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0322130918502808
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8624551892280579,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1986048221588135
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8624551892280579,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1986048221588135
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.411765992641449,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1508698463439941
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8718288540840149,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1520017385482788
+      }
+    ],
+    "importedVertices": 1638,
+    "joints": 19,
+    "issues": []
+  },
+  {
+    "file": "10_Toffee.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28429245948791504,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0664676427841187
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.267581582069397,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0662685632705688
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2309814989566803,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0566798448562622
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6043828129768372,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1442123651504517
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6043828129768372,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1442123651504517
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.12390115857124329,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0309339761734009
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8081213235855103,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1900831460952759
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8081213235855103,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1900831460952759
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4101991653442383,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1444635391235352
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8279061317443848,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1455893516540527
+      }
+    ],
+    "importedVertices": 1638,
+    "joints": 19,
+    "issues": []
+  },
+  {
+    "file": "11_Clownfish.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.27899104356765747,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0631285905838013
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.27231740951538086,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0629379749298096
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2343348264694214,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.053849220275879
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6104012727737427,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1368321180343628
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6104012727737427,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1368321180343628
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.12573428452014923,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0294212102890015
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8161108493804932,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1799412965774536
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8161108493804932,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1799412965774536
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3874528408050537,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1368649005889893
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8255347013473511,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1379836797714233
+      }
+    ],
+    "importedVertices": 1620,
+    "joints": 19,
+    "issues": []
+  },
+  {
+    "file": "12_Puffer.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2875935435295105,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0447325706481934
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.26153993606567383,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0445778369903564
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.15530899167060852,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0382000207901
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4111122488975525,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0960923433303833
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4111122488975525,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0960923433303833
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.08327232301235199,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0209044218063354
+      },
+      {
+        "name": "Inflate",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4335439205169678,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1859623193740845
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5475754737854004,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1259554624557495
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5475754737854004,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1259554624557495
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.36372458934783936,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0959080457687378
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6008016467094421,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0969886779785156
+      }
+    ],
+    "importedVertices": 2118,
+    "joints": 15,
+    "issues": []
+  },
+  {
+    "file": "13_Angelfish.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.19116324186325073,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0784684419631958
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2636760473251343,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0749611854553223
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.16227976977825165,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0667849779129028
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4657996892929077,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1748894453048706
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4657996892929077,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1748894453048706
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.08701562136411667,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0360480546951294
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5708889961242676,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.2258434295654297
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5708889961242676,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.2258434295654297
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.20091590285301208,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1632001399993896
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7764273285865784,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.165461540222168
+      }
+    ],
+    "importedVertices": 1714,
+    "joints": 25,
+    "issues": []
+  },
+  {
+    "file": "14_Halfmoon.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32841289043426514,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0839706659317017
+      },
+      {
+        "name": "DisplayFins",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7494843006134033,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.185025930404663
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32553553581237793,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.083254337310791
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2788388133049011,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0714889764785767
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7159014940261841,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1853760480880737
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7159014940261841,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1853760480880737
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.14956459403038025,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0386176109313965
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9763793349266052,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.242133378982544
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9763793349266052,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.242133378982544
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.49570903182029724,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.3273886442184448
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.001473307609558,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.2412164211273193
+      }
+    ],
+    "importedVertices": 2362,
+    "joints": 19,
+    "issues": []
+  },
+  {
+    "file": "15_WhaleShark.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3013784885406494,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0207087993621826
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2952185571193695,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0204049348831177
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2559521198272705,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0175670385360718
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5577070116996765,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0383105278015137
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5577070116996765,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0383105278015137
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.13735109567642212,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0094056129455566
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8887782096862793,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0630066394805908
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8887782096862793,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0630066394805908
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1899867057800293,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0441389083862305
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.0982743501663208,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.045928955078125
+      },
+      {
+        "name": "Yawn",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2981654703617096,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.020608901977539
+      }
+    ],
+    "importedVertices": 1746,
+    "joints": 20,
+    "issues": []
+  },
+  {
+    "file": "16_Lantern.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.195951908826828,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.055302619934082
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.20233459770679474,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0551575422286987
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.16634440422058105,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0470997095108032
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.466494083404541,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1203761100769043
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.466494083404541,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1203761100769043
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.08919504284858704,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0254665613174438
+      },
+      {
+        "name": "LureGreet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5873053669929504,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1234853267669678
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5852265357971191,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1577287912368774
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5852265357971191,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1577287912368774
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8152914643287659,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.121752381324768
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3244975805282593,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1196388006210327
+      }
+    ],
+    "importedVertices": 1923,
+    "joints": 21,
+    "issues": []
+  },
+  {
+    "file": "17_Manta.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6259498596191406,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0052014589309692
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6223499774932861,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.012231707572937
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4709342420101166,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.003861904144287
+      },
+      {
+        "name": "GlideSand",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9150587320327759,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.2986443042755127
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6238110065460205,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0052293539047241
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6238110065460205,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0052293539047241
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28851962089538574,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.002355694770813
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.2731590270996094,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0140998363494873
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.5068790912628174,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0146387815475464
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.1851415634155273,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0056638717651367
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38768115639686584,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0057791471481323
+      }
+    ],
+    "importedVertices": 1717,
+    "joints": 17,
+    "issues": []
+  },
+  {
+    "file": "18_ButterflyGoldfish.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5511927604675293,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5372520685195923,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.014621615409851
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4143981337547302,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000001192092896
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5509228706359863,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0046145915985107
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5509228706359863,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0046145915985107
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.25373804569244385,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.1272094249725342,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0031343698501587
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.3383212089538574,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0093227624893188
+      },
+      {
+        "name": "TailBlanket",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7456386089324951,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.010421872138977
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8921573758125305,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0003200769424438
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.646957516670227,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0070446729660034
+      }
+    ],
+    "importedVertices": 2011,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "19_MoonRabbit.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37777793407440186,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0076782703399658
+      },
+      {
+        "name": "EarWiggle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37777793407440186,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0076782703399658
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.368216335773468,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.018545150756836
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28402578830718994,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0058873891830444
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3777671456336975,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0097031593322754
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3777671456336975,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0097031593322754
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17391261458396912,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0036886930465698
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7724802494049072,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.014411211013794
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9170976877212524,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0165435075759888
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6113142967224121,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0075147151947021
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.43935489654541016,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0076355934143066
+      }
+    ],
+    "importedVertices": 1929,
+    "joints": 22,
+    "issues": []
+  },
+  {
+    "file": "20_SakuraDragon.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.43420320749282837,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0146456956863403
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.42119184136390686,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.014677882194519
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32638490200042725,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0108966827392578
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4348618984222412,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.032083511352539
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4348618984222412,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.032083511352539
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1998184472322464,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0065927505493164
+      },
+      {
+        "name": "PetalGills",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.43420320749282837,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0146456956863403
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8891869187355042,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0262541770935059
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.0565681457519531,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0341423749923706
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7236874103546143,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0199631452560425
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5512726902961731,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.015527606010437
+      }
+    ],
+    "importedVertices": 4431,
+    "joints": 34,
+    "issues": []
+  },
+  {
+    "file": "21_StarWhale.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4066840708255768,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.001622200012207
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4046379327774048,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0130707025527954
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3057134747505188,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000911831855774
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.40525829792022705,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0053008794784546
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.40525829792022705,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0053008794784546
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.18717002868652344,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000572681427002
+      },
+      {
+        "name": "StarGlow",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4066840708255768,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.007847547531128
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8325262069702148,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0070850849151611
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9890259504318237,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0102388858795166
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9349045753479004,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0014618635177612
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17939944565296173,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0008307695388794
+      }
+    ],
+    "importedVertices": 1864,
+    "joints": 21,
+    "issues": []
+  },
+  {
+    "file": "22_MintLeafDragon.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4258332848548889,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0129398107528687
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4133146405220032,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0129921436309814
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32010188698768616,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.011230707168579
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.42641136050224304,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0123722553253174
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.42641136050224304,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0123722553253174
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.19597598910331726,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.006786584854126
+      },
+      {
+        "name": "LeafWiggle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4258332848548889,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0129398107528687
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8718693256378174,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0266175270080566
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.0358686447143555,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.034487009048462
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7076723575592041,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0182369947433472
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5359432697296143,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0136704444885254
+      }
+    ],
+    "importedVertices": 3767,
+    "joints": 44,
+    "issues": []
+  },
+  {
+    "file": "23_SunPhoenix.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5598025321960449,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000001192092896
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.545295000076294,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0136218070983887
+      },
+      {
+        "name": "FanDisplay",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7163022756576538,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0070751905441284
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.42086300253868103,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5596839189529419,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.003039002418518
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5596839189529419,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.003039002418518
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2576923370361328,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000001192092896
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.1449905633926392,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0031425952911377
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.359552264213562,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0104496479034424
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9110332727432251,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0006848573684692
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6673707365989685,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.053165316581726
+      }
+    ],
+    "importedVertices": 2496,
+    "joints": 29,
+    "issues": []
+  },
+  {
+    "file": "24_AuroraRay.glb",
+    "clips": [
+      {
+        "name": "AuroraSweep",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7864916324615479,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.2488406896591187
+      },
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6196231245994568,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0059980154037476
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6160430312156677,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0127042531967163
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.46618515253067017,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0043107271194458
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6175078749656677,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.006019949913025
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6175078749656677,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.006019949913025
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2856155037879944,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.002541184425354
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.2600631713867188,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0136899948120117
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.4912227392196655,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0139743089675903
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.1666934490203857,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.005286455154419
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3602396845817566,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0063774585723877
+      }
+    ],
+    "importedVertices": 1717,
+    "joints": 17,
+    "issues": []
+  },
+  {
+    "file": "25_RoundCake.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1925727277994156,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0262943506240845
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.21756476163864136,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0255672931671143
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1447102427482605,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.01919424533844
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.19306394457817078,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000183582305908
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.19306394457817078,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000183582305908
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.08857236802577972,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.011369228363037
+      },
+      {
+        "name": "LazyRoll",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8863453269004822,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 2.1911983489990234
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3952879011631012,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.061803936958313
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.47033295035362244,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.07780122756958
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3286799490451813,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.02521812915802
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.26402392983436584,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0258835554122925
+      }
+    ],
+    "importedVertices": 2052,
+    "joints": 16,
+    "issues": []
+  },
+  {
+    "file": "26_Crooked.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3810879588127136,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002973079681396
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3713451623916626,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0181069374084473
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2865104079246521,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001672506332397
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38109591603279114,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0149108171463013
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38109591603279114,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0149108171463013
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17543193697929382,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000624656677246
+      },
+      {
+        "name": "SidePeek",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.0612622499465942,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0041407346725464
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7793328762054443,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0012866258621216
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9252913594245911,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0018495321273804
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6171861290931702,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005122423171997
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4445198178291321,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0059128999710083
+      }
+    ],
+    "importedVertices": 1747,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "27_BigHead.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39066895842552185,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002963542938232
+      },
+      {
+        "name": "CheekPuff",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.40657609701156616,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.159999966621399
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38034534454345703,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0167160034179688
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2937028408050537,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001667737960815
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39078572392463684,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0213096141815186
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39078572392463684,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0213096141815186
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1798306703567505,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000062346458435
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7991512417793274,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0012832880020142
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.948976457118988,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0018455982208252
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6360952258110046,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005583763122559
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.463189959526062,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.005486249923706
+      }
+    ],
+    "importedVertices": 2257,
+    "joints": 20,
+    "issues": []
+  },
+  {
+    "file": "28_GrayRock.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.20502245426177979,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.003069519996643
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2175920009613037,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0215208530426025
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1453886330127716,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0023614168167114
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1939769685268402,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0014705657958984
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.25248217582702637,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0014705657958984
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.08898723125457764,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0014853477478027
+      },
+      {
+        "name": "RockPeek",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1934763789176941,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.003069519996643
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39715734124183655,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0142868757247925
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4725673496723175,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0217465162277222
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3304324150085449,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.002990484237671
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.265724778175354,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0029473304748535
+      }
+    ],
+    "importedVertices": 3284,
+    "joints": 16,
+    "issues": []
+  },
+  {
+    "file": "29_GardenEel.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.27917051315307617,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0514963865280151
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.26739177107810974,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0483382940292358
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.20972812175750732,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.037594199180603
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28049105405807495,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0139230489730835
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28049105405807495,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0139230489730835
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1283397376537323,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0222687721252441
+      },
+      {
+        "name": "PopOut",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.27917051315307617,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0514963865280151
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5742359757423401,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1211239099502563
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.684071958065033,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1527061462402344
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4946955740451813,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0478826761245728
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4225357174873352,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1879152059555054
+      }
+    ],
+    "importedVertices": 1727,
+    "joints": 16,
+    "issues": []
+  },
+  {
+    "file": "31_FlyingFish.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3656010031700134,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3542916476726532,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.014889121055603
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2747989296913147,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.36607784032821655,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0003349781036377
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.36607784032821655,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0003349781036377
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.16822749376296997,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.749086856842041,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8903586864471436,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6113831996917725,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000807046890259
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4719371199607849,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0042530298233032
+      },
+      {
+        "name": "WingGlide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4998929798603058,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0033516883850098
+      }
+    ],
+    "importedVertices": 1999,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "32_QuakeCatfish.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3027375042438507,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002602338790894
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2927052974700928,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0150824785232544
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.22752687335014343,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000146508216858
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.30341780185699463,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.073836088180542
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.30341780185699463,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.073836088180542
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.13927766680717468,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000547170639038
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6207404136657715,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.73812335729599,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5110353231430054,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000720739364624
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3998381197452545,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0032795667648315
+      },
+      {
+        "name": "WhiskerStartle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3027375042438507,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002602338790894
+      }
+    ],
+    "importedVertices": 2005,
+    "joints": 24,
+    "issues": []
+  },
+  {
+    "file": "33_Sucker.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3843822181224823,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.00253427028656
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3743375241756439,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0022796392440796
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28898489475250244,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0014290809631348
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38452693819999695,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0223114490509033
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38452693819999695,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0223114490509033
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1769460141658783,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005348920822144
+      },
+      {
+        "name": "Kiss",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3843822181224823,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.00253427028656
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7861157655715942,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9333759546279907,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000001192092896
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6271767616271973,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.00663161277771
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4577217996120453,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.005483627319336
+      }
+    ],
+    "importedVertices": 1996,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "34_FlowerCarrier.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3877372741699219,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002992153167725
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37753406167030334,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005340576171875
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29150286316871643,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001683235168457
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3878765106201172,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0282642841339111
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3878765106201172,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0282642841339111
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17848561704158783,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000629425048828
+      },
+      {
+        "name": "OfferFlower",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3877372741699219,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0337494611740112
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7930693626403809,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.001297116279602
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9416959285736084,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.001866340637207
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.632266640663147,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005284547805786
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.46128204464912415,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0047211647033691
+      }
+    ],
+    "importedVertices": 2637,
+    "joints": 20,
+    "issues": []
+  },
+  {
+    "file": "35_SleepMurmur.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39104288816452026,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002949237823486
+      },
+      {
+        "name": "Doze",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39104288816452026,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002949237823486
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3806585669517517,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0164837837219238
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2939841151237488,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001659393310547
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3912009596824646,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0260090827941895
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3912009596824646,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0260090827941895
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.18000297248363495,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000619888305664
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7999130487442017,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0012774467468262
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.949878990650177,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0018377304077148
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6381323337554932,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005152225494385
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4664437472820282,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0054134130477905
+      }
+    ],
+    "importedVertices": 1747,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "36_LuoHan.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38229647278785706,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0003050565719604
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37246549129486084,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0178474187850952
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28741782903671265,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001716613769531
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38233256340026855,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.019487738609314
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38233256340026855,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.019487738609314
+      },
+      {
+        "name": "HeadProud",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38229647278785706,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.002479910850525
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17598700523376465,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000641345977783
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7818280458450317,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0013200044631958
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9282703399658203,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0018980503082275
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6200771331787109,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000553846359253
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4478585422039032,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.005829095840454
+      }
+    ],
+    "importedVertices": 2060,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "37_LittleCloud.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3748958110809326,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "CloudBrighten",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3748958110809326,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0021916627883911
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.36547714471817017,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0188416242599487
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28186261653900146,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37488311529159546,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0099802017211914
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37488311529159546,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0099802017211914
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17258988320827484,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7665087580680847,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9099542498588562,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6067084074020386,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4358428716659546,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0061283111572266
+      }
+    ],
+    "importedVertices": 2322,
+    "joints": 21,
+    "issues": []
+  },
+  {
+    "file": "38_Rainbow.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3987002670764923,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002855062484741
+      },
+      {
+        "name": "ColorWave",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3987002670764923,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0011101961135864
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3878467082977295,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0155150890350342
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29973262548446655,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001606941223145
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39895015954971313,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0326114892959595
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.39895015954971313,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0326114892959595
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.183518648147583,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000600814819336
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8157507181167603,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0012375116348267
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.968805193901062,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0017811059951782
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6534186601638794,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005301237106323
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4817025363445282,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0051190853118896
+      }
+    ],
+    "importedVertices": 1767,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "39_Mermaid.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3679305613040924,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0139431953430176
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3778846561908722,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0091389417648315
+      },
+      {
+        "name": "GiftTear",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3679305613040924,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0139431953430176
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2763972580432892,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000699758529663
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.36336302757263184,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.057053804397583
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.36336302757263184,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.057053804397583
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1691264510154724,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000128746032715
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.756769061088562,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0313324928283691
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9014086723327637,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0378299951553345
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4359993040561676,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0362448692321777
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32586848735809326,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0482813119888306
+      }
+    ],
+    "importedVertices": 3226,
+    "joints": 26,
+    "issues": []
+  },
+  {
+    "file": "40_SeaMonk.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33051806688308716,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0028480291366577
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32883137464523315,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0184745788574219
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2484590709209442,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0023616552352905
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32936131954193115,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0042991638183594
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32936131954193115,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0042991638183594
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.15211725234985352,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0016063451766968
+      },
+      {
+        "name": "NightGlow",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33051806688308716,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0060330629348755
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6765744090080261,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.010654330253601
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8037337064743042,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0164718627929688
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7502020597457886,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0037024021148682
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.12422256171703339,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0011144876480103
+      }
+    ],
+    "importedVertices": 1703,
+    "joints": 16,
+    "issues": []
+  },
+  {
+    "file": "41_Nessie.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.13399933278560638,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0331642627716064
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2173619270324707,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0338292121887207
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1005854606628418,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0247074365615845
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.19231823086738586,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0339146852493286
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2507714033126831,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0339146852493286
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.06151500716805458,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0149939060211182
+      },
+      {
+        "name": "NeckPeek",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5718368291854858,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0658652782440186
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2774803042411804,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0716743469238281
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3318699598312378,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.087517261505127
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2599327266216278,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0455535650253296
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.22312822937965393,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0466699600219727
+      }
+    ],
+    "importedVertices": 3235,
+    "joints": 22,
+    "issues": []
+  },
+  {
+    "file": "42_Ranyu.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29810720682144165,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002663135528564
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2883496880531311,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.015581488609314
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.22405126690864563,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001498460769653
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.298743337392807,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.075785517692566
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.298743337392807,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.075785517692566
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.13715216517448425,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000560283660889
+      },
+      {
+        "name": "NightStep",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29810720682144165,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0002663135528564
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.611156702041626,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7266659736633301,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0015132427215576
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5021959543228149,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0007362365722656
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3913857936859131,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0033749341964722
+      }
+    ],
+    "importedVertices": 2181,
+    "joints": 30,
+    "issues": []
+  },
+  {
+    "file": "43_Hiccup.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37512218952178955,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0003103017807007
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3657447099685669,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0191442966461182
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.282031774520874,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000174641609192
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3750588893890381,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0145187377929688
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3750588893890381,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0145187377929688
+      },
+      {
+        "name": "Hiccup",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3904331922531128,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1826306581497192
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1726928949356079,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000652074813843
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7669936418533325,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0013421773910522
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9105454683303833,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0019291639328003
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.605287492275238,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005210638046265
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.43265318870544434,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.006224513053894
+      }
+    ],
+    "importedVertices": 2257,
+    "joints": 20,
+    "issues": []
+  },
+  {
+    "file": "44_Tickle.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7239975929260254,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0184897184371948
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7099958658218384,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0137709379196167
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5451053380966187,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.010333776473999
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7156081199645996,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.010650873184204
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7156081199645996,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.010650873184204
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33417078852653503,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.005549430847168
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.464707612991333,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.094087839126587
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.7284266948699951,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.129158616065979
+      },
+      {
+        "name": "TailTickle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7239975929260254,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0184897184371948
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.0298010110855103,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.3187620639801025
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6239875555038452,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.572003722190857
+      }
+    ],
+    "importedVertices": 2017,
+    "joints": 24,
+    "issues": []
+  },
+  {
+    "file": "45_Jealous.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.371332585811615,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0007078647613525
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.36215198040008545,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0196079015731812
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.27918741106987,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0003982782363892
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37125805020332336,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0105527639389038
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37125805020332336,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0105527639389038
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17095361649990082,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001487731933594
+      },
+      {
+        "name": "JealousLook",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.371332585811615,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0028928518295288
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7591449022293091,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0030730962753296
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9011586904525757,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0044262409210205
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5989240407943726,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000864863395691
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.42743754386901855,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0063666105270386
+      }
+    ],
+    "importedVertices": 1747,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "46_Strong.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3732594847679138,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000312328338623
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3639671802520752,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0193020105361938
+      },
+      {
+        "name": "Flex",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38846179842948914,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1600000858306885
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2806338667869568,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001758337020874
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37320178747177124,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0249414443969727
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37320178747177124,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0249414443969727
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1718381941318512,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000656843185425
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7631323337554932,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0051814317703247
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9059250950813293,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0073347091674805
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6025514602661133,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0004851818084717
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4308512806892395,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.006269931793213
+      }
+    ],
+    "importedVertices": 1924,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "48_Daydream.glb",
+    "clips": [
+      {
+        "name": "BlankStare",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3857399821281433,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0017859935760498
+      },
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3857399821281433,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000302791595459
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37567493319511414,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0172016620635986
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2900032103061676,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001702308654785
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38583987951278687,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0248496532440186
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38583987951278687,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0248496532440186
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17756839096546173,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000636577606201
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7889434099197388,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0013110637664795
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9367684125900269,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0018857717514038
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6277389526367188,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005896091461182
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4562515318393707,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0056310892105103
+      }
+    ],
+    "importedVertices": 1767,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "49_BigTimid.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2178550660610199,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2175966501235962,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0178492069244385
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.153566375374794,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.20515528321266174,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001951456069946
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.28344210982322693,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001951456069946
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.09397881478071213,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4201582074165344,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.008080005645752
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5003374814987183,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0146397352218628
+      },
+      {
+        "name": "TimidHide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.20439599454402924,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.35569095611572266,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2956470847129822,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0022016763687134
+      }
+    ],
+    "importedVertices": 1703,
+    "joints": 16,
+    "issues": []
+  },
+  {
+    "file": "50_Twins.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3893752694129944,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0061297416687012
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.37904560565948486,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.016476035118103
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2927328944206238,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0013322830200195
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38955944776535034,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0361604690551758
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38955944776535034,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0361604690551758
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17923806607723236,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0004985332489014
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7964491844177246,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0284423828125
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9457294344902039,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0262823104858398
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6364248991012573,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.019680142402649
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4662729501724243,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0055252313613892
+      },
+      {
+        "name": "TwinSwap",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6514416933059692,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.1498926877975464
+      }
+    ],
+    "importedVertices": 2578,
+    "joints": 21,
+    "issues": []
+  },
+  {
+    "file": "51_Hourglass.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38653647899627686,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0160695314407349
+      },
+      {
+        "name": "ClockTick",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.38653647899627686,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0160695314407349
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3739827871322632,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.015128493309021
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.29051488637924194,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.011225938796997
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3872263431549072,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.009761929512024
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3872263431549072,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.009761929512024
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17783868312835693,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0062754154205322
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7924002408981323,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.043755054473877
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9421286582946777,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.057054042816162
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6518369913101196,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0150798559188843
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5110533237457275,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0151642560958862
+      }
+    ],
+    "importedVertices": 1999,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "53_SheerGown.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5414955019950867,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5280953645706177,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0154610872268677
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4071195721626282,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "GownFlutter",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5414955019950867,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5411683320999146,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.023146390914917
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5411683320999146,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.023146390914917
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2492872178554535,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.107125997543335,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0061684846878052
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.3143025636672974,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0136723518371582
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8748763799667358,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005956888198853
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6316542625427246,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0091536045074463
+      }
+    ],
+    "importedVertices": 3251,
+    "joints": 38,
+    "issues": []
+  },
+  {
+    "file": "C01_WaterSleeve.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6562216281890869,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.001046061515808
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6437829732894897,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0156245231628418
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4942272901535034,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6485320925712585,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.004231333732605
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6485320925712585,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.004231333732605
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.30305543541908264,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "RibbonFlow",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6562216281890869,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.001046061515808
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.3244924545288086,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0105503797531128
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 1.5608408451080322,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0151185989379883
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8972994685173035,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0917097330093384
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5031740665435791,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.245172142982483
+      }
+    ],
+    "importedVertices": 2263,
+    "joints": 32,
+    "issues": []
+  },
+  {
+    "file": "C02_Palm.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.34225910902023315,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001434087753296
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3324097692966461,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.018231987953186
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.25727447867393494,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000807046890259
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3424142897129059,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0263744592666626
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3424142897129059,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0263744592666626
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.15750925242900848,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000301599502563
+      },
+      {
+        "name": "StarWave",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.34225910902023315,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001434087753296
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7008360028266907,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.003316879272461
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8327161073684692,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0094020366668701
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5633227825164795,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0003609657287598
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4226108491420746,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0051097869873047
+      }
+    ],
+    "importedVertices": 2625,
+    "joints": 28,
+    "issues": []
+  },
+  {
+    "file": "C03_PianPian.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3519722819328308,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005214214324951
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3415168523788452,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.016674280166626
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.26456689834594727,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000293493270874
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3522596061229706,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0210627317428589
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3522596061229706,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0210627317428589
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.16196933388710022,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0001095533370972
+      },
+      {
+        "name": "SideDrift",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3519722819328308,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0005214214324951
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7209151983261108,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0060001611709595
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8567044734954834,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.013959288597107
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5832624435424805,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000739574432373
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4430214762687683,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0047122240066528
+      }
+    ],
+    "importedVertices": 2247,
+    "joints": 20,
+    "issues": []
+  },
+  {
+    "file": "C04_ShellShell.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33886945247650146,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3292059302330017,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0186634063720703
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2547304034233093,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33900830149650574,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.009985089302063
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33900830149650574,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.009985089302063
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.15595358610153198,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "ShellBob",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33886945247650146,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6938141584396362,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.004711389541626
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8243170976638794,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.011422038078308
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.557410717010498,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0004332065582275
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.41750994324684143,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0052210092544556
+      }
+    ],
+    "importedVertices": 3078,
+    "joints": 23,
+    "issues": []
+  },
+  {
+    "file": "C05_Blob.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.34383824467658997,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0206619501113892
+      },
+      {
+        "name": "Droop",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.34383824467658997,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0206619501113892
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33384600281715393,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0201590061187744
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2584612965583801,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.014972448348999
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.34406620264053345,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0221641063690186
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.34406620264053345,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0221641063690186
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.15823569893836975,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.008785367012024
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7040747404098511,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0487059354782104
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8365679979324341,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.061510443687439
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5683698654174805,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0202077627182007
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.42941761016845703,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0200927257537842
+      }
+    ],
+    "importedVertices": 2485,
+    "joints": 20,
+    "issues": []
+  },
+  {
+    "file": "C06_Cowfish.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33781495690345764,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0039361715316772
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.32821065187454224,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0188130140304565
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2539389431476593,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0030070543289185
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3379470109939575,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0015677213668823
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3379470109939575,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0015677213668823
+      },
+      {
+        "name": "HornNod",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.33781495690345764,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0039361715316772
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1554695963859558,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0018768310546875
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.691630482673645,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0106481313705444
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8217058181762695,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0131328105926514
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5555127263069153,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0041193962097168
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.41580963134765625,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0052592754364014
+      }
+    ],
+    "importedVertices": 2282,
+    "joints": 22,
+    "issues": []
+  },
+  {
+    "file": "C07_Hammer.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3730567693710327,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0160882472991943
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.36130842566490173,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0152994394302368
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2803957164287567,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0113242864608765
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3736046850681305,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0119314193725586
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3736046850681305,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0119314193725586
+      },
+      {
+        "name": "HeadSweep",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3730567693710327,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0160882472991943
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17165014147758484,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0063971281051636
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7645143270492554,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0428152084350586
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.9087997674942017,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0556105375289917
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.6256217956542969,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0152775049209595
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4855424761772156,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0153084993362427
+      }
+    ],
+    "importedVertices": 2496,
+    "joints": 18,
+    "issues": []
+  },
+  {
+    "file": "C08_Sunfish.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17186355590820312,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000087857246399
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.21756577491760254,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0246756076812744
+      },
+      {
+        "name": "FinRock",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17186355590820312,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.000087857246399
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1291446089744568,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0000494718551636
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.17228521406650543,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0023293495178223
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1800934225320816,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0023293495178223
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.07904337346553802,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.00001859664917
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.35285457968711853,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0078617334365845
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.4198959171772003,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0157513618469238
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2925996482372284,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0007238388061523
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.23442170023918152,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0028760433197021
+      }
+    ],
+    "importedVertices": 2301,
+    "joints": 20,
+    "issues": []
+  },
+  {
+    "file": "C09_Paddle.glb",
+    "clips": [
+      {
+        "name": "Blink",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3587483763694763,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0157828330993652
+      },
+      {
+        "name": "Eat",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.34785646200180054,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0151547193527222
+      },
+      {
+        "name": "Glide",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.2696545124053955,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0111862421035767
+      },
+      {
+        "name": "Greet",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.35914361476898193,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0140573978424072
+      },
+      {
+        "name": "Happy",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.35914361476898193,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0140573978424072
+      },
+      {
+        "name": "Idle",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.1650812029838562,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0063790082931519
+      },
+      {
+        "name": "PaddleSweep",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.3587483763694763,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0157828330993652
+      },
+      {
+        "name": "Swim",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.7349148988723755,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0410915613174438
+      },
+      {
+        "name": "SwimFast",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.8734239339828491,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.05279541015625
+      },
+      {
+        "name": "TurnLeft",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.5977265238761902,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.015163540840149
+      },
+      {
+        "name": "TurnRight",
+        "samples": 5,
+        "vertexLoopError": 0.0,
+        "peakLocalDeformation": 0.45833051204681396,
+        "maxCollapsedTriangles": 0,
+        "relativeBoundsMax": 1.0151333808898926
+      }
+    ],
+    "importedVertices": 2084,
+    "joints": 21,
+    "issues": []
+  }
+]
