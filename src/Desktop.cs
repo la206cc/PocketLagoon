@@ -182,6 +182,12 @@ public partial class Pool {
     HwndSource wall;
     const uint WaterKey=0xF5E1AB;
     LayerWindow layerWindow;
+    bool useLayeredUpload;
+    [StructLayout(LayoutKind.Sequential)]
+    struct AlphaBlend {public byte Operation,Flags,Opacity,Format;}
+    [DllImport("user32.dll",SetLastError=true)]
+    static extern bool UpdateLayeredWindow(IntPtr hwnd,IntPtr dst,IntPtr position,ref ScreenPoint size,
+        IntPtr src,ref ScreenPoint origin,uint key,ref AlphaBlend blend,uint flags);
     IntPtr layerDib,layerDC,layerBits;
     RenderTargetBitmap layerBitmap;
     // Native wallpaper is rebuilt after editing the tank. Keep static layers
@@ -233,16 +239,17 @@ public partial class Pool {
     [DllImport("user32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern IntPtr CreateWindowEx(int ex,string cls,string title,int style,int x,int y,int w,int h,IntPtr parent,IntPtr menu,IntPtr instance,IntPtr param);
     [DllImport("user32.dll")] static extern bool DestroyWindow(IntPtr h);
     void FreeLayerSurface(){
-        if(layerDib!=IntPtr.Zero){DeleteObject(layerDib);layerDib=IntPtr.Zero;}
         if(layerDC!=IntPtr.Zero){DeleteDC(layerDC);layerDC=IntPtr.Zero;}
+        if(layerDib!=IntPtr.Zero){DeleteObject(layerDib);layerDib=IntPtr.Zero;}
+        useLayeredUpload=false;
         layerBits=IntPtr.Zero;layerBitmap=null;layerW=layerH=0;
         waterLayer=glassLayer=null;
     }
     void BlitLayer(IntPtr hdc){
         if(layerDC!=IntPtr.Zero && layerW>0 && layerH>0)BitBlt(hdc,0,0,layerW,layerH,layerDC,0,0,0x00CC0020);
     }
-    void PaintDesktopFrame(){
-        if(layer==IntPtr.Zero || surface==null || layerBitmap==null)return;
+    bool PaintDesktopFrame(){
+        if(layer==IntPtr.Zero || surface==null || layerBitmap==null)return false;
         surface.InvalidateVisual();
         if(surface.RenderSize.Width!=layerW || surface.RenderSize.Height!=layerH){
             surface.Measure(new Size(layerW,layerH));surface.Arrange(new Rect(0,0,layerW,layerH));
@@ -250,7 +257,15 @@ public partial class Pool {
         surface.UpdateLayout();
         layerBitmap.Clear();layerBitmap.Render(surface);
         layerBitmap.CopyPixels(Int32Rect.Empty,layerBits,layerW*layerH*4,layerW*4);
+        if(useLayeredUpload){
+            var size=new ScreenPoint{X=layerW,Y=layerH};
+            var origin=new ScreenPoint();
+            var blend=new AlphaBlend{Opacity=255,Format=1}; // AC_SRC_ALPHA, premultiplied BGRA
+            // A transient failure (e.g. shell restart) can retry on the next frame.
+            return UpdateLayeredWindow(layer,IntPtr.Zero,IntPtr.Zero,ref size,layerDC,ref origin,0,ref blend,2);
+        }
         InvalidateRect(layer,IntPtr.Zero,false);UpdateWindow(layer);
+        return true;
     }
     void AttachSurface(ScreenPoint pos,int width,int height){
         layerGeneration++;
@@ -259,10 +274,9 @@ public partial class Pool {
         if(layer==IntPtr.Zero)
             throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
         int alpha=1;
-        if(!SetLayeredWindowAttributes(layer,0,255,2) || DwmSetWindowAttribute(layer,39,ref alpha,4)!=0){
-            AttachLegacySurface(pos,width,height);
-            return;
-        }
+        // SetLayeredWindowAttributes blocks UpdateLayeredWindow on the same HWND.
+        useLayeredUpload=DwmSetWindowAttribute(layer,39,ref alpha,4)!=0 ||
+            !SetLayeredWindowAttributes(layer,0,255,2);
         var bmi=new BitmapInfoHeader{biSize=(uint)Marshal.SizeOf(typeof(BitmapInfoHeader)),biWidth=width,biHeight=-height,biPlanes=1,biBitCount=32,biCompression=0};
         layerDC=CreateCompatibleDC(IntPtr.Zero);
         layerDib=CreateDIBSection(layerDC,ref bmi,0,out layerBits,IntPtr.Zero,0);
@@ -272,8 +286,14 @@ public partial class Pool {
         layerW=width;layerH=height;
         layerBitmap=new RenderTargetBitmap(width,height,96,96,PixelFormats.Pbgra32);
         surface=new SeaSurface{Owner=this};
-        layerWindow=new LayerWindow{Owner=this};layerWindow.AssignHandle(layer);
-        PaintDesktopFrame();
+        if(!useLayeredUpload){
+            layerWindow=new LayerWindow{Owner=this};layerWindow.AssignHandle(layer);
+        }
+        if(!PaintDesktopFrame()){
+            FreeLayerSurface();
+            AttachLegacySurface(pos,width,height);
+            return;
+        }
         // Only show the first frame once the real z-order has been established.
         IntPtr after=sharedHost?icons:IntPtr.Zero;
         if(!SetWindowPos(layer,after,pos.X,pos.Y,width,height,0x10))
@@ -288,8 +308,7 @@ public partial class Pool {
             throw new InvalidOperationException("surface not visible");
         verifyAt=t+.6;hover="";nearby=false;lastVisualActivity=t;
     }
-    // Older Windows builds do not expose the per-pixel redirection bitmap
-    // alpha. Keep the original colour-key surface there as a compatibility path.
+    // Last resort for hosts that reject both per-pixel alpha paths.
     void AttachLegacySurface(ScreenPoint pos,int width,int height){
         // Keep the tank opaque. Only the keyed background should disappear.
         if(!SetLayeredWindowAttributes(layer,WaterKey,255,3))

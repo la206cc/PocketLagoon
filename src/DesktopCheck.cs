@@ -71,7 +71,7 @@ public partial class Pool {
                     Assert(p.BelowIcons(),"verify desktop z-order");
                     Assert(!p.CoversTank(GetParent(p.icons)) && !p.CoversTank(p.iconList) &&
                         !p.CoversTank(p.shell),"desktop focus keeps wallpaper animating");
-                    File.AppendAllText(path,"NATIVE VERIFIED\n");
+                    File.AppendAllText(path,"NATIVE VERIFIED "+(p.wall!=null?"color key":p.useLayeredUpload?"layered alpha":"DWM alpha")+"\n");
                     first=p.anchor;
                 }
                 if(step==1){

@@ -117,8 +117,17 @@ public partial class Pool {
         Pop();
         DrawLayer(ref glassLayer,DrawGlass);
         if(panel!=Studio)FloatToys();
-        // Unread state changes while the wallpaper glass bitmap stays cached.
-        if(layer!=IntPtr.Zero && g.HasNotifications)E(467,45,5,5,"#FF6756",white,1);
+        // Both values can change while the wallpaper glass stays cached.
+        if(layer!=IntPtr.Zero){
+            string balance=g.Pearls.ToString();
+            double width=34+Math.Max(2,balance.Length)*9;
+            Op(.78);
+            R(51,44,width,22,11,"#B11C5269","#B3FFFFFF",.85);
+            Pearl(64,55,6.5);
+            Txt(balance,51+(width+19)/2,55,14,white);
+            Pop();
+            if(g.HasNotifications)E(467,45,5,5,"#FF6756",white,1);
+        }
     }
     void DrawGlass(){
         d.PushClip(Geo(tank));

@@ -34,6 +34,29 @@ public partial class Pool {
         return pixel;
     }
 
+    static void CheckWallpaperPearls(){
+        var state=TestPair();state.Pearls=0;state.Tank=0;
+        var p=new Pool(null,state,""){layer=(IntPtr)1,layerW=520,layerH=366};
+        var image=p.layerBitmap=new RenderTargetBitmap(520,366,96,96,PixelFormats.Pbgra32);
+        var view=new SeaSurface{Owner=p};
+        view.Measure(new Size(520,366));view.Arrange(new Rect(0,0,520,366));
+        var area=new Int32Rect(74,47,45,16);
+        var empty=new byte[45*16*4];var full=new byte[empty.Length];
+        view.UpdateLayout();image.Render(view);
+        image.CopyPixels(area,empty,180,0);
+        var glass=p.glassLayer;
+        state.Pearls=99999;
+        view.InvalidateVisual();view.UpdateLayout();image.Clear();image.Render(view);
+        image.CopyPixels(area,full,180,0);
+        Assert(glass!=null && glass==p.glassLayer && !empty.SequenceEqual(full),"live wallpaper pearl balance");
+        var edge=new byte[520*30*4];
+        image.CopyPixels(new Int32Rect(0,0,520,30),edge,520*4,0);
+        int partialPixels=0;
+        for(int i=3;i<edge.Length;i+=4)if(edge[i]>0 && edge[i]<255)partialPixels++;
+        Assert(partialPixels>100,"wallpaper retains partial alpha along curved rim");
+        var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));
+        using(var file=File.Create("check/wallpaper-pearls.png"))png.Save(file);
+    }
     static void CheckEcology(){
         var mixed=Garden.Start();mixed.Guide=4;
         mixed.BuyFish(0);mixed.BuyFish(1);

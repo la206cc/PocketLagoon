@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泡泡小缸 · 游鱼图鉴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#163747;font:15px "Microsoft YaHei UI","PingFang SC",sans-serif}button,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}a{color:#146867;text-decoration:none}button{border:0;background:none}header,main{max-width:1540px;padding:0 4vw;margin:auto}
+header{display:flex;align-items:center;gap:16px;padding-top:34px}header svg{width:56px;height:56px}h1{margin:0;letter-spacing:.04em;font-size:30px}header small{color:#308f86;letter-spacing:.19em;font-size:11px;font-weight:700}header a{margin-left:auto;border:1px solid #caddda;padding:10px 16px;border-radius:16px}nav{display:flex;align-items:center;gap:8px;padding:26px 0 18px;flex-wrap:wrap}nav button{font-weight:600;padding:10px 20px;border-radius:40px}nav button span{font-size:12px;opacity:.72;margin-left:8px}nav button.active{background:#173a48;color:#fff}nav input{min-width:130px;width:190px;margin-left:auto;padding:11px 15px 11px 20px;border-radius:50px;border:1px solid #d2e1df;background:white}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px;padding-bottom:36px}.tile{padding:0;overflow:hidden;text-align:left;background:#fff;border-radius:18px;box-shadow:0 3px 16px #102b3910;transition:transform .18s}.tile:hover{transform:translateY(-4px)}.tile img{width:100%;display:block;object-fit:cover;aspect-ratio:5/4;background:#12364c}.caption{display:flex;gap:11px;align-items:center;padding:12px 16px 14px}.caption b{font-size:18px;letter-spacing:.03em}.caption small{font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.08em;color:#70939c}.caption span{margin-left:auto;color:#33786e;font-size:12px}footer{display:flex;justify-content:space-between;gap:20px;color:#5e828a;font-size:13px;padding:3px 0 15px}
+dialog{margin:auto;border:0;border-radius:23px;padding:0;width:min(1140px,94vw);color:inherit;background:white;max-height:94dvh;box-shadow:0 30px 80px #00172d30}dialog::backdrop{background:#021b2cd6;backdrop-filter:blur(7px)}.fly{display:grid;grid-template-columns:minmax(0,1fr) 304px}.window{position:relative;background:radial-gradient(ellipse at 29% 0%,#28858e,#12445d 60%,#08263f);min-height:440px;overflow:hidden}.window canvas,.window img{width:100%;height:100%;position:absolute;object-fit:contain;touch-action:none}.window canvas{cursor:grab}.window canvas:active{cursor:grabbing}.tip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);pointer-events:none;color:#e6fffdc9;font-size:12px;white-space:nowrap}aside{padding:22px 24px 26px}aside label{font-size:12px;color:#638490;display:block;margin:16px 0 6px}aside b{color:#31796f;font-size:13px}h2{margin:16px 0 6px;font-size:28px}.info{color:#698791;font-size:13px}select,aside button{border:1px solid #dce6e8;border-radius:12px;padding:10px 11px;background:#f7f9fa}select{width:100%}.line{display:flex;gap:6px;margin:10px 0;align-items:center}.line button{flex:1;font-size:14px;white-space:nowrap}.line a{display:block;text-align:center;border:1px solid #e2e9ea;flex:1;padding:10px;border-radius:12px;font-size:14px}.line a:first-child{color:white;background:#176c6e}aside .end{display:flex;justify-content:space-between;align-items:center}.end button{font-size:20px;line-height:1;padding:6px 10px}.action{color:white;background:#176c6e}input[type=range]{accent-color:#18847c;width:100%}aside button:hover,aside a:hover{filter:brightness(.94)} hr{border:0;border-top:1px solid #e7eeef;margin:22px 0 16px}input:focus-visible,button:focus-visible{outline:3px solid #4ec9bc}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1000px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{padding:9px 12px}nav input{width:160px}}
+@media(max-width:760px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.caption{padding:10px 9px;gap:6px}.caption b{font-size:15px}.caption span{font-size:10px}nav input{width:100%}nav{gap:2px}nav button{font-size:13px;padding:8px}nav button span{display:none}.fly{display:block}.window{height:42dvh;min-height:260px}aside{padding:14px 22px}h2{font-size:23px;margin:7px 0}header a{font-size:12px}footer{font-size:11px}}
+</style>
+<header><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="22" fill="#18817c"/><path d="M24 33Q4 12 13 34Q4 57 24 38C38 57 57 46 51 32C48 21 34 19 24 33Z" fill="#ffe1b2"/><circle cx="43" cy="32" r="3.2" fill="#15364a"/><circle cx="29" cy="16" r="4" fill="#a5ede4"/><circle cx="19" cy="21" r="2" fill="#a5ede4"/></svg><div><small>泡泡小缸　/　POCKET LAGOON</small><h1>游鱼图鉴</h1></div><a href="资源清单.csv">资源清单 ↗</a></header>
+<main><nav id="tabs"><input id="search" type="search" placeholder="搜索鱼名或编号" aria-label="搜索鱼名或编号"></nav>
+<footer><span id="count"></span><span>点选鱼卡，查看游戏模型与骨骼动作</span></footer><section id="cards"></section></main>
+<dialog id="detail"><div class="fly"><div class="window" id="scene"><canvas id="view"></canvas><img id="poster" alt="模型效果图"><div class="tip" id="tip">拖动旋转　·　滚轮缩放</div></div>
+<aside><div class="end"><b id="code"></b><button aria-label="关闭" id="close">×</button></div><h2 id="name"></h2><div class="info" id="info"></div>
+<div class="line"><button id="prev">‹ 上一款</button><button id="next">下一款 ›</button></div>
+<label for="clip">姿势与动作</label><select id="clip"></select>
+<div class="line"><button id="play" class="action">暂停</button><button id="rest">基础姿势</button></div>
+<input type="range" id="phase" min="0" max="1000" value="0" aria-label="动作进度">
+<div class="line"><button id="auto">环绕</button><button id="reset">复位</button><button id="still">精模图</button></div>
+<hr><div class="info" id="category"></div><div class="line"><a id="blend">Blender</a><a id="glb">游戏 GLB</a></div>
+<div class="end"><a id="full">精模 GLB ↗</a><a id="image">精模大图 ↗</a></div><div class="end" id="special" style="margin-top:10px;display:none"><a href="39_鲛人/Preview/捧珠.mp4">展臂到捧珠 · 视频 ↗</a></div></aside></div></dialog>
+<script>
+const fish=[{"id": 1, "code": "01", "fishid": 0, "key": "01_Tangerine", "label": "蜜橘", "page": 1, "folder": "01_蜜橘", "blend": "01_蜜橘.blend", "tri": 2132, "bones": 12, "sig": "Bop", "source": false}, {"id": 2, "code": "02", "fishid": 1, "key": "02_SeaSalt", "label": "海盐", "page": 1, "folder": "02_海盐", "blend": "02_海盐.blend", "tri": 2132, "bones": 12, "sig": "Drift", "source": false}, {"id": 3, "code": "03", "fishid": 2, "key": "03_Berry", "label": "莓果", "page": 1, "folder": "03_莓果", "blend": "03_莓果.blend", "tri": 2132, "bones": 12, "sig": "Kiss", "source": false}, {"id": 4, "code": "04", "fishid": 3, "key": "04_Lemon", "label": "柠檬", "page": 1, "folder": "04_柠檬", "blend": "04_柠檬.blend", "tri": 2132, "bones": 12, "sig": "Sunny", "source": false}, {"id": 5, "code": "05", "fishid": 4, "key": "05_Grape", "label": "青提", "page": 1, "folder": "05_青提", "blend": "05_青提.blend", "tri": 2132, "bones": 12, "sig": "LeafRoll", "source": false}, {"id": 6, "code": "06", "fishid": 5, "key": "06_Taro", "label": "香芋", "page": 1, "folder": "06_香芋", "blend": "06_香芋.blend", "tri": 2132, "bones": 12, "sig": "Bounce", "source": false}, {"id": 7, "code": "07", "fishid": 6, "key": "07_Koi", "label": "锦鲤", "page": 1, "folder": "07_锦鲤", "blend": "07_锦鲤.blend", "tri": 2132, "bones": 12, "sig": "KoiDart", "source": false}, {"id": 8, "code": "08", "fishid": 7, "key": "08_Peach", "label": "桃桃", "page": 1, "folder": "08_桃桃", "blend": "08_桃桃.blend", "tri": 2132, "bones": 12, "sig": "Shy", "source": false}, {"id": 9, "code": "09", "fishid": 8, "key": "09_Starlight", "label": "星夜", "page": 1, "folder": "09_星夜", "blend": "09_星夜.blend", "tri": 2132, "bones": 12, "sig": "Wish", "source": false}, {"id": 10, "code": "10", "fishid": 9, "key": "10_Toffee", "label": "奶糖", "page": 1, "folder": "10_奶糖", "blend": "10_奶糖.blend", "tri": 2132, "bones": 12, "sig": "MilkFloat", "source": false}, {"id": 11, "code": "11", "fishid": 10, "key": "11_Clownfish", "label": "小丑鱼", "page": 1, "folder": "11_小丑鱼", "blend": "11_小丑鱼.blend", "tri": 2132, "bones": 12, "sig": "Wiggle", "source": false}, {"id": 12, "code": "12", "fishid": 11, "key": "12_Puffer", "label": "刺河豚", "page": 1, "folder": "12_刺河豚", "blend": "12_刺河豚.blend", "tri": 3676, "bones": 10, "sig": "Puff", "source": false}, {"id": 13, "code": "13", "fishid": 12, "key": "13_Angelfish", "label": "神仙鱼", "page": 1, "folder": "13_神仙鱼", "blend": "13_神仙鱼.blend", "tri": 2252, "bones": 19, "sig": "Curtain", "source": false}, {"id": 14, "code": "14", "fishid": 13, "key": "14_Halfmoon", "label": "半月斗鱼", "page": 1, "folder": "14_半月斗鱼", "blend": "14_半月斗鱼.blend", "tri": 2988, "bones": 21, "sig": "Bloom", "source": false}, {"id": 15, "code": "15", "fishid": 14, "key": "15_WhaleShark", "label": "小鲸鲨", "page": 1, "folder": "15_小鲸鲨", "blend": "15_小鲸鲨.blend", "tri": 1876, "bones": 10, "sig": "Cruise", "source": false}, {"id": 16, "code": "16", "fishid": 15, "key": "16_Lantern", "label": "灯笼鱼", "page": 1, "folder": "16_灯笼鱼", "blend": "16_灯笼鱼.blend", "tri": 2524, "bones": 16, "sig": "LampNod", "source": false}, {"id": 17, "code": "17", "fishid": 16, "key": "17_Manta", "label": "蝠鲼", "page": 2, "folder": "17_蝠鲼", "blend": "17_蝠鲼.blend", "tri": 2600, "bones": 17, "sig": "GlideSand", "source": false}, {"id": 18, "code": "18", "fishid": 17, "key": "18_ButterflyGoldfish", "label": "蝶尾金鱼", "page": 2, "folder": "..", "blend": "fish.blend", "tri": 3316, "bones": 14, "sig": "TailBlanket", "source": true}, {"id": 19, "code": "19", "fishid": 18, "key": "19_MoonRabbit", "label": "月兔鱼", "page": 2, "folder": "19_月兔鱼", "blend": "19_月兔鱼.blend", "tri": 2442, "bones": 15, "sig": "EarWiggle", "source": false}, {"id": 20, "code": "20", "fishid": 19, "key": "20_SakuraDragon", "label": "樱花龙", "page": 2, "folder": "20_樱花龙", "blend": "20_樱花龙.blend", "tri": 3140, "bones": 28, "sig": "PetalGills", "source": false}, {"id": 21, "code": "21", "fishid": 20, "key": "21_StarWhale", "label": "星灯鲸", "page": 2, "folder": "21_星灯鲸", "blend": "21_星灯鲸.blend", "tri": 2160, "bones": 11, "sig": "StarGlow", "source": false}, {"id": 22, "code": "22", "fishid": 21, "key": "22_MintLeafDragon", "label": "薄荷叶龙", "page": 2, "folder": "22_薄荷叶龙", "blend": "22_薄荷叶龙.blend", "tri": 2568, "bones": 36, "sig": "LeafWiggle", "source": false}, {"id": 23, "code": "23", "fishid": 22, "key": "23_SunPhoenix", "label": "日冕凤尾", "page": 2, "folder": "23_日冕凤尾", "blend": "23_日冕凤尾.blend", "tri": 3138, "bones": 12, "sig": "FanDisplay", "source": false}, {"id": 24, "code": "24", "fishid": 23, "key": "24_AuroraRay", "label": "极光鳐", "page": 2, "folder": "24_极光鳐", "blend": "24_极光鳐.blend", "tri": 2376, "bones": 17, "sig": "AuroraSweep", "source": false}, {"id": 25, "code": "25", "fishid": 24, "key": "25_RoundCake", "label": "圆饼", "page": 2, "folder": "25_圆饼", "blend": "25_圆饼.blend", "tri": 1716, "bones": 9, "sig": "LazyRoll", "source": false}, {"id": 26, "code": "26", "fishid": 25, "key": "26_Crooked", "label": "歪歪", "page": 2, "folder": "26_歪歪", "blend": "26_歪歪.blend", "tri": 2132, "bones": 12, "sig": "SidePeek", "source": false}, {"id": 27, "code": "27", "fishid": 26, "key": "27_BigHead", "label": "胖头", "page": 2, "folder": "27_胖头", "blend": "27_胖头.blend", "tri": 2132, "bones": 12, "sig": "CheekPuff", "source": false}, {"id": 28, "code": "28", "fishid": 27, "key": "28_GrayRock", "label": "灰岩", "page": 2, "folder": "../灰岩", "blend": "灰岩.blend", "tri": 3380, "bones": 11, "sig": "RockPeek", "source": true}, {"id": 29, "code": "29", "fishid": 28, "key": "29_GardenEel", "label": "面条", "page": 2, "folder": "29_面条", "blend": "29_面条.blend", "tri": 1980, "bones": 20, "sig": "PopOut", "source": false}, {"id": 31, "code": "31", "fishid": 30, "key": "31_FlyingFish", "label": "文鳐鱼", "page": 2, "folder": "31_文鳐鱼", "blend": "31_文鳐鱼.blend", "tri": 1876, "bones": 10, "sig": "WingGlide", "source": false}, {"id": 32, "code": "32", "fishid": 31, "key": "32_QuakeCatfish", "label": "地震鲶", "page": 2, "folder": "32_地震鲶", "blend": "32_地震鲶.blend", "tri": 2708, "bones": 28, "sig": "WhiskerStartle", "source": false}, {"id": 33, "code": "33", "fishid": 32, "key": "33_Sucker", "label": "贴贴", "page": 3, "folder": "33_贴贴", "blend": "33_贴贴.blend", "tri": 2440, "bones": 12, "sig": "Kiss", "source": false}, {"id": 34, "code": "34", "fishid": 33, "key": "34_FlowerCarrier", "label": "送花", "page": 3, "folder": "34_送花", "blend": "34_送花.blend", "tri": 3384, "bones": 39, "sig": "OfferFlower", "source": false}, {"id": 35, "code": "35", "fishid": 34, "key": "35_SleepMurmur", "label": "呓语", "page": 3, "folder": "35_呓语", "blend": "35_呓语.blend", "tri": 1716, "bones": 9, "sig": "Doze", "source": false}, {"id": 36, "code": "36", "fishid": 35, "key": "36_LuoHan", "label": "白头", "page": 3, "folder": "36_白头", "blend": "36_白头.blend", "tri": 2432, "bones": 12, "sig": "HeadProud", "source": false}, {"id": 37, "code": "37", "fishid": 36, "key": "37_LittleCloud", "label": "小云", "page": 3, "folder": "37_小云", "blend": "37_小云.blend", "tri": 2216, "bones": 10, "sig": "CloudBrighten", "source": false}, {"id": 38, "code": "38", "fishid": 37, "key": "38_Rainbow", "label": "彩虹", "page": 3, "folder": "38_彩虹", "blend": "38_彩虹.blend", "tri": 1972, "bones": 11, "sig": "ColorWave", "source": false}, {"id": 39, "code": "39", "fishid": 38, "key": "39_Mermaid", "label": "鲛人", "page": 3, "folder": "39_鲛人", "blend": "39_鲛人.blend", "tri": 4690, "bones": 22, "sig": "GiftTear", "source": false}, {"id": 40, "code": "40", "fishid": 39, "key": "40_SeaMonk", "label": "海坊主宝宝", "page": 3, "folder": "40_海坊主宝宝", "blend": "40_海坊主宝宝.blend", "tri": 2884, "bones": 41, "sig": "NightGlow", "source": false}, {"id": 41, "code": "41", "fishid": 40, "key": "41_Nessie", "label": "尼斯", "page": 3, "folder": "41_尼斯", "blend": "41_尼斯.blend", "tri": 3086, "bones": 22, "sig": "NeckPeek", "source": false}, {"id": 42, "code": "42", "fishid": 41, "key": "42_Ranyu", "label": "冉遗鱼", "page": 3, "folder": "42_冉遗鱼", "blend": "42_冉遗鱼.blend", "tri": 2872, "bones": 26, "sig": "NightStep", "source": false}, {"id": 43, "code": "43", "fishid": 42, "key": "43_Hiccup", "label": "嗝嗝", "page": 3, "folder": "43_嗝嗝", "blend": "43_嗝嗝.blend", "tri": 2132, "bones": 12, "sig": "Hiccup", "source": false}, {"id": 44, "code": "44", "fishid": 43, "key": "44_Tickle", "label": "痒痒", "page": 3, "folder": "44_痒痒", "blend": "44_痒痒.blend", "tri": 2050, "bones": 20, "sig": "TailTickle", "source": false}, {"id": 45, "code": "45", "fishid": 44, "key": "45_Jealous", "label": "醋醋", "page": 3, "folder": "45_醋醋", "blend": "45_醋醋.blend", "tri": 2756, "bones": 13, "sig": "JealousLook", "source": false}, {"id": 46, "code": "46", "fishid": 45, "key": "46_Strong", "label": "壮壮", "page": 3, "folder": "46_壮壮", "blend": "46_壮壮.blend", "tri": 2132, "bones": 12, "sig": "Flex", "source": false}, {"id": 48, "code": "48", "fishid": 47, "key": "48_Daydream", "label": "神游", "page": 3, "folder": "48_神游", "blend": "48_神游.blend", "tri": 2132, "bones": 12, "sig": "BlankStare", "source": false}, {"id": 49, "code": "49", "fishid": 48, "key": "49_BigTimid", "label": "大大", "page": 4, "folder": "49_大大", "blend": "49_大大.blend", "tri": 2452, "bones": 14, "sig": "TimidHide", "source": false}, {"id": 50, "code": "50", "fishid": 49, "key": "50_Twins", "label": "双双", "page": 4, "folder": "50_双双", "blend": "50_双双.blend", "tri": 4264, "bones": 24, "sig": "TwinSwap", "source": false}, {"id": 51, "code": "51", "fishid": 50, "key": "51_Hourglass", "label": "沙漏", "page": 4, "folder": "51_沙漏", "blend": "51_沙漏.blend", "tri": 2452, "bones": 14, "sig": "ClockTick", "source": false}, {"id": 54, "code": "C01", "fishid": "", "key": "C01_WaterSleeve", "label": "水袖", "page": 4, "folder": "C01_水袖", "blend": "C01_水袖.blend", "tri": 2620, "bones": 19, "sig": "SleeveDance", "source": false}, {"id": 53, "code": "53", "fishid": 52, "key": "53_SheerGown", "label": "薄纱", "page": 4, "folder": "53_薄纱", "blend": "53_薄纱.blend", "tri": 2668, "bones": 11, "sig": "GownFlutter", "source": false}, {"id": 55, "code": "C02", "fishid": "", "key": "C02_Palm", "label": "掌掌", "page": 4, "folder": "C02_掌掌", "blend": "C02_掌掌.blend", "tri": 2572, "bones": 12, "sig": "HighFive", "source": false}, {"id": 56, "code": "C03", "fishid": "", "key": "C03_PianPian", "label": "偏偏", "page": 4, "folder": "C03_偏偏", "blend": "C03_偏偏.blend", "tri": 2292, "bones": 13, "sig": "FlatGlide", "source": false}, {"id": 57, "code": "C04", "fishid": "", "key": "C04_ShellShell", "label": "壳壳", "page": 4, "folder": "C04_壳壳", "blend": "C04_壳壳.blend", "tri": 2944, "bones": 10, "sig": "ShellHide", "source": false}, {"id": 58, "code": "C05", "fishid": "", "key": "C05_Blob", "label": "坨坨", "page": 4, "folder": "C05_坨坨", "blend": "C05_坨坨.blend", "tri": 1716, "bones": 9, "sig": "Sigh", "source": false}, {"id": 59, "code": "C06", "fishid": "", "key": "C06_Cowfish", "label": "角角", "page": 4, "folder": "C06_角角", "blend": "C06_角角.blend", "tri": 2164, "bones": 10, "sig": "HornNod", "source": false}, {"id": 60, "code": "C07", "fishid": "", "key": "C07_Hammer", "label": "锤锤", "page": 4, "folder": "C07_锤锤", "blend": "C07_锤锤.blend", "tri": 2524, "bones": 10, "sig": "HammerTurn", "source": false}, {"id": 61, "code": "C08", "fishid": "", "key": "C08_Sunfish", "label": "摆摆", "page": 4, "folder": "C08_摆摆", "blend": "C08_摆摆.blend", "tri": 2036, "bones": 11, "sig": "FinWave", "source": false}, {"id": 62, "code": "C09", "fishid": "", "key": "C09_Paddle", "label": "桨桨", "page": 4, "folder": "C09_桨桨", "blend": "C09_桨桨.blend", "tri": 2392, "bones": 15, "sig": "PaddleProbe", "source": false}], $=x=>document.getElementById(x),cards=$('cards'),detail=$('detail'),c=$('view'),poster=$('poster'),clip=$('clip'),phase=$('phase');
+let page=0,group=fish,sel=null,run=true,spinning=false,preview=false,f=0,time=0,ax=.79,ay=.145,scale=1,model=null;
+function drawCards(){
+ let query=$('search').value.trim().toLowerCase();
+ group=fish.filter(q=>(!page||q.page==page)&&(q.code+' '+q.label+' '+q.key).toLowerCase().includes(query));
+ $('count').textContent='本页 '+group.length+' 款　/　共 59 款 · 样鱼 2 款';
+ cards.replaceChildren(...group.map(q=>{let b=document.createElement('button');b.className='tile';b.innerHTML='<img loading="lazy" src="'+q.folder+'/Preview/Fish.png" alt="'+q.label+'"><div class="caption"><small>'+q.code+'</small><b>'+q.label+'</b><span>'+(q.source?'已确认':q.id>53?'候选':q.id===39?'重新绑定':'')+'　↗</span></div>';b.onclick=()=>choose(q);return b}))
+}
+['全部','图鉴一','图鉴二','图鉴三','图鉴四'].forEach((label,i)=>{let b=document.createElement('button');b.innerHTML=label+'<span>'+fish.filter(q=>!i||q.page===i).length+'</span>';if(!i)b.className='active';b.onclick=()=>{page=i;document.querySelector('nav .active').className='';b.className='active';drawCards()};$('tabs').insertBefore(b,$('search'))});$('search').oninput=drawCards;drawCards();
+const terms={GiftTear:'专属 · 捧珠',NeckPeek:'专属 · 探头',NightStep:'专属 · 夜行',TwinSwap:'专属 · 双鱼换位',TailBlanket:'专属 · 展尾',RockPeek:'专属 · 探望',Rest:'基础姿势',Swim:'游动',Glide:'滑行',SwimFast:'加速游动',Idle:'待机',TurnLeft:'左转',TurnRight:'右转',Happy:'开心',Greet:'打招呼',Eat:'进食',Blink:'眨眼'};
+function choose(q){
+ sel=q;$('special').style.display=q.id==39?'flex':'none';model=null;poster.src=q.folder+'/Preview/Fish.png';poster.hidden=false;preview=false;
+ $('name').textContent=q.label;$('code').textContent='NO. '+q.code+'　/　图鉴 '+q.page;$('info').textContent=q.tri.toLocaleString()+' 三角面　·　'+q.bones+' 根骨骼';$('category').textContent=q.source?'已确认样本':q.id>53?'独立候选 · 暂无游戏 ID':'游戏鱼种 ID '+q.fishid;
+ $('image').href=poster.src;$('blend').href=q.folder+'/'+q.blend;$('glb').href=q.folder+'/Export/'+q.key+'_Game.glb';$('full').href=q.folder+'/Export/'+q.key+'.glb';
+ clip.replaceChildren(...['Swim','Rest',q.sig,'Idle','Glide','SwimFast','TurnLeft','TurnRight','Happy','Greet','Eat','Blink'].map(v=>new Option(terms[v]||'专属 · '+v,v)));
+ clip.value='Swim';run=true;f=0;spinning=false;reset();sync();
+ if(!detail.open)detail.showModal();
+ let s=document.createElement('script');s.src='Viewer/'+q.code+'.js';s.onload=()=>s.remove();s.onerror=()=>{$('tip').textContent='未加载预览，请检查 Viewer 文件夹'};document.head.appendChild(s)
+}
+function jump(v){choose(group[(group.indexOf(sel)+v+group.length)%group.length])}
+$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);$('close').onclick=()=>detail.close();
+detail.onclick=e=>{if(e.target===detail)detail.close()};document.onkeydown=e=>{if(!detail.open||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key=='ArrowLeft')jump(-1);if(e.key=='ArrowRight')jump(1)};
+function sync(){poster.hidden=!!model&&!preview;$('tip').textContent=preview?'精模渲染图':gl?'拖动旋转　·　滚轮缩放':'当前设备未启用 WebGL 2，显示精模图';$('play').textContent=run?'暂停':'播放';$('still').textContent=preview?'游戏模型':'精模图';$('auto').textContent=spinning?'停转':'环绕';$('rest').classList.toggle('action',clip.value=='Rest');phase.disabled=clip.value=='Rest'}
+function reset(){ax=({13:.64,14:.59,15:.52,16:.89,17:.99,19:.93,20:.49,22:.51,24:.72,25:1.05,26:1.02,29:.39,32:.82,34:.91,38:.62,39:2.41,40:1.06,41:.498,42:.43,43:.99,44:.39,48:.93,50:.89,51:.53,54:.53,58:1.06,60:.91,62:.51})[sel.id]||.824;ay=({17:.593,24:.811,29:.31,31:.34,39:.119,43:.21,60:.26})[sel.id]||.155;scale=1;spinning=false}
+function action(){run=clip.value!='Rest';preview=false;f=0;sync()}
+$('reset').onclick=()=>{reset();preview=false;sync()};$('still').onclick=()=>{preview=!preview;sync()};
+$('play').onclick=()=>{if(clip.value=='Rest'){clip.value='Swim';action()}else{run=!run;preview=false;sync()}};
+$('rest').onclick=()=>{clip.value=clip.value==='Rest'?'Swim':'Rest';action()};clip.onchange=action;
+$('auto').onclick=()=>{spinning=!spinning;preview=false;sync()};phase.oninput=()=>{f=phase.value/1000;run=false;preview=false;sync()};
+let grab;c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,ax,ay];spinning=false;sync()};
+c.onpointermove=e=>{if(grab){ax=grab[2]+(e.clientX-grab[0])*.012;ay=Math.min(1.5,Math.max(-1.5,grab[3]+(e.clientY-grab[1])*.012))}};c.onlostpointercapture=()=>grab=null;
+c.onwheel=e=>{e.preventDefault();scale=Math.max(.48,Math.min(3,scale*Math.exp(-e.deltaY*.001)))};
+const gl=c.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true});
+
+let pr,uu={},buf=[],tex;
+if(gl){
+ function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+ pr=gl.createProgram();
+ gl.attachShader(pr,shader(gl.VERTEX_SHADER,`#version 300 es
+ precision highp float;
+ layout(location=0) in vec3 p; layout(location=1) in vec3 n;
+ layout(location=2) in vec2 uv; layout(location=3) in vec4 w;layout(location=4) in vec4 joint;
+ uniform vec4 mats[150]; uniform vec3 center,across,above,sight;
+ out vec2 coord;out vec3 norm;
+ void main(){
+    vec4 x=vec4(0.),y=vec4(0.),z=vec4(0.);
+    for(int i=0;i<4;i++){int j=int(joint[i])*3;x+=mats[j]*w[i];y+=mats[j+1]*w[i];z+=mats[j+2]*w[i];}
+    vec4 a=vec4(p,1.);vec3 pt=vec3(dot(x,a),dot(y,a),dot(z,a))-center;
+    vec3 N=normalize(vec3(dot(x.xyz,n),dot(y.xyz,n),dot(z.xyz,n)));
+    norm=vec3(dot(normalize(across),N),dot(normalize(above),N),dot(normalize(sight),N));
+    coord=uv;
+    gl_Position=vec4(dot(across,pt),dot(above,pt),-dot(sight,pt),1.);
+ }`));
+ gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec2 coord;in vec3 norm; uniform sampler2D albedo;out vec4 color;
+ void main(){vec3 N=normalize(norm);vec3 a=texture(albedo,coord).rgb;float l=dot(N,normalize(vec3(-.57,.69,.56)));
+ float edge=pow(1.-max(0.,N.z),3.)*.24;
+ vec3 val=a*(.895+.147*l+.059*max(N.z,0.))+edge*vec3(.48,.73,.85)+.045*pow(max(0.,dot(N,normalize(vec3(-.36,.47,.85)))),18.);
+ color=vec4(val,1.);}`));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
+ gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
+ for(let i=0;i<6;i++)buf.push(gl.createBuffer());tex=gl.createTexture();
+ for(let v of ['mats','center','across','above','sight'])uu[v]=gl.getUniformLocation(pr,v)
+}
+function unpack(str){return Uint8Array.from(atob(str),s=>s.charCodeAt(0)).buffer}
+function parse(arr){
+ let v=new DataView(arr),offset=4;
+ function num(){offset+=4;return v.getInt32(offset-4,true)}
+ function flt(){offset+=4;return v.getFloat32(offset-4,true)}
+ function read(t,n){let at=offset;offset+=n*t.BYTES_PER_ELEMENT;return new t(arr.slice(at,offset))}
+ let N=num(),M=num(),dim=flt(),J=num(),F=Float32Array;
+ let P=read(F,N*3),norm=read(F,N*3),uv=read(F,2*N),W=read(F,N*4),ids=read(Uint16Array,N*4),idx=read(Uint32Array,M);
+ let data=[P,norm,uv,W,new Float32Array(ids)],clips={},count=num();
+ [3,3,2,4,4].forEach((size,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf[i]);gl.bufferData(gl.ARRAY_BUFFER,data[i],gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,size,gl.FLOAT,false,0,0)});
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf[5]);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+ for(let i=0;i<count;i++){
+    let name=new TextDecoder().decode(read(Uint8Array,num())),duration=flt(),frames=num(),list=read(F,frames*J*12);
+    clips[name]={duration,frames,list}
+ }
+ let neutral=new F(12*J);for(let j=0;j<J;j++){neutral[12*j]=neutral[12*j+5]=neutral[12*j+10]=1}
+ clips.Rest={duration:1,frames:1,list:neutral};
+ function bound(name){
+    let q=clips[name];if(q.bounds)return q.bounds;
+    let lo=[1e4,1e4,1e4],hi=[-1e4,-1e4,-1e4],mm=q.list;
+    for(let t=0;t<q.frames;t+=Math.max(1,Math.floor(q.frames/8))){
+        let b=t*J*12;
+        for(let k=0;k<N;k++){
+            let x=P[3*k],y=P[3*k+1],z=P[3*k+2];
+            for(let u=0;u<3;u++){
+                let f=0;
+                for(let l=4*k;l<4*k+4&&W[l]>0;l++){
+                    let j=b+12*ids[l]+4*u;f+=W[l]*(x*mm[j]+y*mm[j+1]+z*mm[j+2]+mm[j+3])
+                }
+                lo[u]=Math.min(lo[u],f);hi[u]=Math.max(hi[u],f)
+            }
+        }
+    }
+    return q.bounds={center:lo.map((x,i)=>(x+hi[i])/2),span:hi.map((x,i)=>x-lo[i])}
+ }
+ return {clips,M,bound,mat:new F(12*J)}
+}
+window.lagoon=(id,mesh,png)=>{
+ if(sel.id!=id||!gl)return;
+ let im=new Image();im.onload=()=>{
+    if(sel.id!=id)return;
+    gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
+    model=parse(unpack(mesh));sync()
+ };im.src='data:image/png;base64,'+png;
+};
+function paint(now){
+ requestAnimationFrame(paint);
+ let dt=Math.min(.05,(now-time)/1000);time=now;if(!detail.open||!model||preview)return;
+ let ratio=Math.min(2,devicePixelRatio),width=Math.max(2,Math.round(c.clientWidth*ratio)),height=Math.max(2,Math.round(c.clientHeight*ratio));
+ if(c.width!=width||c.height!=height){c.width=width;c.height=height;gl.viewport(0,0,width,height)}
+ let m=model.mat,q=model.clips[clip.value],b=model.bound(clip.value);
+ if(run)f=(f+dt/q.duration)%1;phase.value=Math.round(1000*f);if(spinning)ax+=dt*.62;
+ let t=f*(q.frames-1),k=Math.floor(t),a=k*m.length,r=t-k,j=Math.min(k+1,q.frames-1)*m.length;
+ for(let n=0;n<m.length;n++)m[n]=q.list[a+n]*(1-r)+q.list[j+n]*r;
+ let X=Math.sin(ax),Z=-Math.cos(ax),Y=Math.sin(ay),H=Math.cos(ay),ar=width/height;
+ let [sx,sy,sz]=b.span;
+ let mx=Math.max(Math.max(sx,sz)/ar,sy,Math.hypot(sx,sz)*.46);
+ let radius=mx*.633,zoom=scale/radius;
+ gl.uniform4fv(uu.mats,m);
+ gl.uniform3fv(uu.center,b.center);
+ gl.uniform3f(uu.across,Z*zoom/ar,0,-X*zoom/ar);
+ gl.uniform3f(uu.above,-Y*X*zoom,H*zoom,-Y*Z*zoom);
+ gl.uniform3f(uu.sight,H*X/(mx*3),Y/(mx*3),H*Z/(mx*3));
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,model.M,gl.UNSIGNED_INT,0)
+}
+requestAnimationFrame(paint);
+function linkToFish(){let key=location.hash.slice(1);if(!key)return;let q=fish.find(o=>o.code===key);if(q){page=0;$('search').value='';drawCards();choose(q)}}
+window.addEventListener('hashchange',linkToFish);linkToFish();
+</script></html>

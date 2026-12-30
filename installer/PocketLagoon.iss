@@ -2,7 +2,7 @@
 ; 编译方式：build-installer.cmd
 
 #define MyAppName "泡泡小缸"
-#define MyAppVersion "3.42.2"
+#define MyAppVersion "3.42.3"
 #define MyAppExeName "PocketLagoon3.exe"
 #define MyAppPublisher "PocketLagoon"
 #define MyAppURL "https://github.com/la206cc/PocketLagoon"

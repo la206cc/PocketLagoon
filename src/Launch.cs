@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Threading;
 using System.Linq;
-[assembly: System.Reflection.AssemblyFileVersion("3.42.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.42.3.0")]
 [assembly: System.Reflection.AssemblyTitle("泡泡小缸")]
 
 public partial class Pool {
@@ -271,6 +271,7 @@ public partial class Pool {
     static void Test(){
         Directory.CreateDirectory("check");
         try{
+            CheckWallpaperPearls();
             Garden g=TestPair(1);
             var p=new Pool(null,g,"");
             p.BuildIcon();new Pool(null,Garden.Start(),"").Shot("initial");
